@@ -1,0 +1,56 @@
+/* Hachi Find · ligação com o Supabase (sem biblioteca, só fetch).
+   A chave "publishable" é pública por desenho: quem protege os dados são as regras (RLS) do banco. */
+const SB_URL="https://fkbrpnekrbpfwfvbpjed.supabase.co";
+const SB_KEY="sb_publishable_6jdFpxc2orgI7lmoJvE90A_hJyREIzJ";
+const SB_ON=!!(SB_URL&&SB_KEY);
+
+async function sbFetch(path,opt){
+  opt=opt||{};
+  const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),8000);
+  try{
+    const r=await fetch(SB_URL+"/rest/v1/"+path,{method:opt.method||"GET",signal:ctl.signal,
+      headers:Object.assign({apikey:SB_KEY,"Content-Type":"application/json"},opt.headers||{}),
+      body:opt.body===undefined?undefined:JSON.stringify(opt.body)});
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    const t=await r.text();return t?JSON.parse(t):null;
+  }finally{clearTimeout(tm)}
+}
+
+/* dados vindos do banco não são confiáveis: só aceita links https e imagens de verdade */
+const okUrl=u=>typeof u==="string"&&/^https:\/\/[^\s"'<>]+$/i.test(u)&&u.length<300;
+const okImg=u=>typeof u==="string"&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/=]+$/.test(u)&&u.length<400000;
+function fromRow(r){
+  const t=String(r.descr||"");
+  const ct=r.contacts&&typeof r.contacts==="object"?r.contacts:{};
+  return {
+    id:"r"+r.id,name:String(r.name||""),cat:r.cat,pref:r.pref,cityName:String(r.city_name||""),
+    plan:[1,2,3].includes(r.plan)?r.plan:1,langs:Array.isArray(r.langs)?r.langs.filter(x=>["PT","EN","JA","ZH","ES"].includes(x)):["PT"],
+    d:{pt:t,en:t,ja:t,zh:t,es:t},logo:okImg(r.logo)?r.logo:"",
+    links:(Array.isArray(r.links)?r.links:[]).filter(l=>l&&okUrl(l.url)).map(l=>({label:String(l.label||"Link").slice(0,20),url:l.url})),
+    contacts:{line:String(ct.line||"").slice(0,40),wa:/^\d{10,15}$/.test(String(ct.wa||""))?String(ct.wa):"",email:/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(ct.email||""))?String(ct.email):""},
+    remote:true
+  };
+}
+async function sbLoadCompanies(){
+  if(!SB_ON)return;
+  try{
+    const rows=await sbFetch("companies?status=eq.active&select=*&order=created_at.desc&limit=500");
+    REMOTE_COS=(rows||[]).map(fromRow);
+    if(window.onCompaniesLoaded)window.onCompaniesLoaded();
+  }catch(e){}
+}
+async function sbRegisterCompany(co){
+  if(!SB_ON)return false;
+  try{
+    await sbFetch("companies",{method:"POST",headers:{Prefer:"return=minimal"},body:{
+      name:co.name,cat:co.cat,pref:co.pref,city_name:co.cityName||null,plan:co.plan,langs:co.langs,
+      descr:(co.d&&co.d.pt)||"",logo:co.logo||null,links:co.links||[],contacts:co.contacts||{},status:"pending"}});
+    return true;
+  }catch(e){return false}
+}
+/* contador global: soma 1 por visita (uma vez por sessão) e devolve o total */
+async function sbVisits(){
+  if(!SB_ON)return null;
+  let seen=false;try{seen=sessionStorage.getItem("hf-seen")==="1";sessionStorage.setItem("hf-seen","1")}catch(e){}
+  try{const n=await sbFetch("rpc/"+(seen?"get_count":"hit_counter"),{method:"POST",body:{}});return typeof n==="number"?n:null}catch(e){return null}
+}

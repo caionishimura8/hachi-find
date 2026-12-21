@@ -128,6 +128,7 @@
 <div class="toast" id="toast" hidden></div>
 
 <script src="shared.js"></script>
+<script src="sb.js"></script>
 <script>
 const T={
 pt:{back:"← Início",h1:"Roteiros com IA para o Japão",sub:"Crie sua conta, gere roteiros e ganhe pontos de mel 🍯",su_title:"Criar conta",li_title:"Entrar",f_name:"Nome completo",f_email:"E-mail",f_phone:"Telefone (opcional)",f_country:"País",pick:"Escolha…",f_birth:"Data de nascimento",age_lbl:"Idade: ",consent:"Concordo com a política de privacidade e com o uso dos meus dados para criar roteiros.",btn_signup:"Criar conta e ganhar 50 🍯",have_acc:"Já tenho conta",no_acc:"Criar uma conta",btn_login:"Entrar",login_err:"Não encontrei conta com esse e-mail neste aparelho.",e_name:"Informe seu nome completo.",e_email:"E-mail inválido.",e_country:"Escolha o país.",e_birth:"Informe a data de nascimento.",e_age:"O cadastro é para maiores de 18 anos.",e_consent:"É preciso aceitar para continuar.",demo:"Demonstração: os dados ficam só neste aparelho e nada é enviado.",hello:"Olá, ",level:"Nível ",pts:"pontos",to_next:n=>"Faltam "+n+" pontos para o próximo nível",maxlvl:"Nível máximo!",lvup:"Subiu de nível! ",badges:"Conquistas",gen_title:"Criar novo roteiro",f_region:"Região",f_days:"Dias",f_interests:"Interesses",f_pace:"Ritmo",btn_gen:"Gerar roteiro com IA (+30 🍯)",ai_note:"Demonstração: o roteiro vem de uma lista curada de lugares. Na versão final, a IA do Hachi Find cria roteiros personalizados e sugere empresas da plataforma. Confira os horários de funcionamento antes de ir.",few:"Esta região tem poucos lugares para esses interesses, então o roteiro ficou mais curto.",dayn:n=>"Dia "+n,checkin:"Check-in (+20 🍯)",visited:"✓ Visitado",my_trips:"Meus roteiros",no_trips:"Você ainda não criou roteiros.",logout:"Sair",find_biz:"Procurar empresas",days_n:n=>n+(n===1?" dia":" dias"),day_bonus:"Dia completo! +50 🍯",new_badge:"Nova conquista: ",trip_for:"Roteiro",lv:["Novato","Explorador","Viajante","Mestre do Japão"],bn:["Primeiro roteiro","3 roteiros","5 check-ins","Dia completo"],regions:{tokyo:"Tóquio",kansai:"Quioto e Osaka (Kansai)",hokkaido:"Hokkaido (Sapporo)",gunma:"Gunma"},ints:{food:"Gastronomia",culture:"Cultura e templos",nature:"Natureza",anime:"Anime e cultura pop",shopping:"Compras",onsen:"Onsen"},paces:{relaxed:"Tranquilo",normal:"Moderado",intense:"Intenso"},other:"Outro país"},
@@ -313,7 +314,7 @@ $("tripView").addEventListener("click",e=>{
   if(extra)setTimeout(()=>toast(t().day_bonus),600);
   renderDash();
 });
-initChrome();
+initChrome();sbLoadCompanies();
 {const n=/i=(\w+)/.exec(location.hash);if(n&&T.en.ints[n[1]])sel.add(n[1])}
 applyLang();
 {const m=/r=(\w+)/.exec(location.hash);if(m&&PLACES[m[1]])$("g-region").value=m[1]}

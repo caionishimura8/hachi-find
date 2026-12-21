@@ -210,9 +210,11 @@ function normCo(c){
   o.langs=o.langs||["PT"];o.contacts=o.contacts||{};
   return o;
 }
+let REMOTE_COS=[];
+const SHOW_SAMPLES=true; /* troque para false quando houver empresas reais suficientes */
 function allCompanies(){
   const mine=(lsGet("hf-companies",[])||[]).slice().reverse().map(normCo);
-  return mine.concat(SAMPLES.map(normCo));
+  return mine.concat(REMOTE_COS.map(normCo),SHOW_SAMPLES?SAMPLES.map(normCo):[]);
 }
 function regionOfPref(slug){const r=REGIONS.find(r=>r.prefs.includes(slug));return r?r.k:""}
 function planSort(a,b){return (b.plan||1)-(a.plan||1)}
