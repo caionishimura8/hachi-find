@@ -26,7 +26,7 @@ a{color:var(--honey-d)}
 .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
 .form{display:grid;gap:12px}
 .form label{display:grid;gap:5px;font-size:14px;font-weight:600}
-.form input[type=text],.form input[type=email],.form input[type=tel],.form input[type=date],.form select,.form textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:11px;min-height:44px;font-weight:400}
+.form input[type=text],.form input[type=email],.form input[type=password],.form input[type=tel],.form input[type=date],.form select,.form textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:11px;min-height:44px;font-weight:400}
 .form textarea{min-height:90px;resize:vertical}
 .err{color:var(--err);font-size:13px;font-weight:600;margin:0}
 .ok{color:var(--ok);font-weight:600;margin:6px 0 0}
@@ -93,3 +93,4 @@ body.hastab .toast{bottom:84px}
   .hnav a[aria-current="page"]{background:var(--ink);color:#fff}
   .top .wrap{gap:8px}
 }
+.box .linkbtn{display:block;margin:12px 0 0;text-align:left}

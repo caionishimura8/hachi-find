@@ -54,3 +54,82 @@ async function sbVisits(){
   let seen=false;try{seen=sessionStorage.getItem("hf-seen")==="1";sessionStorage.setItem("hf-seen","1")}catch(e){}
   try{const n=await sbFetch("rpc/"+(seen?"get_count":"hit_counter"),{method:"POST",body:{}});return typeof n==="number"?n:null}catch(e){return null}
 }
+
+/* ===== Login (Supabase Auth) ===== */
+const SB_SESS="hf-sb";
+const sbSess=()=>lsGet(SB_SESS,null);
+function sbSetSess(d){
+  if(!d){lsSet(SB_SESS,null);return}
+  lsSet(SB_SESS,{access:d.access_token,refresh:d.refresh_token,exp:Date.now()+((d.expires_in||3600)*1000),uid:d.user&&d.user.id,email:d.user&&d.user.email});
+}
+async function sbAuth(path,opt){
+  opt=opt||{};
+  const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),10000);
+  try{
+    const r=await fetch(SB_URL+"/auth/v1/"+path,{method:opt.method||"POST",signal:ctl.signal,
+      headers:Object.assign({apikey:SB_KEY,"Content-Type":"application/json"},opt.token?{Authorization:"Bearer "+opt.token}:{}),
+      body:opt.body===undefined?undefined:JSON.stringify(opt.body)});
+    let d=null;try{d=await r.json()}catch(e){}
+    return {ok:r.ok,status:r.status,data:d||{}};
+  }catch(e){return {ok:false,status:0,data:{}}}
+  finally{clearTimeout(tm)}
+}
+/* devolve um código simples: net | exists | weak | invalid | rate | other */
+function sbErr(res){
+  if(res.status===0)return "net";
+  const c=String(res.data.error_code||res.data.code||"")+" "+String(res.data.msg||res.data.error_description||res.data.message||"");
+  if(/already|exists/i.test(c))return "exists";
+  if(/weak|password/i.test(c)&&res.status===422)return "weak";
+  if(/invalid_credentials|Invalid login|invalid/i.test(c))return "invalid";
+  if(/not_confirmed|confirm/i.test(c))return "confirm";
+  if(res.status===429||/rate/i.test(c))return "rate";
+  return "other";
+}
+async function sbSignUp(email,password,meta){
+  const r=await sbAuth("signup",{body:{email,password,data:meta}});
+  if(!r.ok)return {ok:false,err:sbErr(r)};
+  if(r.data.access_token){sbSetSess(r.data);return {ok:true,session:true}}
+  return {ok:true,session:false};
+}
+async function sbSignIn(email,password){
+  const r=await sbAuth("token?grant_type=password",{body:{email,password}});
+  if(!r.ok)return {ok:false,err:sbErr(r)};
+  sbSetSess(r.data);return {ok:true};
+}
+async function sbToken(){
+  const s=sbSess();if(!s)return null;
+  if(s.exp-Date.now()>60000)return s.access;
+  const r=await sbAuth("token?grant_type=refresh_token",{body:{refresh_token:s.refresh}});
+  if(r.ok){sbSetSess(r.data);return r.data.access_token}
+  if(r.status===0)return s.access;          /* sem internet: tenta com o que tem */
+  sbSetSess(null);return null;               /* sessão inválida */
+}
+async function sbSignOut(){
+  const tk=await sbToken();sbSetSess(null);
+  if(tk)sbAuth("logout",{token:tk});
+}
+async function sbRecover(email){
+  const r=await sbAuth("recover?redirect_to="+encodeURIComponent(location.origin+"/roteiro.html"),{body:{email}});
+  return r.ok||r.status===200;
+}
+async function sbSetPassword(token,password){
+  const r=await sbAuth("user",{method:"PUT",token,body:{password}});
+  return r.ok?{ok:true}:{ok:false,err:sbErr(r)};
+}
+/* perfil + progresso do jogo */
+async function sbGetProfile(){
+  const s=sbSess(),tk=await sbToken();if(!s||!tk)return null;
+  try{const a=await sbFetch("profiles?id=eq."+encodeURIComponent(s.uid)+"&select=*",{headers:{Authorization:"Bearer "+tk}});return a&&a[0]?a[0]:null}catch(e){return null}
+}
+async function sbSaveProfile(u){
+  const s=sbSess(),tk=await sbToken();if(!s||!tk)return false;
+  try{
+    await sbFetch("profiles?id=eq."+encodeURIComponent(s.uid),{method:"PATCH",headers:{Authorization:"Bearer "+tk,Prefer:"return=minimal"},
+      body:{name:u.name,phone:u.phone||null,country:u.country||null,game:{points:u.points||0,badges:u.badges||[],trips:u.trips||[],checkins:u.checkins||0}}});
+    return true;
+  }catch(e){return false}
+}
+async function sbCreateProfile(u){
+  const s=sbSess(),tk=await sbToken();if(!s||!tk)return false;
+  try{await sbFetch("profiles",{method:"POST",headers:{Authorization:"Bearer "+tk,Prefer:"return=minimal,resolution=ignore-duplicates"},body:{id:s.uid,name:u.name||"",phone:u.phone||null,country:u.country||null,birth:u.birth||null}});return true}catch(e){return false}
+}
