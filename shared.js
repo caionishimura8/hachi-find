@@ -9,6 +9,7 @@ const CATS={
   limpeza:{t:"s",ic:"🧹",bg:"#22b8a8",pt:"Limpeza",en:"Cleaning",ja:"清掃",zh:"清洁服务",es:"Limpieza"},
   mudanca:{t:"s",ic:"🚚",bg:"#5b5fcf",pt:"Mudança e transporte",en:"Moving & delivery",ja:"引越し・運送",zh:"搬家与运输",es:"Mudanzas y transporte"},
   traducao:{t:"s",ic:"🌐",bg:"#3f6ee8",pt:"Tradução e documentos",en:"Translation & paperwork",ja:"翻訳・行政書士",zh:"翻译与文书",es:"Traducción y trámites"},
+  investimento:{t:"s",ic:"📈",bg:"#2f9e44",pt:"Investimentos",en:"Investments",ja:"投資",zh:"投资",es:"Inversiones"},
   contabilidade:{t:"s",ic:"🧾",bg:"#12b886",pt:"Contabilidade e impostos",en:"Accounting & tax",ja:"会計・税務",zh:"会计与税务",es:"Contabilidad e impuestos"},
   beleza:{t:"s",ic:"💇",bg:"#ff7fa5",pt:"Beleza",en:"Beauty",ja:"美容",zh:"美容美发",es:"Belleza"},
   saude:{t:"s",ic:"🩺",bg:"#ef4f73",pt:"Saúde e clínicas",en:"Health & clinics",ja:"医療・クリニック",zh:"健康与诊所",es:"Salud y clínicas"},
@@ -222,6 +223,7 @@ function planSort(a,b){return (b.plan||1)-(a.plan||1)}
 /* ===== Busca de categoria por texto livre (usada na busca e na IA do roteiro) ===== */
 const KW={
  cafe:["cafe","café","cafeteria","coffee","coffee shop","kissaten","喫茶","咖啡"],
+ investimento:["investimento","investimentos","consórcio","consorcio","investir","investment","invest","finanças","finanzas","投資","资产","投资","理财","inversión","inversiones","ademicon"],
  restaurante:["restaurante","restaurant","comer","comida","jantar","almoço","almoco","lunch","dinner","ramen","sushi","ご飯","レストラン","餐厅","cenar","comer"],
  hospedagem:["hotel","pousada","hostel","hospedagem","onde ficar","where to stay","宿","ホテル","旅馆","酒店","alojamiento","hospedaje"],
  saude:["médico","medico","doctor","hospital","clínica","clinica","dentista","dentist","病院","医院","医生"],
