@@ -445,10 +445,14 @@ $("rlist").addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(
 $("panel").addEventListener("click",e=>{
   const b=e.target.closest("[data-pref]");if(!b)return;
   pref=(pref===b.dataset.pref)?"":b.dataset.pref;renderMap();renderList();
-  if(pref)$("results").scrollIntoView({behavior:"smooth"});
+  if(pref)goResults();
 });
 
 /* ---------- categorias em ícones ---------- */
+function goResults(){
+  const go=b=>{const y=$("results").getBoundingClientRect().top+window.pageYOffset-68;window.scrollTo({top:Math.max(0,y),behavior:b})};
+  requestAnimationFrame(()=>{go("smooth");setTimeout(()=>{if(Math.abs($("results").getBoundingClientRect().top-68)>24)go("auto")},700);setTimeout(()=>{if(Math.abs($("results").getBoundingClientRect().top-68)>24)go("auto")},1500)});
+}
 function tilesHtml(type){
   return Object.keys(CATS).filter(k=>CATS[k].t===type).sort((a,b)=>CATS[a][lang].localeCompare(CATS[b][lang],HTML_LANG[lang])).map(k=>'<button type="button" class="tile" data-cat="'+k+'" aria-pressed="'+(cat===k)+'"><span class="ti" style="--c:'+CATS[k].bg+'" aria-hidden="true">'+CATS[k].ic+'</span><span class="lb">'+esc(CATS[k][lang])+'</span></button>').join("");
 }
@@ -456,7 +460,7 @@ function renderTiles(){$("tilesS").innerHTML=tilesHtml("s");$("tilesP").innerHTM
 document.getElementById("cats").addEventListener("click",e=>{
   const b=e.target.closest(".tile");if(!b)return;
   cat=(cat===b.dataset.cat)?"":b.dataset.cat;renderTiles();renderList();
-  if(cat)$("results").scrollIntoView({behavior:"smooth"});
+  if(cat)goResults();
 });
 
 /* ---------- carrosséis ---------- */
@@ -546,7 +550,7 @@ $("afil").addEventListener("click",e=>{
   if(x==="all"){cat="";region="";pref="";$("q").value=""}
   renderTiles();renderMap();renderList();
 });
-$("searchForm").addEventListener("submit",e=>{e.preventDefault();renderList();$("results").scrollIntoView({behavior:"smooth"})});
+$("searchForm").addEventListener("submit",e=>{e.preventDefault();renderList();goResults()});
 $("q").addEventListener("input",renderList);
 
 /* ---------- contador de visitas ----------
