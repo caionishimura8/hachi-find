@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hachi Find · Roteiros com IA</title>
+<meta name="claude:search" content="Página de roteiros de viagem pelo Japão do Hachi Find: a pessoa cria uma conta simples, escolhe região, dias, interesses e ritmo, recebe um roteiro dia a dia e faz check-in nos lugares para ganhar pontos de mel, níveis e conquistas. Em português, inglês, japonês e chinês, visual branco com azul-marinho e amarelo, para celular. Parecido com um planejador de viagem gamificado.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230d1426'/%3E%3Cpath d='M50 50C62 28 88 28 88 50C88 72 62 72 50 50' fill='none' stroke='%23f4b400' stroke-width='11'/%3E%3Cpath d='M50 50C38 28 12 28 12 50C12 72 38 72 50 50' fill='none' stroke='white' stroke-width='11'/%3E%3Cpath d='M36 78Q50 70 64 78' fill='none' stroke='%23f4b400' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="shared.css">
+<style>
+.page{padding:20px 0 60px}
+.page h1{font-size:25px;font-weight:800}
+.page .intro{color:var(--muted);margin:8px 0 16px}
+.back{display:inline-block;margin:12px 0 0;font-weight:700;text-decoration:none;color:var(--ink)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.box h2,.box h3{font-size:18px;margin-bottom:12px}
+.linkbtn{background:none;border:0;padding:6px 0;color:var(--honey-d);font-weight:700;cursor:pointer;text-decoration:underline}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.topline strong{font-size:20px}
+.lvcard{background:var(--ink);color:#fff;border-radius:16px;padding:16px;margin-bottom:14px}
+.lvrow{display:flex;gap:12px;align-items:center}
+.lvrow .em{font-size:38px}
+.lvname{font-weight:800;font-size:19px;color:var(--honey)}
+.bar{height:10px;background:#2a3454;border-radius:999px;overflow:hidden;margin:12px 0 6px}
+.bar i{display:block;height:100%;background:var(--honey);border-radius:999px}
+.lvnote{font-size:13px;color:#d7dcea}
+.badges{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.bd{text-align:center;border:1px solid var(--line);border-radius:12px;padding:10px 4px;font-size:12px;font-weight:700}
+.bd .em{display:block;font-size:26px}
+.bd.off{opacity:.35;filter:grayscale(1)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--honey);border-color:var(--honey);color:#0d1426;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.day{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
+.day h4{margin:0 0 8px;font-size:15px}
+.stop{display:grid;grid-template-columns:52px 1fr;gap:4px 10px;align-items:center;margin-bottom:12px}
+.time{font-weight:800;color:var(--honey-d)}
+.sinfo{display:grid;gap:4px}
+.stop .btn{grid-column:2;min-height:38px;padding:6px 12px;justify-self:start}
+.stop .btn[disabled]{opacity:.7;cursor:default}
+.tlist{display:grid;gap:8px}
+.tlist button{display:flex;justify-content:space-between;gap:8px;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;cursor:pointer}
+.tlist button[aria-pressed="true"]{border-color:var(--honey);background:#fff8e0}
+.dash{display:grid;gap:0}
+.colR .box:first-child{margin-top:0}
+@media(min-width:900px){.dash{grid-template-columns:400px 1fr;gap:22px;align-items:start}.colL{position:sticky;top:78px}.page h1{font-size:32px}}
+@media(min-width:900px){#authView{max-width:560px}}
+.lvrow .av{flex:0 0 auto;background:#fff6d6;border-radius:50%;padding:6px 6px 0;overflow:hidden}
+.pbtns{grid-column:2;display:flex;gap:8px;flex-wrap:wrap}
+.pbtns .btn{min-height:38px;padding:6px 12px}
+.stop .tag.sp{background:#fff1bf;color:#6b4b00}
+.stop .tag.pt{background:var(--ink);color:#ffd54a}
+.miss{font-size:13px;color:var(--muted);margin:6px 0 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:999px;padding:10px 18px;font-weight:700;z-index:80;max-width:92vw;text-align:center}
+.toast[hidden]{display:none}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap wide">
+    <a class="logo" href="index.html"><span data-logomark></span><span>Hachi <small>Find</small></span></a>
+    <div class="hdr-r"><div data-langmenu></div><div data-menu></div></div>
+  </div>
+</header>
+
+<main class="page"><div class="wrap wide">
+  <a class="back" href="index.html" data-i18n="back">…</a>
+  <h1 data-i18n="h1" style="margin-top:12px">…</h1>
+  <p class="intro" data-i18n="sub">…</p>
+
+  <section id="authView">
+    <div class="box" id="signupBox">
+      <h2 data-i18n="su_title">…</h2>
+      <form class="form" id="signupForm" novalidate>
+        <label><span data-i18n="f_name">…</span><input id="s-name" type="text" autocomplete="name" maxlength="80"></label>
+        <label><span data-i18n="f_email">…</span><input id="s-email" type="email" autocomplete="email" maxlength="120"></label>
+        <label><span data-i18n="f_phone">…</span><input id="s-phone" type="tel" autocomplete="tel" maxlength="30"></label>
+        <label><span data-i18n="f_country">…</span><select id="s-country"></select></label>
+        <label><span data-i18n="f_birth">…</span><input id="s-birth" type="date"></label>
+        <div class="hint" id="ageShow"></div>
+        <label class="checks"><input id="s-consent" type="checkbox"> <span data-i18n="consent">…</span></label>
+        <p class="err" id="suErr" hidden></p>
+        <button class="btn" type="submit" data-i18n="btn_signup">…</button>
+        <p class="demo" data-i18n="demo">…</p>
+      </form>
+      <button class="linkbtn" type="button" id="toLogin" data-i18n="have_acc">…</button>
+    </div>
+    <div class="box" id="loginBox" hidden>
+      <h2 data-i18n="li_title">…</h2>
+      <form class="form" id="loginForm" novalidate>
+        <label><span data-i18n="f_email">…</span><input id="l-email" type="email" autocomplete="email"></label>
+        <p class="err" id="liErr" hidden></p>
+        <button class="btn" type="submit" data-i18n="btn_login">…</button>
+        <p class="demo" data-i18n="demo">…</p>
+      </form>
+      <button class="linkbtn" type="button" id="toSignup" data-i18n="no_acc">…</button>
+    </div>
+  </section>
+
+  <section id="dashView" hidden>
+    <div class="topline"><strong id="hello"></strong><button class="btn ghost" type="button" id="logout" data-i18n="logout" style="min-height:38px;padding:6px 12px">…</button></div>
+    <div class="dash"><div class="colL">
+    <div class="lvcard" id="lvCard"></div>
+    <div class="box"><h3 data-i18n="badges">…</h3><div class="badges" id="badges"></div></div>
+
+    <div class="box">
+      <h3 data-i18n="gen_title">…</h3>
+      <form class="form" id="genForm">
+        <label><span data-i18n="f_region">…</span><select id="g-region"></select></label>
+        <div class="two">
+          <label><span data-i18n="f_days">…</span><select id="g-days"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
+          <label><span data-i18n="f_pace">…</span><select id="g-pace"></select></label>
+        </div>
+        <div><span class="fieldtitle" data-i18n="f_interests">…</span><div class="chips" id="g-ints" style="margin-top:8px"></div></div>
+        <label><span data-i18n="f_ask">…</span><input id="g-ask" type="text" maxlength="80" data-i18n-ph="ph_ask" autocomplete="off"></label>
+        <button class="btn" type="submit" data-i18n="btn_gen">…</button>
+      </form>
+    </div>
+
+    </div><div class="colR">
+    <div id="tripView"></div>
+    <div class="box" id="myBox"><h3 data-i18n="my_trips">…</h3><div id="myTrips" class="tlist"></div></div>
+    <a class="btn ghost" href="index.html#results" data-i18n="find_biz">…</a>
+    </div></div>
+  </section>
+</div></main>
+<div class="toast" id="toast" hidden></div>
+
+<script src="shared.js"></script>
+<script>
+const T={
+pt:{back:"← Início",h1:"Roteiros com IA para o Japão",sub:"Crie sua conta, gere roteiros e ganhe pontos de mel 🍯",su_title:"Criar conta",li_title:"Entrar",f_name:"Nome completo",f_email:"E-mail",f_phone:"Telefone (opcional)",f_country:"País",pick:"Escolha…",f_birth:"Data de nascimento",age_lbl:"Idade: ",consent:"Concordo com a política de privacidade e com o uso dos meus dados para criar roteiros.",btn_signup:"Criar conta e ganhar 50 🍯",have_acc:"Já tenho conta",no_acc:"Criar uma conta",btn_login:"Entrar",login_err:"Não encontrei conta com esse e-mail neste aparelho.",e_name:"Informe seu nome completo.",e_email:"E-mail inválido.",e_country:"Escolha o país.",e_birth:"Informe a data de nascimento.",e_age:"O cadastro é para maiores de 18 anos.",e_consent:"É preciso aceitar para continuar.",demo:"Demonstração: os dados ficam só neste aparelho e nada é enviado.",hello:"Olá, ",level:"Nível ",pts:"pontos",to_next:n=>"Faltam "+n+" pontos para o próximo nível",maxlvl:"Nível máximo!",lvup:"Subiu de nível! ",badges:"Conquistas",gen_title:"Criar novo roteiro",f_region:"Região",f_days:"Dias",f_interests:"Interesses",f_pace:"Ritmo",btn_gen:"Gerar roteiro com IA (+30 🍯)",ai_note:"Demonstração: o roteiro vem de uma lista curada de lugares. Na versão final, a IA do Hachi Find cria roteiros personalizados e sugere empresas da plataforma. Confira os horários de funcionamento antes de ir.",few:"Esta região tem poucos lugares para esses interesses, então o roteiro ficou mais curto.",dayn:n=>"Dia "+n,checkin:"Check-in (+20 🍯)",visited:"✓ Visitado",my_trips:"Meus roteiros",no_trips:"Você ainda não criou roteiros.",logout:"Sair",find_biz:"Procurar empresas",days_n:n=>n+(n===1?" dia":" dias"),day_bonus:"Dia completo! +50 🍯",new_badge:"Nova conquista: ",trip_for:"Roteiro",lv:["Novato","Explorador","Viajante","Mestre do Japão"],bn:["Primeiro roteiro","3 roteiros","5 check-ins","Dia completo"],regions:{tokyo:"Tóquio",kansai:"Quioto e Osaka (Kansai)",hokkaido:"Hokkaido (Sapporo)",gunma:"Gunma"},ints:{food:"Gastronomia",culture:"Cultura e templos",nature:"Natureza",anime:"Anime e cultura pop",shopping:"Compras",onsen:"Onsen"},paces:{relaxed:"Tranquilo",normal:"Moderado",intense:"Intenso"},other:"Outro país"},
+en:{back:"← Home",h1:"AI trip planner for Japan",sub:"Sign up, build itineraries and earn honey points 🍯",su_title:"Create account",li_title:"Log in",f_name:"Full name",f_email:"Email",f_phone:"Phone (optional)",f_country:"Country",pick:"Choose…",f_birth:"Date of birth",age_lbl:"Age: ",consent:"I agree to the privacy policy and to the use of my data to create itineraries.",btn_signup:"Create account and earn 50 🍯",have_acc:"I already have an account",no_acc:"Create an account",btn_login:"Log in",login_err:"No account with this email on this device.",e_name:"Enter your full name.",e_email:"Invalid email.",e_country:"Choose your country.",e_birth:"Enter your date of birth.",e_age:"Sign-up is for people aged 18 or over.",e_consent:"You need to accept to continue.",demo:"Demo: your data stays on this device only and nothing is sent.",hello:"Hello, ",level:"Level ",pts:"points",to_next:n=>n+" points to the next level",maxlvl:"Top level!",lvup:"Level up! ",badges:"Achievements",gen_title:"Create a new itinerary",f_region:"Region",f_days:"Days",f_interests:"Interests",f_pace:"Pace",btn_gen:"Generate itinerary with AI (+30 🍯)",ai_note:"Demo: the itinerary comes from a curated list of places. In the final version, Hachi Find's AI builds personalized itineraries and suggests businesses from the platform. Check opening hours before you go.",few:"This region has few places for these interests, so the itinerary is shorter.",dayn:n=>"Day "+n,checkin:"Check in (+20 🍯)",visited:"✓ Visited",my_trips:"My itineraries",no_trips:"You haven't created any itineraries yet.",logout:"Log out",find_biz:"Find businesses",days_n:n=>n+(n===1?" day":" days"),day_bonus:"Day complete! +50 🍯",new_badge:"New achievement: ",trip_for:"Itinerary",lv:["Rookie","Explorer","Traveler","Japan Master"],bn:["First itinerary","3 itineraries","5 check-ins","Full day"],regions:{tokyo:"Tokyo",kansai:"Kyoto & Osaka (Kansai)",hokkaido:"Hokkaido (Sapporo)",gunma:"Gunma"},ints:{food:"Food",culture:"Culture & temples",nature:"Nature",anime:"Anime & pop culture",shopping:"Shopping",onsen:"Onsen"},paces:{relaxed:"Relaxed",normal:"Moderate",intense:"Packed"},other:"Other country"},
+ja:{back:"← ホーム",h1:"AIで作る日本旅行プラン",sub:"登録してプランを作り、ハチミツポイント🍯を貯めよう",su_title:"アカウント作成",li_title:"ログイン",f_name:"氏名",f_email:"メールアドレス",f_phone:"電話番号（任意）",f_country:"国",pick:"選択してください…",f_birth:"生年月日",age_lbl:"年齢：",consent:"プライバシーポリシーと、プラン作成のためのデータ利用に同意します。",btn_signup:"登録して50🍯をもらう",have_acc:"アカウントをお持ちの方",no_acc:"アカウントを作成",btn_login:"ログイン",login_err:"この端末には、そのメールアドレスのアカウントがありません。",e_name:"氏名を入力してください。",e_email:"メールアドレスが無効です。",e_country:"国を選択してください。",e_birth:"生年月日を入力してください。",e_age:"ご登録は18歳以上の方に限ります。",e_consent:"続けるには同意が必要です。",demo:"デモ：データはこの端末にのみ保存され、何も送信されません。",hello:"こんにちは、",level:"レベル ",pts:"ポイント",to_next:n=>"次のレベルまであと"+n+"ポイント",maxlvl:"最高レベル！",lvup:"レベルアップ！",badges:"実績",gen_title:"新しいプランを作る",f_region:"地域",f_days:"日数",f_interests:"興味",f_pace:"ペース",btn_gen:"AIでプランを作る（+30🍯）",ai_note:"デモ：プランは厳選した場所リストから作成されます。正式版では、Hachi FindのAIが個別のプランを作り、プラットフォームの企業も提案します。訪問前に営業時間をご確認ください。",few:"この地域には、選んだ興味に合う場所が少ないため、プランが短くなりました。",dayn:n=>n+"日目",checkin:"チェックイン（+20🍯）",visited:"✓ 訪問済み",my_trips:"マイプラン",no_trips:"まだプランがありません。",logout:"ログアウト",find_biz:"企業を探す",days_n:n=>n+"日間",day_bonus:"1日達成！ +50🍯",new_badge:"新しい実績：",trip_for:"プラン",lv:["ビギナー","エクスプローラー","トラベラー","日本マスター"],bn:["初めてのプラン","3つのプラン","5回チェックイン","1日完了"],regions:{tokyo:"東京",kansai:"京都・大阪（関西）",hokkaido:"北海道（札幌）",gunma:"群馬"},ints:{food:"グルメ",culture:"文化・寺社",nature:"自然",anime:"アニメ・ポップカルチャー",shopping:"ショッピング",onsen:"温泉"},paces:{relaxed:"ゆったり",normal:"ふつう",intense:"ぎっしり"},other:"その他の国"},
+zh:{back:"← 首页",h1:"AI 日本行程规划",sub:"注册、生成行程并赚取蜂蜜积分 🍯",su_title:"创建账户",li_title:"登录",f_name:"姓名",f_email:"邮箱",f_phone:"电话（选填）",f_country:"国家/地区",pick:"请选择…",f_birth:"出生日期",age_lbl:"年龄：",consent:"我同意隐私政策，并同意使用我的数据来生成行程。",btn_signup:"创建账户并获得 50 🍯",have_acc:"我已有账户",no_acc:"创建账户",btn_login:"登录",login_err:"此设备上没有该邮箱对应的账户。",e_name:"请填写姓名。",e_email:"邮箱无效。",e_country:"请选择国家/地区。",e_birth:"请填写出生日期。",e_age:"仅限 18 岁及以上人士注册。",e_consent:"需要同意才能继续。",demo:"演示：数据仅保存在此设备上，不会发送任何内容。",hello:"你好，",level:"等级 ",pts:"积分",to_next:n=>"距离下一等级还差 "+n+" 积分",maxlvl:"已达最高等级！",lvup:"升级了！",badges:"成就",gen_title:"创建新行程",f_region:"地区",f_days:"天数",f_interests:"兴趣",f_pace:"节奏",btn_gen:"用 AI 生成行程（+30 🍯）",ai_note:"演示：行程来自精选地点列表。正式版中，Hachi Find 的 AI 会生成个性化行程，并推荐平台上的商家。出发前请确认营业时间。",few:"该地区符合这些兴趣的地点较少，所以行程较短。",dayn:n=>"第"+n+"天",checkin:"打卡（+20 🍯）",visited:"✓ 已到访",my_trips:"我的行程",no_trips:"您还没有创建行程。",logout:"退出",find_biz:"查找商家",days_n:n=>n+" 天",day_bonus:"完成一天！+50 🍯",new_badge:"新成就：",trip_for:"行程",lv:["新手","探索者","旅行者","日本达人"],bn:["第一个行程","3 个行程","5 次打卡","完整一天"],regions:{tokyo:"东京",kansai:"京都与大阪（关西）",hokkaido:"北海道（札幌）",gunma:"群马"},ints:{food:"美食",culture:"文化与寺庙",nature:"自然",anime:"动漫与流行文化",shopping:"购物",onsen:"温泉"},paces:{relaxed:"轻松",normal:"适中",intense:"紧凑"},other:"其他国家/地区"}
+};
+
+Object.assign(T.pt,{f_ask:"Peça algo à IA (opcional)",ph_ask:"Ex.: uma cafeteria, restaurante brasileiro",partner:"🐝 Parceiro Hachi Find",sponsored:"Patrocinado",view_co:"Ver empresa",no_partner:(c,r)=>"Ainda não há "+c.toLowerCase()+" cadastrado(a) em "+r+". ",invite:"Indique uma empresa",ai_note:"Demonstração: o roteiro vem de uma lista curada de lugares e, se você pedir algo (ex.: cafeteria), a IA escolhe empresas cadastradas na plataforma, com os planos pagos primeiro e sinalizados como patrocinados. Na versão final, a IA do Hachi Find cria roteiros personalizados. Confira os horários de funcionamento antes de ir."});
+Object.assign(T.en,{f_ask:"Ask the AI for something (optional)",ph_ask:"E.g. a café, a Brazilian restaurant",partner:"🐝 Hachi Find partner",sponsored:"Sponsored",view_co:"View business",no_partner:(c,r)=>"No "+c.toLowerCase()+" is registered in "+r+" yet. ",invite:"Suggest a business",ai_note:"Demo: the itinerary comes from a curated list of places and, if you ask for something (e.g. a café), the AI picks businesses registered on the platform, with paid plans first and marked as sponsored. In the final version, Hachi Find's AI builds personalized itineraries. Check opening hours before you go."});
+Object.assign(T.ja,{f_ask:"AIにリクエスト（任意）",ph_ask:"例：カフェ、ブラジル料理のレストラン",partner:"🐝 Hachi Findパートナー",sponsored:"広告",view_co:"企業を見る",no_partner:(c,r)=>r+"には、まだ"+c+"の登録がありません。",invite:"企業を紹介する",ai_note:"デモ：プランは厳選した場所リストから作成され、カフェなどをリクエストすると、AIがプラットフォームに登録された企業を選びます（有料プランが優先され、広告と表示されます）。正式版では、Hachi FindのAIが個別のプランを作成します。訪問前に営業時間をご確認ください。"});
+Object.assign(T.zh,{f_ask:"向 AI 提出需求（选填）",ph_ask:"例如：一家咖啡馆、巴西餐厅",partner:"🐝 Hachi Find 合作商家",sponsored:"广告",view_co:"查看商家",no_partner:(c,r)=>r+"目前还没有登记的"+c+"。",invite:"推荐商家",ai_note:"演示：行程来自精选地点列表；如果您提出需求（例如咖啡馆），AI 会从平台已登记的商家中挑选，付费套餐优先并标注为广告。正式版中，Hachi Find 的 AI 会生成个性化行程。出发前请确认营业时间。"});
+T.es=Object.assign({},T.en,{back:"← Inicio",h1:"Itinerarios con IA para Japón",sub:"Crea tu cuenta, genera itinerarios y gana puntos de miel 🍯",su_title:"Crear cuenta",li_title:"Iniciar sesión",f_name:"Nombre completo",f_email:"Correo electrónico",f_phone:"Teléfono (opcional)",f_country:"País",pick:"Elige…",f_birth:"Fecha de nacimiento",age_lbl:"Edad: ",consent:"Acepto la política de privacidad y el uso de mis datos para crear itinerarios.",btn_signup:"Crear cuenta y ganar 50 🍯",have_acc:"Ya tengo cuenta",no_acc:"Crear una cuenta",btn_login:"Entrar",login_err:"No encontré una cuenta con ese correo en este dispositivo.",e_name:"Escribe tu nombre completo.",e_email:"Correo no válido.",e_country:"Elige el país.",e_birth:"Indica la fecha de nacimiento.",e_age:"El registro es para mayores de 18 años.",e_consent:"Debes aceptar para continuar.",demo:"Demostración: los datos quedan solo en este dispositivo y no se envía nada.",hello:"Hola, ",level:"Nivel ",pts:"puntos",to_next:n=>"Faltan "+n+" puntos para el siguiente nivel",maxlvl:"¡Nivel máximo!",lvup:"¡Subiste de nivel! ",badges:"Logros",gen_title:"Crear un nuevo itinerario",f_region:"Región",f_days:"Días",f_interests:"Intereses",f_pace:"Ritmo",btn_gen:"Generar itinerario con IA (+30 🍯)",few:"Esta región tiene pocos lugares para esos intereses, así que el itinerario quedó más corto.",dayn:n=>"Día "+n,checkin:"Check-in (+20 🍯)",visited:"✓ Visitado",my_trips:"Mis itinerarios",no_trips:"Aún no has creado itinerarios.",logout:"Salir",find_biz:"Buscar empresas",days_n:n=>n+(n===1?" día":" días"),day_bonus:"¡Día completo! +50 🍯",new_badge:"Nuevo logro: ",trip_for:"Itinerario",lv:["Novato","Explorador","Viajero","Maestro de Japón"],bn:["Primer itinerario","3 itinerarios","5 check-ins","Día completo"],regions:{tokyo:"Tokio",kansai:"Kioto y Osaka (Kansai)",hokkaido:"Hokkaido (Sapporo)",gunma:"Gunma"},ints:{food:"Gastronomía",culture:"Cultura y templos",nature:"Naturaleza",anime:"Anime y cultura pop",shopping:"Compras",onsen:"Onsen"},paces:{relaxed:"Tranquilo",normal:"Moderado",intense:"Intenso"},other:"Otro país",f_ask:"Pídele algo a la IA (opcional)",ph_ask:"Ej.: una cafetería, restaurante brasileño",partner:"🐝 Socio de Hachi Find",sponsored:"Patrocinado",view_co:"Ver empresa",no_partner:(c,r)=>"Aún no hay "+c.toLowerCase()+" registrada en "+r+". ",invite:"Recomienda una empresa",ai_note:"Demostración: el itinerario sale de una lista curada de lugares y, si pides algo (ej.: una cafetería), la IA elige empresas registradas en la plataforma, con los planes de pago primero y marcadas como patrocinadas. En la versión final, la IA de Hachi Find crea itinerarios personalizados. Revisa los horarios antes de ir."});
+const PLACES={
+ tokyo:[{n:"Tsukiji Outer Market (築地場外市場)",i:"food"},{n:"Tokyo Ramen Street, Tokyo Station (東京ラーメンストリート)",i:"food"},{n:"Senso-ji, Asakusa (浅草寺)",i:"culture"},{n:"Meiji Shrine (明治神宮)",i:"culture"},{n:"Shinjuku Gyoen (新宿御苑)",i:"nature"},{n:"Yoyogi Park (代々木公園)",i:"nature"},{n:"Akihabara (秋葉原)",i:"anime"},{n:"Nakano Broadway (中野ブロードウェイ)",i:"anime"},{n:"Shibuya (渋谷)",i:"shopping"},{n:"Ginza (銀座)",i:"shopping"},{n:"Hakone Onsen day trip (箱根温泉)",i:"onsen"}],
+ kansai:[{n:"Dotonbori, Osaka (道頓堀)",i:"food"},{n:"Nishiki Market, Kyoto (錦市場)",i:"food"},{n:"Fushimi Inari Taisha (伏見稲荷大社)",i:"culture"},{n:"Kiyomizu-dera (清水寺)",i:"culture"},{n:"Kinkaku-ji (金閣寺)",i:"culture"},{n:"Arashiyama Bamboo Grove (嵐山の竹林)",i:"nature"},{n:"Nara Park (奈良公園)",i:"nature"},{n:"Den Den Town, Osaka (日本橋でんでんタウン)",i:"anime"},{n:"Shinsaibashi, Osaka (心斎橋)",i:"shopping"},{n:"Teramachi Kyogoku, Kyoto (寺町京極)",i:"shopping"},{n:"Arima Onsen, Kobe (有馬温泉)",i:"onsen"}],
+ hokkaido:[{n:"Nijo Market, Sapporo (二条市場)",i:"food"},{n:"Sapporo Ramen Alley (ラーメン横丁)",i:"food"},{n:"Hokkaido Shrine (北海道神宮)",i:"culture"},{n:"Otaru Canal (小樽運河)",i:"culture"},{n:"Odori Park (大通公園)",i:"nature"},{n:"Moerenuma Park (モエレ沼公園)",i:"nature"},{n:"Tanukikoji Shopping Street (狸小路商店街)",i:"shopping"},{n:"Jozankei Onsen (定山渓温泉)",i:"onsen"}],
+ gunma:[{n:"Himokawa udon, Kiryu (桐生のひもかわうどん)",i:"food"},{n:"Tomioka Silk Mill (富岡製糸場)",i:"culture"},{n:"Haruna Shrine (榛名神社)",i:"culture"},{n:"Shorinzan Daruma-ji, Takasaki (少林山達磨寺)",i:"culture"},{n:"Oze National Park (尾瀬国立公園)",i:"nature"},{n:"Lake Haruna (榛名湖)",i:"nature"},{n:"Mt. Haruna, the model for Mt. Akina in Initial D (榛名山)",i:"anime"},{n:"Kusatsu Onsen, Yubatake (草津温泉 湯畑)",i:"onsen"},{n:"Ikaho Onsen stone steps (伊香保温泉 石段街)",i:"onsen"}]
+};
+const COUNTRIES=["BR","JP","US","PT","CN","TW","HK","KR","GB","CA","AU","ES","DE","FR","IT","AR","MX","PE","PH","VN","TH","SG","IN","ID"];
+const TH=[0,100,250,500],LV_ICON=["🌱","🧭","🗾","👑"],BADGE=[["first","🗺️"],["three","🎒"],["five","📍"],["day","✅"]];
+const $=id=>document.getElementById(id);
+let lang=pickLang(Object.keys(T)),user=lsGet("hf-user",null),session=lsGet("hf-session",null),sel=new Set(),current=null;
+const t=()=>T[lang];
+const logged=()=>user&&session&&session===user.email;
+const save=()=>lsSet("hf-user",user);
+function lvIdx(p){let i=0;TH.forEach((x,k)=>{if(p>=x)i=k});return i}
+function ageOf(b){if(!b)return null;const d=new Date(b+"T00:00:00");if(isNaN(d))return null;const n=new Date();let a=n.getFullYear()-d.getFullYear();const m=n.getMonth()-d.getMonth();if(m<0||(m===0&&n.getDate()<d.getDate()))a--;return a}
+let toastT;function toast(m){const e=$("toast");e.textContent=m;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>e.hidden=true,2600)}
+function award(n){
+  const before=lvIdx(user.points);user.points+=n;save();
+  toast("+"+n+" 🍯");
+  if(logged())renderDash();
+  if(lvIdx(user.points)>before)setTimeout(()=>toast(t().lvup+LV_ICON[lvIdx(user.points)]+" "+t().lv[lvIdx(user.points)]),1400);
+}
+function giveBadge(k){if(user.badges.includes(k))return;user.badges.push(k);save();const i=BADGE.findIndex(b=>b[0]===k);setTimeout(()=>toast(t().new_badge+BADGE[i][1]+" "+t().bn[i]),900)}
+
+/* ---------- preencher selects e textos ---------- */
+function fillSelects(){
+  const cs=$("s-country").value||"",rg=$("g-region").value||"",pc=$("g-pace").value||"normal";
+  const names=(()=>{try{return new Intl.DisplayNames([HTML_LANG[lang]],{type:"region"})}catch(e){return null}})();
+  const opts=COUNTRIES.map(c=>[c,names?names.of(c):c]).sort((a,b)=>a[1].localeCompare(b[1],HTML_LANG[lang]));
+  $("s-country").innerHTML='<option value="">'+t().pick+'</option>'+opts.map(o=>'<option value="'+o[0]+'">'+esc(o[1])+'</option>').join("")+'<option value="OTHER">'+t().other+'</option>';
+  $("s-country").value=cs;
+  $("g-region").innerHTML=Object.keys(PLACES).map(k=>'<option value="'+k+'">'+t().regions[k]+'</option>').join("");
+  if(rg)$("g-region").value=rg;
+  $("g-pace").innerHTML=Object.keys(t().paces).map(k=>'<option value="'+k+'">'+t().paces[k]+'</option>').join("");
+  $("g-pace").value=pc;
+  $("g-ints").innerHTML=Object.keys(t().ints).map(k=>'<button type="button" class="chip" data-int="'+k+'" aria-pressed="'+sel.has(k)+'">'+t().ints[k]+'</button>').join("");
+}
+function showAge(){const a=ageOf($("s-birth").value);$("ageShow").textContent=a===null||a<0||a>120?"":t().age_lbl+a}
+
+/* ---------- painel ---------- */
+function renderDash(){
+  $("hello").textContent=t().hello+user.name.split(" ")[0]+" 👋";
+  const i=lvIdx(user.points),max=i>=TH.length-1;
+  const pct=max?100:Math.round((user.points-TH[i])/(TH[i+1]-TH[i])*100);
+  $("lvCard").innerHTML='<div class="lvrow"><div class="av">'+avatarHtml(i,68)+'</div><div><div class="lvname">'+t().level+(i+1)+' · '+t().lv[i]+'</div><div>🍯 '+user.points+' '+t().pts+'</div></div></div><div class="bar"><i style="width:'+pct+'%"></i></div><div class="lvnote">'+(max?t().maxlvl:t().to_next(TH[i+1]-user.points))+'</div>';
+  $("badges").innerHTML=BADGE.map((b,k)=>'<div class="bd'+(user.badges.includes(b[0])?'':' off')+'"><span class="em">'+b[1]+'</span>'+t().bn[k]+'</div>').join("");
+  renderTrips();
+}
+function stopHtml(tr,di,si,s,L){
+  const key=tr.id+'|'+di+'|'+si,ck='<button type="button" class="btn'+(s.done?' ghost':'')+'" data-ck="'+key+'"'+(s.done?' disabled':'')+'>'+(s.done?L.visited:L.checkin)+'</button>';
+  if(s.co){
+    return '<div class="stop"><div class="time">'+s.time+'</div><div class="sinfo"><b>'+esc(s.n)+'</b><span><span class="tag pt">'+L.partner+'</span> '+(s.co.plan>=2?'<span class="tag sp">'+L.sponsored+'</span> ':'')+'<span class="tag">'+(CATS[s.co.cat]?CATS[s.co.cat].ic+' '+esc(CATS[s.co.cat][lang]):'')+'</span></span><span class="demo">'+esc(s.co.loc||"")+'</span></div><div class="pbtns">'+ck+'<a class="btn ghost" href="index.html#c='+encodeURIComponent(s.co.id)+'">'+L.view_co+'</a></div></div>';
+  }
+  return '<div class="stop"><div class="time">'+s.time+'</div><div class="sinfo"><b>'+esc(s.n)+'</b><span><span class="tag">'+(L.ints[s.i]||"")+'</span></span></div>'+ck+'</div>';
+}
+function tripHtml(tr){
+  const L=t();
+  const miss=(tr.missing||[]).map(k=>'<p class="miss">'+L.no_partner(CATS[k][lang],L.regions[tr.region])+'<a href="empresa.html">'+L.invite+'</a></p>').join("");
+  return '<div class="box"><h3>'+L.trip_for+': '+L.regions[tr.region]+' · '+L.days_n(tr.days.length)+'</h3>'+(tr.short?'<p class="demo">'+L.few+'</p>':'')+
+   tr.days.map((d,di)=>'<div class="day"><h4>'+L.dayn(di+1)+'</h4>'+d.stops.map((s,si)=>stopHtml(tr,di,si,s,L)).join("")+'</div>').join("")+miss+
+   '<p class="demo" style="margin-top:12px">'+L.ai_note+'</p></div>';
+}
+function renderTrips(){
+  const L=t();
+  $("myTrips").innerHTML=user.trips.length?user.trips.map(tr=>'<button type="button" data-open="'+tr.id+'" aria-pressed="'+(current===tr.id)+'"><span>'+L.regions[tr.region]+' · '+L.days_n(tr.days.length)+'</span><span>'+tr.days.reduce((a,d)=>a+d.stops.filter(s=>s.done).length,0)+'/'+tr.days.reduce((a,d)=>a+d.stops.length,0)+' ✓</span></button>').join(""):'<div class="demo">'+L.no_trips+'</div>';
+  const tr=user.trips.find(x=>x.id===current);
+  $("tripView").innerHTML=tr?tripHtml(tr):"";
+}
+function render(){
+  const on=logged();
+  $("authView").hidden=on;$("dashView").hidden=!on;
+  if(on)renderDash();
+}
+function applyLang(){
+  markLang(lang);
+  document.querySelectorAll("[data-i18n]").forEach(e=>{const v=t()[e.dataset.i18n];if(typeof v==="string")e.textContent=v});
+  document.title="Hachi Find · "+t().h1;
+  fillSelects();showAge();render();
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-lang]");if(!b)return;lang=b.dataset.lang;saveLang(lang);applyLang()});
+
+/* ---------- cadastro e login ---------- */
+$("s-birth").max=new Date().toISOString().slice(0,10);
+$("s-birth").addEventListener("input",showAge);
+$("toLogin").addEventListener("click",()=>{$("signupBox").hidden=true;$("loginBox").hidden=false});
+$("toSignup").addEventListener("click",()=>{$("loginBox").hidden=true;$("signupBox").hidden=false});
+$("signupForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const name=$("s-name").value.trim(),email=$("s-email").value.trim().toLowerCase(),phone=$("s-phone").value.trim(),country=$("s-country").value,birth=$("s-birth").value;
+  const fail=m=>{$("suErr").textContent=t()[m];$("suErr").hidden=false};
+  $("suErr").hidden=true;
+  if(name.length<2)return fail("e_name");
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return fail("e_email");
+  if(!country)return fail("e_country");
+  const a=ageOf(birth);
+  if(a===null||a<0||a>120)return fail("e_birth");
+  if(a<18)return fail("e_age");
+  if(!$("s-consent").checked)return fail("e_consent");
+  user={name,email,phone,country,birth,points:0,badges:[],trips:[],checkins:0};
+  session=email;lsSet("hf-session",session);save();
+  render();award(50);
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+$("loginForm").addEventListener("submit",e=>{
+  e.preventDefault();$("liErr").hidden=true;
+  const email=$("l-email").value.trim().toLowerCase();
+  if(user&&user.email===email){session=email;lsSet("hf-session",session);render()}
+  else{$("liErr").textContent=t().login_err;$("liErr").hidden=false}
+});
+$("logout").addEventListener("click",()=>{session=null;lsSet("hf-session",null);current=null;render();window.scrollTo({top:0})});
+
+/* ---------- gerador de roteiro (demonstração, sem IA real) ---------- */
+$("g-ints").addEventListener("click",e=>{const b=e.target.closest("[data-int]");if(!b)return;const k=b.dataset.int;sel.has(k)?sel.delete(k):sel.add(k);b.setAttribute("aria-pressed",String(sel.has(k)))});
+const TIMES={1:["10:00"],2:["10:30","15:00"],3:["10:00","13:30","17:00"],4:["09:30","12:30","15:30","18:30"]};
+PLACES.tokyo.push({n:"Suga Shrine stairs, Yotsuya — Your Name (須賀神社の階段)",i:"anime"},{n:"Kanda Myojin — Love Live! (神田明神)",i:"anime"});
+PLACES.kansai.push({n:"Uji Bridge & Byodo-in — Hibike! Euphonium (宇治橋・平等院)",i:"anime"});
+PLACES.hokkaido.push({n:"Historical Village of Hokkaido — Golden Kamuy (北海道開拓の村)",i:"anime"},{n:"Upopoy, Shiraoi — Ainu culture (ウポポイ)",i:"anime"});
+PLACES.gunma.push({n:"Lake Haruna, Mt. Akina — Initial D (榛名湖)",i:"anime"},{n:"Ikaho Onsen stone steps (伊香保温泉の石段)",i:"anime"},{n:"Mt. Akagi — Initial D (赤城山)",i:"anime"});
+function generate(region,days,ints,pace){
+  const per={relaxed:2,normal:3,intense:4}[pace]||3,pool=PLACES[region];
+  const keys=ints.length?ints:["food","culture","nature","anime","shopping","onsen"];
+  const by={};keys.forEach(k=>by[k]=pool.filter(p=>p.i===k));
+  let order=[],more=true;
+  while(more){more=false;keys.forEach(k=>{const p=by[k].shift();if(p){order.push(p);more=true}})}
+  let short=false;
+  if(!order.length){order=pool.slice();short=true}
+  const n=Math.max(1,Math.min(per,order.length));
+  let d=Math.min(days,Math.ceil(order.length/n));
+  if(order.length<days*n)short=true;
+  const out=[];
+  for(let i=0;i<d;i++){const chunk=order.slice(i*n,(i+1)*n);out.push({bonus:false,stops:chunk.map((p,j)=>({n:p.n,i:p.i,time:TIMES[chunk.length][j],done:false}))})}
+  return {days:out,short};
+}
+const REGPREF={tokyo:["tokyo","kanagawa","saitama","chiba"],kansai:["mie","shiga","kyoto","osaka","hyogo","nara","wakayama"],hokkaido:["hokkaido"],gunma:["gunma"]};
+const PT_TIME={restaurante:"12:30",cafe:"15:30",hospedagem:"18:30"};
+/* a "IA" do demo: entende o pedido, procura entre as empresas cadastradas da região e coloca no roteiro (planos pagos primeiro) */
+function addPartners(g,region,ask){
+  const missing=[],all=allCompanies();
+  matchCats(ask).slice(0,3).forEach(k=>{
+    const c=all.filter(x=>x.cat===k&&REGPREF[region].includes(x.pref)).sort(planSort)[0];
+    if(!c){missing.push(k);return}
+    let di=0;g.days.forEach((d,i)=>{if(d.stops.length<g.days[di].stops.length)di=i});
+    const d=g.days[di];
+    d.stops.push({n:c.name,i:"partner",time:PT_TIME[k]||"16:30",done:false,co:{id:String(c.id),cat:c.cat,plan:c.plan,loc:(c.cityName?c.cityName+", ":"")+prefName(c.pref,lang)}});
+    d.stops.sort((a,b)=>a.time.localeCompare(b.time));
+  });
+  return missing;
+}
+$("genForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const g=generate($("g-region").value,parseInt($("g-days").value,10),[...sel],$("g-pace").value);
+  g.missing=addPartners(g,$("g-region").value,$("g-ask").value);
+  const tr={id:"t"+Date.now(),region:$("g-region").value,created:Date.now(),short:g.short,days:g.days,missing:g.missing};
+  user.trips.unshift(tr);user.trips=user.trips.slice(0,10);current=tr.id;save();
+  renderDash();
+  giveBadge("first");if(user.trips.length>=3)giveBadge("three");
+  award(30);
+  $("tripView").scrollIntoView({behavior:"smooth",block:"start"});
+});
+$("myTrips").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(!b)return;current=b.dataset.open;renderTrips();$("tripView").scrollIntoView({behavior:"smooth",block:"start"})});
+$("tripView").addEventListener("click",e=>{
+  const b=e.target.closest("[data-ck]");if(!b)return;
+  const [id,di,si]=b.dataset.ck.split("|"),tr=user.trips.find(x=>x.id===id);if(!tr)return;
+  const day=tr.days[+di],s=day.stops[+si];if(s.done)return;
+  s.done=true;user.checkins++;save();
+  let extra=0;
+  if(day.stops.every(x=>x.done)&&!day.bonus){day.bonus=true;extra=50;giveBadge("day")}
+  if(user.checkins>=5)giveBadge("five");
+  award(20+extra);
+  if(extra)setTimeout(()=>toast(t().day_bonus),600);
+  renderDash();
+});
+initChrome();
+{const n=/i=(\w+)/.exec(location.hash);if(n&&T.en.ints[n[1]])sel.add(n[1])}
+applyLang();
+{const m=/r=(\w+)/.exec(location.hash);if(m&&PLACES[m[1]])$("g-region").value=m[1]}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
