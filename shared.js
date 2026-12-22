@@ -162,23 +162,23 @@ const PLAN_FREE={};                     /* plano 1: primeiro mês grátis */
 const PLAN_TXT={
  pt:{zero:"Sem mensalidade",free:"1º mês grátis para testar",setup:"+ taxa de cadastro única de",title:"Planos para anunciar",sub:"Escolha como sua empresa aparece para quem procura no Hachi Find.",per:"/mês",tbd:"Preço a definir",best:"Mais completo",choose:"Quero este plano",
   name:["Anunciar","Anunciar + IA","Destaque total"],
-  feat:[["Empresa na lista e nas buscas","Perfil completo com logo, redes e contatos","Pedidos de clientes já traduzidos"],["Tudo do plano Anunciar","Preferência na indicação da IA nos roteiros e conversas"],["Tudo do plano Anunciar + IA","Destaque no topo da página da categoria","Vaga no banner da página principal"]],
+  feat:[["Empresa na lista e nas buscas","Perfil completo com logo, redes e contatos","Pedidos de clientes já traduzidos"],["Tudo do plano Anunciar","Até 4 fotos extras do negócio ou produto","Endereço com mapa de localização","Curtidas, comentários e contador de visitas","Preferência na indicação da IA nos roteiros e conversas"],["Tudo do plano Anunciar + IA","Destaque no topo da página da categoria","Vaga no banner da página principal"]],
   badge:["","🐝 Preferencial da IA","⭐ Destaque"],ad:"Anúncio"},
  en:{zero:"No monthly fee",free:"First month free to try",setup:"+ one-time sign-up fee of",title:"Advertising plans",sub:"Choose how your business appears to people searching on Hachi Find.",per:"/month",tbd:"Price to be set",best:"Most complete",choose:"Choose this plan",
   name:["Advertise","Advertise + AI","Full spotlight"],
-  feat:[["Business listed and searchable","Full profile with logo, social links and contacts","Customer requests already translated"],["Everything in Advertise","Priority in AI recommendations in itineraries and chats"],["Everything in Advertise + AI","Top spot on the category page","A slot in the home page banner"]],
+  feat:[["Business listed and searchable","Full profile with logo, social links and contacts","Customer requests already translated"],["Everything in Advertise","Up to 4 extra photos of the business or product","Address with location map","Likes, comments and a visit counter","Priority in AI recommendations in itineraries and chats"],["Everything in Advertise + AI","Top spot on the category page","A slot in the home page banner"]],
   badge:["","🐝 AI preferred","⭐ Spotlight"],ad:"Ad"},
  ja:{zero:"月額無料",free:"最初の1か月は無料でお試し",setup:"＋初回登録料（1回のみ）",title:"掲載プラン",sub:"Hachi Findで探している人に、あなたの企業をどう見せるか選べます。",per:"/月",tbd:"価格は未定",best:"いちばん充実",choose:"このプランにする",
   name:["掲載","掲載＋AI優先","フル強調"],
-  feat:[["企業一覧・検索に掲載","ロゴ・SNS・連絡先を載せた詳細ページ","お客様の依頼を翻訳して受信"],["掲載プランの内容すべて","旅程やチャットでのAIおすすめで優先表示"],["掲載＋AI優先の内容すべて","カテゴリページの最上部に表示","ホームのバナーに掲載"]],
+  feat:[["企業一覧・検索に掲載","ロゴ・SNS・連絡先を載せた詳細ページ","お客様の依頼を翻訳して受信"],["掲載プランの内容すべて","お店・商品の写真を最大4枚追加","住所と地図を表示","いいね・コメント・訪問数カウンター","旅程やチャットでのAIおすすめで優先表示"],["掲載＋AI優先の内容すべて","カテゴリページの最上部に表示","ホームのバナーに掲載"]],
   badge:["","🐝 AIおすすめ優先","⭐ 注目"],ad:"広告"},
  zh:{zero:"无月费",free:"首月免费试用",setup:"＋一次性注册费",title:"广告套餐",sub:"选择您的公司在 Hachi Find 上的展示方式。",per:"/月",tbd:"价格待定",best:"最完整",choose:"选择此套餐",
   name:["基础展示","展示 + AI 优先","全面置顶"],
-  feat:[["公司列入列表并可被搜索","含标志、社交账号和联系方式的完整页面","客户需求已翻译"],["包含基础展示的全部内容","在行程和对话的 AI 推荐中优先"],["包含展示 + AI 优先的全部内容","在类别页面置顶","首页横幅展示位"]],
+  feat:[["公司列入列表并可被搜索","含标志、社交账号和联系方式的完整页面","客户需求已翻译"],["包含基础展示的全部内容","最多再添加 4 张店铺或产品照片","显示地址和位置地图","点赞、评论和访问量统计","在行程和对话的 AI 推荐中优先"],["包含展示 + AI 优先的全部内容","在类别页面置顶","首页横幅展示位"]],
   badge:["","🐝 AI 优先推荐","⭐ 置顶"],ad:"广告"},
  es:{zero:"Sin mensualidad",free:"Primer mes gratis para probar",setup:"+ cuota de alta única de",title:"Planes para anunciar",sub:"Elige cómo aparece tu empresa ante quien busca en Hachi Find.",per:"/mes",tbd:"Precio por definir",best:"El más completo",choose:"Quiero este plan",
   name:["Anunciar","Anunciar + IA","Destaque total"],
-  feat:[["Empresa en la lista y en las búsquedas","Perfil completo con logo, redes y contactos","Pedidos de clientes ya traducidos"],["Todo lo del plan Anunciar","Preferencia en las recomendaciones de la IA en itinerarios y chats"],["Todo lo del plan Anunciar + IA","Destaque en la parte superior de la categoría","Espacio en el banner de la página principal"]],
+  feat:[["Empresa en la lista y en las búsquedas","Perfil completo con logo, redes y contactos","Pedidos de clientes ya traducidos"],["Todo lo del plan Anunciar","Hasta 4 fotos extra del negocio o producto","Dirección con mapa de ubicación","Me gusta, comentarios y contador de visitas","Preferencia en las recomendaciones de la IA en itinerarios y chats"],["Todo lo del plan Anunciar + IA","Destaque en la parte superior de la categoría","Espacio en el banner de la página principal"]],
   badge:["","🐝 Preferida por la IA","⭐ Destacada"],ad:"Anuncio"}
 };
 function planBadge(plan,lang){return plan>=2?(PLAN_TXT[lang]||PLAN_TXT.en).badge[plan-1]:""}
@@ -215,7 +215,8 @@ let REMOTE_COS=[];
 const SHOW_SAMPLES=true; /* troque para false quando houver empresas reais suficientes */
 function allCompanies(){
   const mine=(lsGet("hf-companies",[])||[]).slice().reverse().map(normCo);
-  return mine.concat(REMOTE_COS.map(normCo),SHOW_SAMPLES?SAMPLES.map(normCo):[]);
+  const real=mine.concat(REMOTE_COS.map(normCo));
+  return real.length?real:(SHOW_SAMPLES?SAMPLES.map(normCo):[]); /* exemplos só aparecem enquanto não há empresa real */
 }
 function regionOfPref(slug){const r=REGIONS.find(r=>r.prefs.includes(slug));return r?r.k:""}
 function planSort(a,b){return (b.plan||1)-(a.plan||1)}
@@ -305,4 +306,31 @@ function clsLoad(){
   if(alive.length!==mine.length){try{localStorage.setItem("hf-ads",JSON.stringify(alive))}catch(e){}}
   const exp=clsExpires(now);
   return alive.map(a=>Object.assign({mine:true},a)).sort((a,b)=>b.created-a.created).concat(SAMPLE_ADS.map(a=>Object.assign({sample:true,created:now,expires:exp},a)));
+}
+
+
+/* ===== bandeiras (SVG, funcionam em qualquer sistema) e ícones de redes sociais ===== */
+const FLAG_NAME={PT:"Português",EN:"English",JA:"日本語",ZH:"中文",ES:"Español"};
+const FLAG_SVG={
+ PT:'<rect width="24" height="16" fill="#009c3b"/><path d="M12 2 22 8 12 14 2 8z" fill="#ffdf00"/><circle cx="12" cy="8" r="3.3" fill="#002776"/><path d="M8.9 7.2q3.2-.9 6.3 1.1" stroke="#fff" stroke-width=".7" fill="none"/>',
+ EN:'<rect width="24" height="16" fill="#fff"/>'+[0,2,4,6,8,10,12].map(i=>'<rect y="'+(i*1.2308)+'" width="24" height="1.2308" fill="#b22234"/>').join("")+'<rect width="10.5" height="8.6" fill="#3c3b6e"/><g fill="#fff"><circle cx="2" cy="2" r=".55"/><circle cx="5.2" cy="2" r=".55"/><circle cx="8.4" cy="2" r=".55"/><circle cx="3.6" cy="4.3" r=".55"/><circle cx="6.8" cy="4.3" r=".55"/><circle cx="2" cy="6.6" r=".55"/><circle cx="5.2" cy="6.6" r=".55"/><circle cx="8.4" cy="6.6" r=".55"/></g>',
+ JA:'<rect width="24" height="16" fill="#fff"/><circle cx="12" cy="8" r="4.6" fill="#bc002d"/>',
+ ZH:'<rect width="24" height="16" fill="#de2910"/><g fill="#ffde00"><path d="m5 2.2.95 2.9H9L6.5 6.9l.95 2.9L5 8l-2.45 1.8.95-2.9L1 5.1h3.05z"/><circle cx="10.3" cy="2.6" r=".7"/><circle cx="12" cy="4.6" r=".7"/><circle cx="12" cy="7" r=".7"/><circle cx="10.3" cy="9" r=".7"/></g>',
+ ES:'<rect width="24" height="16" fill="#c60b1e"/><rect y="4" width="24" height="8" fill="#ffc400"/>'
+};
+function flagSvg(l){
+  l=String(l).toUpperCase();if(!FLAG_SVG[l])return "";
+  return '<span class="flg" role="img" aria-label="'+FLAG_NAME[l]+'" title="'+FLAG_NAME[l]+'"><svg viewBox="0 0 24 16" width="24" height="16" aria-hidden="true"><defs><clipPath id="fc-'+l+'"><rect width="24" height="16" rx="2.5"/></clipPath></defs><g clip-path="url(#fc-'+l+')">'+FLAG_SVG[l]+'</g><rect width="24" height="16" rx="2.5" fill="none" stroke="rgba(0,0,0,.22)"/></svg></span>';
+}
+function flagsHtml(langs){return '<span class="flags">'+(langs||[]).map(flagSvg).join("")+'</span>'}
+const SOC_ICON={
+ ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>',
+ fb:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.5V6.9c0-.8.2-1.3 1.4-1.3H17V2.2C16.7 2.2 15.7 2 14.6 2 12.2 2 10.5 3.5 10.5 6.2v2.3H8v3.3h2.5V22H14V11.8h2.6l.4-3.3z"/></svg>',
+ web:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3 3.2 15 0 18M12 3c-3.2 3-3.2 15 0 18"/></svg>'
+};
+function socKind(l){const t=(String(l.label||"")+" "+String(l.url||"")).toLowerCase();return /instagram/.test(t)?"ig":/facebook|fb\.com/.test(t)?"fb":"web"}
+function socHtml(links,withLabel){
+  if(!links||!links.length)return "";
+  return '<div class="socs">'+links.map(l=>{const k=socKind(l);
+    return '<a class="soc '+k+(withLabel?' lbl':'')+'" href="'+esc(l.url)+'" target="_blank" rel="noopener noreferrer nofollow" aria-label="'+esc(l.label)+'" title="'+esc(l.label)+'">'+SOC_ICON[k]+(withLabel?'<span>'+esc(l.label)+'</span>':'')+'</a>'}).join("")+'</div>';
 }

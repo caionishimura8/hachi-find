@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hachi Find · Roteiros com IA</title>
 <meta name="claude:search" content="Página de roteiros de viagem pelo Japão do Hachi Find: a pessoa cria uma conta simples, escolhe região, dias, interesses e ritmo, recebe um roteiro dia a dia e faz check-in nos lugares para ganhar pontos de mel, níveis e conquistas. Em português, inglês, japonês e chinês, visual branco com azul-marinho e amarelo, para celular. Parecido com um planejador de viagem gamificado.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230d1426'/%3E%3Cpath d='M50 50C62 28 88 28 88 50C88 72 62 72 50 50' fill='none' stroke='%23f4b400' stroke-width='11'/%3E%3Cpath d='M50 50C38 28 12 28 12 50C12 72 38 72 50 50' fill='none' stroke='white' stroke-width='11'/%3E%3Cpath d='M36 78Q50 70 64 78' fill='none' stroke='%23f4b400' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="game.css">
 <style>
 .page{padding:20px 0 60px}
 .page h1{font-size:25px;font-weight:800}
@@ -124,35 +125,18 @@
 
   <section id="dashView" hidden>
     <div class="topline"><strong id="hello"></strong><button class="btn ghost" type="button" id="logout" data-i18n="logout" style="min-height:38px;padding:6px 12px">…</button></div>
-    <div class="dash"><div class="colL">
-    <div class="lvcard" id="lvCard"></div>
-    <div class="box"><h3 data-i18n="badges">…</h3><div class="badges" id="badges"></div></div>
-
-    <div class="box">
-      <h3 data-i18n="gen_title">…</h3>
-      <form class="form" id="genForm">
-        <label><span data-i18n="f_region">…</span><select id="g-region"></select></label>
-        <div class="two">
-          <label><span data-i18n="f_days">…</span><select id="g-days"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
-          <label><span data-i18n="f_pace">…</span><select id="g-pace"></select></label>
-        </div>
-        <div><span class="fieldtitle" data-i18n="f_interests">…</span><div class="chips" id="g-ints" style="margin-top:8px"></div></div>
-        <label><span data-i18n="f_ask">…</span><input id="g-ask" type="text" maxlength="80" data-i18n-ph="ph_ask" autocomplete="off"></label>
-        <button class="btn" type="submit" data-i18n="btn_gen">…</button>
-      </form>
-    </div>
-
-    </div><div class="colR">
-    <div id="tripView"></div>
-    <div class="box" id="myBox"><h3 data-i18n="my_trips">…</h3><div id="myTrips" class="tlist"></div></div>
-    <a class="btn ghost" href="index.html#results" data-i18n="find_biz">…</a>
-    </div></div>
+    <div class="lvcard hero" id="lvCard"></div>
+    <div class="gtabs" id="gtabs" role="tablist"></div>
+    <div id="gpanel"></div>
   </section>
 </div></main>
 <div class="toast" id="toast" hidden></div>
 
 <script src="shared.js"></script>
 <script src="sb.js"></script>
+<script src="events.js"></script>
+<script src="places.js"></script>
+<script src="game.js"></script>
 <script>
 const T={
 pt:{back:"← Início",h1:"Roteiros com IA para o Japão",sub:"Crie sua conta, gere roteiros e ganhe pontos de mel 🍯",su_title:"Criar conta",li_title:"Entrar",f_name:"Nome completo",f_email:"E-mail",f_phone:"Telefone (opcional)",f_country:"País",pick:"Escolha…",f_birth:"Data de nascimento",age_lbl:"Idade: ",consent:"Concordo com a política de privacidade e com o uso dos meus dados para criar roteiros.",btn_signup:"Criar conta e ganhar 50 🍯",have_acc:"Já tenho conta",no_acc:"Criar uma conta",btn_login:"Entrar",login_err:"Não encontrei conta com esse e-mail neste aparelho.",e_name:"Informe seu nome completo.",e_email:"E-mail inválido.",e_country:"Escolha o país.",e_birth:"Informe a data de nascimento.",e_age:"O cadastro é para maiores de 18 anos.",e_consent:"É preciso aceitar para continuar.",demo:"Demonstração: os dados ficam só neste aparelho e nada é enviado.",hello:"Olá, ",level:"Nível ",pts:"pontos",to_next:n=>"Faltam "+n+" pontos para o próximo nível",maxlvl:"Nível máximo!",lvup:"Subiu de nível! ",badges:"Conquistas",gen_title:"Criar novo roteiro",f_region:"Região",f_days:"Dias",f_interests:"Interesses",f_pace:"Ritmo",btn_gen:"Gerar roteiro com IA (+30 🍯)",ai_note:"Demonstração: o roteiro vem de uma lista curada de lugares. Na versão final, a IA do Hachi Find cria roteiros personalizados e sugere empresas da plataforma. Confira os horários de funcionamento antes de ir.",few:"Esta região tem poucos lugares para esses interesses, então o roteiro ficou mais curto.",dayn:n=>"Dia "+n,checkin:"Check-in (+20 🍯)",visited:"✓ Visitado",my_trips:"Meus roteiros",no_trips:"Você ainda não criou roteiros.",logout:"Sair",find_biz:"Procurar empresas",days_n:n=>n+(n===1?" dia":" dias"),day_bonus:"Dia completo! +50 🍯",new_badge:"Nova conquista: ",trip_for:"Roteiro",lv:["Novato","Explorador","Viajante","Mestre do Japão"],bn:["Primeiro roteiro","3 roteiros","5 check-ins","Dia completo"],regions:{tokyo:"Tóquio",kansai:"Quioto e Osaka (Kansai)",hokkaido:"Hokkaido (Sapporo)",gunma:"Gunma"},ints:{food:"Gastronomia",culture:"Cultura e templos",nature:"Natureza",anime:"Anime e cultura pop",shopping:"Compras",onsen:"Onsen"},paces:{relaxed:"Tranquilo",normal:"Moderado",intense:"Intenso"},other:"Outro país"},
@@ -166,19 +150,12 @@ Object.assign(T.en,{f_ask:"Ask the AI for something (optional)",ph_ask:"E.g. a c
 Object.assign(T.ja,{f_ask:"AIにリクエスト（任意）",ph_ask:"例：カフェ、ブラジル料理のレストラン",partner:"🐝 Hachi Findパートナー",sponsored:"広告",view_co:"企業を見る",no_partner:(c,r)=>r+"には、まだ"+c+"の登録がありません。",invite:"企業を紹介する",ai_note:"デモ：プランは厳選した場所リストから作成され、カフェなどをリクエストすると、AIがプラットフォームに登録された企業を選びます（有料プランが優先され、広告と表示されます）。正式版では、Hachi FindのAIが個別のプランを作成します。訪問前に営業時間をご確認ください。"});
 Object.assign(T.zh,{f_ask:"向 AI 提出需求（选填）",ph_ask:"例如：一家咖啡馆、巴西餐厅",partner:"🐝 Hachi Find 合作商家",sponsored:"广告",view_co:"查看商家",no_partner:(c,r)=>r+"目前还没有登记的"+c+"。",invite:"推荐商家",ai_note:"演示：行程来自精选地点列表；如果您提出需求（例如咖啡馆），AI 会从平台已登记的商家中挑选，付费套餐优先并标注为广告。正式版中，Hachi Find 的 AI 会生成个性化行程。出发前请确认营业时间。"});
 T.es=Object.assign({},T.en,{back:"← Inicio",h1:"Itinerarios con IA para Japón",sub:"Crea tu cuenta, genera itinerarios y gana puntos de miel 🍯",su_title:"Crear cuenta",li_title:"Iniciar sesión",f_name:"Nombre completo",f_email:"Correo electrónico",f_phone:"Teléfono (opcional)",f_country:"País",pick:"Elige…",f_birth:"Fecha de nacimiento",age_lbl:"Edad: ",consent:"Acepto la política de privacidad y el uso de mis datos para crear itinerarios.",btn_signup:"Crear cuenta y ganar 50 🍯",have_acc:"Ya tengo cuenta",no_acc:"Crear una cuenta",btn_login:"Entrar",login_err:"No encontré una cuenta con ese correo en este dispositivo.",e_name:"Escribe tu nombre completo.",e_email:"Correo no válido.",e_country:"Elige el país.",e_birth:"Indica la fecha de nacimiento.",e_age:"El registro es para mayores de 18 años.",e_consent:"Debes aceptar para continuar.",demo:"Demostración: los datos quedan solo en este dispositivo y no se envía nada.",hello:"Hola, ",level:"Nivel ",pts:"puntos",to_next:n=>"Faltan "+n+" puntos para el siguiente nivel",maxlvl:"¡Nivel máximo!",lvup:"¡Subiste de nivel! ",badges:"Logros",gen_title:"Crear un nuevo itinerario",f_region:"Región",f_days:"Días",f_interests:"Intereses",f_pace:"Ritmo",btn_gen:"Generar itinerario con IA (+30 🍯)",few:"Esta región tiene pocos lugares para esos intereses, así que el itinerario quedó más corto.",dayn:n=>"Día "+n,checkin:"Check-in (+20 🍯)",visited:"✓ Visitado",my_trips:"Mis itinerarios",no_trips:"Aún no has creado itinerarios.",logout:"Salir",find_biz:"Buscar empresas",days_n:n=>n+(n===1?" día":" días"),day_bonus:"¡Día completo! +50 🍯",new_badge:"Nuevo logro: ",trip_for:"Itinerario",lv:["Novato","Explorador","Viajero","Maestro de Japón"],bn:["Primer itinerario","3 itinerarios","5 check-ins","Día completo"],regions:{tokyo:"Tokio",kansai:"Kioto y Osaka (Kansai)",hokkaido:"Hokkaido (Sapporo)",gunma:"Gunma"},ints:{food:"Gastronomía",culture:"Cultura y templos",nature:"Naturaleza",anime:"Anime y cultura pop",shopping:"Compras",onsen:"Onsen"},paces:{relaxed:"Tranquilo",normal:"Moderado",intense:"Intenso"},other:"Otro país",f_ask:"Pídele algo a la IA (opcional)",ph_ask:"Ej.: una cafetería, restaurante brasileño",partner:"🐝 Socio de Hachi Find",sponsored:"Patrocinado",view_co:"Ver empresa",no_partner:(c,r)=>"Aún no hay "+c.toLowerCase()+" registrada en "+r+". ",invite:"Recomienda una empresa",ai_note:"Demostración: el itinerario sale de una lista curada de lugares y, si pides algo (ej.: una cafetería), la IA elige empresas registradas en la plataforma, con los planes de pago primero y marcadas como patrocinadas. En la versión final, la IA de Hachi Find crea itinerarios personalizados. Revisa los horarios antes de ir."});
-const PLACES={
- tokyo:[{n:"Tsukiji Outer Market (築地場外市場)",i:"food"},{n:"Tokyo Ramen Street, Tokyo Station (東京ラーメンストリート)",i:"food"},{n:"Senso-ji, Asakusa (浅草寺)",i:"culture"},{n:"Meiji Shrine (明治神宮)",i:"culture"},{n:"Shinjuku Gyoen (新宿御苑)",i:"nature"},{n:"Yoyogi Park (代々木公園)",i:"nature"},{n:"Akihabara (秋葉原)",i:"anime"},{n:"Nakano Broadway (中野ブロードウェイ)",i:"anime"},{n:"Shibuya (渋谷)",i:"shopping"},{n:"Ginza (銀座)",i:"shopping"},{n:"Hakone Onsen day trip (箱根温泉)",i:"onsen"}],
- kansai:[{n:"Dotonbori, Osaka (道頓堀)",i:"food"},{n:"Nishiki Market, Kyoto (錦市場)",i:"food"},{n:"Fushimi Inari Taisha (伏見稲荷大社)",i:"culture"},{n:"Kiyomizu-dera (清水寺)",i:"culture"},{n:"Kinkaku-ji (金閣寺)",i:"culture"},{n:"Arashiyama Bamboo Grove (嵐山の竹林)",i:"nature"},{n:"Nara Park (奈良公園)",i:"nature"},{n:"Den Den Town, Osaka (日本橋でんでんタウン)",i:"anime"},{n:"Shinsaibashi, Osaka (心斎橋)",i:"shopping"},{n:"Teramachi Kyogoku, Kyoto (寺町京極)",i:"shopping"},{n:"Arima Onsen, Kobe (有馬温泉)",i:"onsen"}],
- hokkaido:[{n:"Nijo Market, Sapporo (二条市場)",i:"food"},{n:"Sapporo Ramen Alley (ラーメン横丁)",i:"food"},{n:"Hokkaido Shrine (北海道神宮)",i:"culture"},{n:"Otaru Canal (小樽運河)",i:"culture"},{n:"Odori Park (大通公園)",i:"nature"},{n:"Moerenuma Park (モエレ沼公園)",i:"nature"},{n:"Tanukikoji Shopping Street (狸小路商店街)",i:"shopping"},{n:"Jozankei Onsen (定山渓温泉)",i:"onsen"}],
- gunma:[{n:"Himokawa udon, Kiryu (桐生のひもかわうどん)",i:"food"},{n:"Tomioka Silk Mill (富岡製糸場)",i:"culture"},{n:"Haruna Shrine (榛名神社)",i:"culture"},{n:"Shorinzan Daruma-ji, Takasaki (少林山達磨寺)",i:"culture"},{n:"Oze National Park (尾瀬国立公園)",i:"nature"},{n:"Lake Haruna (榛名湖)",i:"nature"},{n:"Mt. Haruna, the model for Mt. Akina in Initial D (榛名山)",i:"anime"},{n:"Kusatsu Onsen, Yubatake (草津温泉 湯畑)",i:"onsen"},{n:"Ikaho Onsen stone steps (伊香保温泉 石段街)",i:"onsen"}]
-};
 Object.assign(T.pt,{"f_pass": "Senha", "pass_hint": "Mínimo de 8 caracteres.", "e_pass": "A senha precisa ter pelo menos 8 caracteres.", "e_exists": "Este e-mail já tem conta. Toque em “Já tenho conta” para entrar.", "e_net": "Sem conexão com o servidor. Tente de novo em instantes.", "e_rate": "Muitas tentativas. Espere alguns minutos e tente de novo.", "e_confirm": "Enviamos um e-mail para confirmar a sua conta. Abra o link e depois entre.", "forgot": "Esqueci a senha", "forgot_title": "Recuperar senha", "forgot_btn": "Enviar link", "forgot_sent": "Se este e-mail tiver uma conta, enviamos um link para criar uma nova senha.", "rs_title": "Criar nova senha", "rs_btn": "Salvar nova senha", "rs_ok": "Senha alterada! Entre com a nova senha.", "back_login": "← Voltar para entrar", "login_err": "E-mail ou senha incorretos.", "demo": "Seus dados ficam protegidos na sua conta Hachi Find."});
 Object.assign(T.en,{"f_pass": "Password", "pass_hint": "At least 8 characters.", "e_pass": "The password needs at least 8 characters.", "e_exists": "This email already has an account. Tap “I already have an account” to log in.", "e_net": "Could not reach the server. Try again in a moment.", "e_rate": "Too many attempts. Wait a few minutes and try again.", "e_confirm": "We sent you an email to confirm your account. Open the link, then log in.", "forgot": "Forgot password", "forgot_title": "Reset password", "forgot_btn": "Send link", "forgot_sent": "If this email has an account, we sent a link to create a new password.", "rs_title": "Create a new password", "rs_btn": "Save new password", "rs_ok": "Password changed! Log in with your new password.", "back_login": "← Back to log in", "login_err": "Wrong email or password.", "demo": "Your data is protected in your Hachi Find account."});
 Object.assign(T.ja,{"f_pass": "パスワード", "pass_hint": "8文字以上。", "e_pass": "パスワードは8文字以上にしてください。", "e_exists": "このメールアドレスは登録済みです。「アカウントをお持ちの方」からログインしてください。", "e_net": "サーバーに接続できません。しばらくしてからもう一度お試しください。", "e_rate": "試行回数が多すぎます。数分待ってからお試しください。", "e_confirm": "アカウント確認のメールを送りました。リンクを開いてからログインしてください。", "forgot": "パスワードを忘れた", "forgot_title": "パスワードの再設定", "forgot_btn": "リンクを送る", "forgot_sent": "このメールアドレスのアカウントがある場合、新しいパスワードを作成するリンクを送りました。", "rs_title": "新しいパスワードを作成", "rs_btn": "新しいパスワードを保存", "rs_ok": "パスワードを変更しました。新しいパスワードでログインしてください。", "back_login": "← ログインに戻る", "login_err": "メールアドレスまたはパスワードが違います。", "demo": "データはHachi Findのアカウントで保護されます。"});
 Object.assign(T.zh,{"f_pass": "密码", "pass_hint": "至少 8 个字符。", "e_pass": "密码至少需要 8 个字符。", "e_exists": "该邮箱已有账号，请点击“已有账号”登录。", "e_net": "无法连接服务器，请稍后再试。", "e_rate": "尝试次数过多，请等几分钟再试。", "e_confirm": "我们已发送确认邮件，请打开链接后再登录。", "forgot": "忘记密码", "forgot_title": "重置密码", "forgot_btn": "发送链接", "forgot_sent": "如果该邮箱已有账号，我们已发送创建新密码的链接。", "rs_title": "创建新密码", "rs_btn": "保存新密码", "rs_ok": "密码已修改！请用新密码登录。", "back_login": "← 返回登录", "login_err": "邮箱或密码错误。", "demo": "您的数据受 Hachi Find 账号保护。"});
 Object.assign(T.es,{"f_pass": "Contraseña", "pass_hint": "Mínimo 8 caracteres.", "e_pass": "La contraseña necesita al menos 8 caracteres.", "e_exists": "Este correo ya tiene cuenta. Toca “Ya tengo cuenta” para entrar.", "e_net": "No se pudo conectar con el servidor. Inténtalo de nuevo en un momento.", "e_rate": "Demasiados intentos. Espera unos minutos e inténtalo de nuevo.", "e_confirm": "Te enviamos un correo para confirmar tu cuenta. Abre el enlace y luego entra.", "forgot": "Olvidé mi contraseña", "forgot_title": "Recuperar contraseña", "forgot_btn": "Enviar enlace", "forgot_sent": "Si este correo tiene cuenta, enviamos un enlace para crear una nueva contraseña.", "rs_title": "Crear nueva contraseña", "rs_btn": "Guardar nueva contraseña", "rs_ok": "¡Contraseña cambiada! Entra con la nueva contraseña.", "back_login": "← Volver a entrar", "login_err": "Correo o contraseña incorrectos.", "demo": "Tus datos están protegidos en tu cuenta Hachi Find."});
 const COUNTRIES=["BR","JP","US","PT","CN","TW","HK","KR","GB","CA","AU","ES","DE","FR","IT","AR","MX","PE","PH","VN","TH","SG","IN","ID"];
-const TH=[0,100,250,500],LV_ICON=["🌱","🧭","🗾","👑"],BADGE=[["first","🗺️"],["three","🎒"],["five","📍"],["day","✅"]];
 const $=id=>document.getElementById(id);
 let lang=pickLang(Object.keys(T)),user=lsGet("hf-user",null),sel=new Set(),current=null,rsToken=null;
 const t=()=>T[lang];
@@ -188,8 +165,8 @@ const save=()=>{lsSet("hf-user",user);clearTimeout(svT);svT=setTimeout(()=>{if(u
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&user&&sbSess()){clearTimeout(svT);sbSaveProfile(user)}});
 function userFromProfile(p,email,local){
   const g=p.game||{},lg=local&&local.email===email?local:null;
-  let game={points:+g.points||0,badges:Array.isArray(g.badges)?g.badges:[],trips:Array.isArray(g.trips)?g.trips:[],checkins:+g.checkins||0},mig=false;
-  if(!game.points&&!game.trips.length&&lg&&(lg.points||(lg.trips&&lg.trips.length))){game={points:lg.points||0,badges:lg.badges||[],trips:lg.trips||[],checkins:lg.checkins||0};mig=true}
+  let game={points:+g.points||0,badges:Array.isArray(g.badges)?g.badges:[],trips:Array.isArray(g.trips)?g.trips:[],checkins:+g.checkins||0,streak:+g.streak||0,last:typeof g.last==="string"?g.last:"",mis:g.mis&&typeof g.mis==="object"?g.mis:null,visited:g.visited&&typeof g.visited==="object"?g.visited:{},stamps:Array.isArray(g.stamps)?g.stamps:[]},mig=false;
+  if(!game.points&&!game.trips.length&&lg&&(lg.points||(lg.trips&&lg.trips.length))){game={points:lg.points||0,badges:lg.badges||[],trips:lg.trips||[],checkins:lg.checkins||0,streak:lg.streak||0,last:lg.last||"",mis:lg.mis||null,visited:lg.visited||{},stamps:lg.stamps||[]};mig=true}
   return {u:Object.assign({name:p.name||email.split("@")[0],email,phone:p.phone||"",country:p.country||"",birth:p.birth||""},game),mig};
 }
 async function hydrate(){
@@ -198,64 +175,20 @@ async function hydrate(){
   const local=lsGet("hf-user",null),p=await sbGetProfile();
   if(p){const r=userFromProfile(p,s.email,local);user=r.u;lsSet("hf-user",user);if(r.mig)save()}
   else if(local&&local.email===s.email){user=local}
-  else{user={name:s.email.split("@")[0],email:s.email,phone:"",country:"",birth:"",points:0,badges:[],trips:[],checkins:0};lsSet("hf-user",user);sbCreateProfile(user)}
+  else{user={name:s.email.split("@")[0],email:s.email,phone:"",country:"",birth:"",points:0,badges:[],trips:[],checkins:0,streak:0,last:"",visited:{},stamps:[]};lsSet("hf-user",user);sbCreateProfile(user)}
 }
 function showBox(id){["signupBox","loginBox","forgotBox","rsBox"].forEach(b=>$(b).hidden=b!==id)}
-function lvIdx(p){let i=0;TH.forEach((x,k)=>{if(p>=x)i=k});return i}
 function ageOf(b){if(!b)return null;const d=new Date(b+"T00:00:00");if(isNaN(d))return null;const n=new Date();let a=n.getFullYear()-d.getFullYear();const m=n.getMonth()-d.getMonth();if(m<0||(m===0&&n.getDate()<d.getDate()))a--;return a}
-let toastT;function toast(m){const e=$("toast");e.textContent=m;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>e.hidden=true,2600)}
-function award(n){
-  const before=lvIdx(user.points);user.points+=n;save();
-  toast("+"+n+" 🍯");
-  if(logged())renderDash();
-  if(lvIdx(user.points)>before)setTimeout(()=>toast(t().lvup+LV_ICON[lvIdx(user.points)]+" "+t().lv[lvIdx(user.points)]),1400);
-}
-function giveBadge(k){if(user.badges.includes(k))return;user.badges.push(k);save();const i=BADGE.findIndex(b=>b[0]===k);setTimeout(()=>toast(t().new_badge+BADGE[i][1]+" "+t().bn[i]),900)}
-
 /* ---------- preencher selects e textos ---------- */
 function fillSelects(){
-  const cs=$("s-country").value||"",rg=$("g-region").value||"",pc=$("g-pace").value||"normal";
+  const cs=$("s-country").value||"";
   const names=(()=>{try{return new Intl.DisplayNames([HTML_LANG[lang]],{type:"region"})}catch(e){return null}})();
   const opts=COUNTRIES.map(c=>[c,names?names.of(c):c]).sort((a,b)=>a[1].localeCompare(b[1],HTML_LANG[lang]));
   $("s-country").innerHTML='<option value="">'+t().pick+'</option>'+opts.map(o=>'<option value="'+o[0]+'">'+esc(o[1])+'</option>').join("")+'<option value="OTHER">'+t().other+'</option>';
   $("s-country").value=cs;
-  $("g-region").innerHTML=Object.keys(PLACES).map(k=>'<option value="'+k+'">'+t().regions[k]+'</option>').join("");
-  if(rg)$("g-region").value=rg;
-  $("g-pace").innerHTML=Object.keys(t().paces).map(k=>'<option value="'+k+'">'+t().paces[k]+'</option>').join("");
-  $("g-pace").value=pc;
-  $("g-ints").innerHTML=Object.keys(t().ints).map(k=>'<button type="button" class="chip" data-int="'+k+'" aria-pressed="'+sel.has(k)+'">'+t().ints[k]+'</button>').join("");
 }
 function showAge(){const a=ageOf($("s-birth").value);$("ageShow").textContent=a===null||a<0||a>120?"":t().age_lbl+a}
 
-/* ---------- painel ---------- */
-function renderDash(){
-  $("hello").textContent=t().hello+user.name.split(" ")[0]+" 👋";
-  const i=lvIdx(user.points),max=i>=TH.length-1;
-  const pct=max?100:Math.round((user.points-TH[i])/(TH[i+1]-TH[i])*100);
-  $("lvCard").innerHTML='<div class="lvrow"><div class="av">'+avatarHtml(i,68)+'</div><div><div class="lvname">'+t().level+(i+1)+' · '+t().lv[i]+'</div><div>🍯 '+user.points+' '+t().pts+'</div></div></div><div class="bar"><i style="width:'+pct+'%"></i></div><div class="lvnote">'+(max?t().maxlvl:t().to_next(TH[i+1]-user.points))+'</div>';
-  $("badges").innerHTML=BADGE.map((b,k)=>'<div class="bd'+(user.badges.includes(b[0])?'':' off')+'"><span class="em">'+b[1]+'</span>'+t().bn[k]+'</div>').join("");
-  renderTrips();
-}
-function stopHtml(tr,di,si,s,L){
-  const key=tr.id+'|'+di+'|'+si,ck='<button type="button" class="btn'+(s.done?' ghost':'')+'" data-ck="'+key+'"'+(s.done?' disabled':'')+'>'+(s.done?L.visited:L.checkin)+'</button>';
-  if(s.co){
-    return '<div class="stop"><div class="time">'+s.time+'</div><div class="sinfo"><b>'+esc(s.n)+'</b><span><span class="tag pt">'+L.partner+'</span> '+(s.co.plan>=2?'<span class="tag sp">'+L.sponsored+'</span> ':'')+'<span class="tag">'+(CATS[s.co.cat]?CATS[s.co.cat].ic+' '+esc(CATS[s.co.cat][lang]):'')+'</span></span><span class="demo">'+esc(s.co.loc||"")+'</span></div><div class="pbtns">'+ck+'<a class="btn ghost" href="index.html#c='+encodeURIComponent(s.co.id)+'">'+L.view_co+'</a></div></div>';
-  }
-  return '<div class="stop"><div class="time">'+s.time+'</div><div class="sinfo"><b>'+esc(s.n)+'</b><span><span class="tag">'+(L.ints[s.i]||"")+'</span></span></div>'+ck+'</div>';
-}
-function tripHtml(tr){
-  const L=t();
-  const miss=(tr.missing||[]).map(k=>'<p class="miss">'+L.no_partner(CATS[k][lang],L.regions[tr.region])+'<a href="empresa.html">'+L.invite+'</a></p>').join("");
-  return '<div class="box"><h3>'+L.trip_for+': '+L.regions[tr.region]+' · '+L.days_n(tr.days.length)+'</h3>'+(tr.short?'<p class="demo">'+L.few+'</p>':'')+
-   tr.days.map((d,di)=>'<div class="day"><h4>'+L.dayn(di+1)+'</h4>'+d.stops.map((s,si)=>stopHtml(tr,di,si,s,L)).join("")+'</div>').join("")+miss+
-   '<p class="demo" style="margin-top:12px">'+L.ai_note+'</p></div>';
-}
-function renderTrips(){
-  const L=t();
-  $("myTrips").innerHTML=user.trips.length?user.trips.map(tr=>'<button type="button" data-open="'+tr.id+'" aria-pressed="'+(current===tr.id)+'"><span>'+L.regions[tr.region]+' · '+L.days_n(tr.days.length)+'</span><span>'+tr.days.reduce((a,d)=>a+d.stops.filter(s=>s.done).length,0)+'/'+tr.days.reduce((a,d)=>a+d.stops.length,0)+' ✓</span></button>').join(""):'<div class="demo">'+L.no_trips+'</div>';
-  const tr=user.trips.find(x=>x.id===current);
-  $("tripView").innerHTML=tr?tripHtml(tr):"";
-}
 function render(){
   const on=logged();
   $("authView").hidden=on;$("dashView").hidden=!on;
@@ -311,7 +244,7 @@ $("signupForm").addEventListener("submit",async e=>{
   if(!r.ok)return fail(errKey(r.err));
   $("s-pass").value="";
   if(!r.session){showBox("loginBox");$("l-email").value=email;$("liOk").textContent=t().e_confirm;$("liOk").hidden=false;return}
-  user={name,email,phone,country,birth,points:0,badges:[],trips:[],checkins:0};
+  user={name,email,phone,country,birth,points:0,badges:[],trips:[],checkins:0,streak:0,last:"",visited:{},stamps:[]};
   save();
   render();award(50);
   window.scrollTo({top:0,behavior:"smooth"});
@@ -329,73 +262,12 @@ $("loginForm").addEventListener("submit",async e=>{
 });
 $("logout").addEventListener("click",async()=>{if(user&&sbSess())await sbSaveProfile(user);await sbSignOut();current=null;render();window.scrollTo({top:0})});
 
-/* ---------- gerador de roteiro (demonstração, sem IA real) ---------- */
-$("g-ints").addEventListener("click",e=>{const b=e.target.closest("[data-int]");if(!b)return;const k=b.dataset.int;sel.has(k)?sel.delete(k):sel.add(k);b.setAttribute("aria-pressed",String(sel.has(k)))});
-const TIMES={1:["10:00"],2:["10:30","15:00"],3:["10:00","13:30","17:00"],4:["09:30","12:30","15:30","18:30"]};
-PLACES.tokyo.push({n:"Suga Shrine stairs, Yotsuya — Your Name (須賀神社の階段)",i:"anime"},{n:"Kanda Myojin — Love Live! (神田明神)",i:"anime"});
-PLACES.kansai.push({n:"Uji Bridge & Byodo-in — Hibike! Euphonium (宇治橋・平等院)",i:"anime"});
-PLACES.hokkaido.push({n:"Historical Village of Hokkaido — Golden Kamuy (北海道開拓の村)",i:"anime"},{n:"Upopoy, Shiraoi — Ainu culture (ウポポイ)",i:"anime"});
-PLACES.gunma.push({n:"Lake Haruna, Mt. Akina — Initial D (榛名湖)",i:"anime"},{n:"Ikaho Onsen stone steps (伊香保温泉の石段)",i:"anime"},{n:"Mt. Akagi — Initial D (赤城山)",i:"anime"});
-function generate(region,days,ints,pace){
-  const per={relaxed:2,normal:3,intense:4}[pace]||3,pool=PLACES[region];
-  const keys=ints.length?ints:["food","culture","nature","anime","shopping","onsen"];
-  const by={};keys.forEach(k=>by[k]=pool.filter(p=>p.i===k));
-  let order=[],more=true;
-  while(more){more=false;keys.forEach(k=>{const p=by[k].shift();if(p){order.push(p);more=true}})}
-  let short=false;
-  if(!order.length){order=pool.slice();short=true}
-  const n=Math.max(1,Math.min(per,order.length));
-  let d=Math.min(days,Math.ceil(order.length/n));
-  if(order.length<days*n)short=true;
-  const out=[];
-  for(let i=0;i<d;i++){const chunk=order.slice(i*n,(i+1)*n);out.push({bonus:false,stops:chunk.map((p,j)=>({n:p.n,i:p.i,time:TIMES[chunk.length][j],done:false}))})}
-  return {days:out,short};
-}
-const REGPREF={tokyo:["tokyo","kanagawa","saitama","chiba"],kansai:["mie","shiga","kyoto","osaka","hyogo","nara","wakayama"],hokkaido:["hokkaido"],gunma:["gunma"]};
-const PT_TIME={restaurante:"12:30",cafe:"15:30",hospedagem:"18:30"};
-/* a "IA" do demo: entende o pedido, procura entre as empresas cadastradas da região e coloca no roteiro (planos pagos primeiro) */
-function addPartners(g,region,ask){
-  const missing=[],all=allCompanies();
-  matchCats(ask).slice(0,3).forEach(k=>{
-    const c=all.filter(x=>x.cat===k&&REGPREF[region].includes(x.pref)).sort(planSort)[0];
-    if(!c){missing.push(k);return}
-    let di=0;g.days.forEach((d,i)=>{if(d.stops.length<g.days[di].stops.length)di=i});
-    const d=g.days[di];
-    d.stops.push({n:c.name,i:"partner",time:PT_TIME[k]||"16:30",done:false,co:{id:String(c.id),cat:c.cat,plan:c.plan,loc:(c.cityName?c.cityName+", ":"")+prefName(c.pref,lang)}});
-    d.stops.sort((a,b)=>a.time.localeCompare(b.time));
-  });
-  return missing;
-}
-$("genForm").addEventListener("submit",e=>{
-  e.preventDefault();
-  const g=generate($("g-region").value,parseInt($("g-days").value,10),[...sel],$("g-pace").value);
-  g.missing=addPartners(g,$("g-region").value,$("g-ask").value);
-  const tr={id:"t"+Date.now(),region:$("g-region").value,created:Date.now(),short:g.short,days:g.days,missing:g.missing};
-  user.trips.unshift(tr);user.trips=user.trips.slice(0,10);current=tr.id;save();
-  renderDash();
-  giveBadge("first");if(user.trips.length>=3)giveBadge("three");
-  award(30);
-  $("tripView").scrollIntoView({behavior:"smooth",block:"start"});
-});
-$("myTrips").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(!b)return;current=b.dataset.open;renderTrips();$("tripView").scrollIntoView({behavior:"smooth",block:"start"})});
-$("tripView").addEventListener("click",e=>{
-  const b=e.target.closest("[data-ck]");if(!b)return;
-  const [id,di,si]=b.dataset.ck.split("|"),tr=user.trips.find(x=>x.id===id);if(!tr)return;
-  const day=tr.days[+di],s=day.stops[+si];if(s.done)return;
-  s.done=true;user.checkins++;save();
-  let extra=0;
-  if(day.stops.every(x=>x.done)&&!day.bonus){day.bonus=true;extra=50;giveBadge("day")}
-  if(user.checkins>=5)giveBadge("five");
-  award(20+extra);
-  if(extra)setTimeout(()=>toast(t().day_bonus),600);
-  renderDash();
-});
 initChrome();sbLoadCompanies();
 {const h=location.hash;if(/type=recovery/.test(h)){const m=/access_token=([^&]+)/.exec(h);if(m){rsToken=decodeURIComponent(m[1]);try{history.replaceState(null,"",location.pathname)}catch(e){}}}}
-{const n=/i=(\w+)/.exec(location.hash);if(n&&T.en.ints[n[1]])sel.add(n[1])}
+{const h2=location.hash,mi=/i=(\w+)/.exec(h2),mr=/r=(\w+)/.exec(h2);if(mi&&T.en.ints[mi[1]])B.ints.add(mi[1]);if(mr&&RG[mr[1]])B.regs.add(mr[1])}
 applyLang();
 if(rsToken){$("authView").hidden=false;$("dashView").hidden=true;showBox("rsBox")}else if(sbSess())hydrate().then(()=>render());
-{const m=/r=(\w+)/.exec(location.hash);if(m&&PLACES[m[1]])$("g-region").value=m[1]}
+
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>

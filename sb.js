@@ -23,7 +23,7 @@ function fromRow(r){
   const t=String(r.descr||"");
   const ct=r.contacts&&typeof r.contacts==="object"?r.contacts:{};
   return {
-    id:"r"+r.id,name:String(r.name||""),cat:r.cat,pref:r.pref,cityName:String(r.city_name||""),
+    id:"r"+r.id,rid:String(r.id),photos:(Array.isArray(r.photos)?r.photos.filter(okImg).slice(0,4):[]),address:String(r.address||"").slice(0,160),name:String(r.name||""),cat:r.cat,pref:r.pref,cityName:String(r.city_name||""),
     plan:[1,2,3].includes(r.plan)?r.plan:1,langs:Array.isArray(r.langs)?r.langs.filter(x=>["PT","EN","JA","ZH","ES"].includes(x)):["PT"],
     d:{pt:t,en:t,ja:t,zh:t,es:t},logo:okImg(r.logo)?r.logo:"",
     links:(Array.isArray(r.links)?r.links:[]).filter(l=>l&&okUrl(l.url)).map(l=>({label:String(l.label||"Link").slice(0,20),url:l.url})),
@@ -44,10 +44,43 @@ async function sbRegisterCompany(co){
   try{
     await sbFetch("companies",{method:"POST",headers:{Prefer:"return=minimal"},body:{
       name:co.name,cat:co.cat,pref:co.pref,city_name:co.cityName||null,plan:co.plan,langs:co.langs,
-      descr:(co.d&&co.d.pt)||"",logo:co.logo||null,links:co.links||[],contacts:co.contacts||{},status:"pending"}});
+      descr:(co.d&&co.d.pt)||"",logo:co.logo||null,photos:co.photos||[],address:co.address||null,links:co.links||[],contacts:co.contacts||{},status:"pending"}});
     return true;
   }catch(e){return false}
 }
+/* ===== visitas, curtidas e comentários por empresa ===== */
+const isUuid=x=>/^[0-9a-f-]{36}$/i.test(String(x||""));
+async function sbCoStats(rid){
+  if(!SB_ON||!isUuid(rid))return null;
+  try{const tk=await sbToken();return await sbFetch("rpc/company_stats",{method:"POST",headers:tk?{Authorization:"Bearer "+tk}:{},body:{cid:rid}})}catch(e){return null}
+}
+async function sbCoHit(rid){
+  if(!SB_ON||!isUuid(rid))return;
+  let k="hf-hit-"+rid;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}
+  try{await sbFetch("rpc/hit_company",{method:"POST",body:{cid:rid}})}catch(e){}
+}
+async function sbCoLike(rid,on){
+  const tk=await sbToken(),s=sbSess();if(!tk||!s||!isUuid(rid))return false;
+  try{
+    if(on)await sbFetch("company_likes",{method:"POST",headers:{Authorization:"Bearer "+tk,Prefer:"return=minimal,resolution=ignore-duplicates"},body:{company_id:rid}});
+    else await sbFetch("company_likes?company_id=eq."+rid+"&user_id=eq."+encodeURIComponent(s.uid),{method:"DELETE",headers:{Authorization:"Bearer "+tk}});
+    return true;
+  }catch(e){return false}
+}
+async function sbCoComments(rid){
+  if(!SB_ON||!isUuid(rid))return [];
+  try{const a=await sbFetch("company_comments?company_id=eq."+rid+"&select=id,author,body,created_at,user_id&order=created_at.desc&limit=30");
+    return (a||[]).map(x=>({id:x.id,author:String(x.author||"").slice(0,40),body:String(x.body||"").slice(0,500),at:x.created_at,mine:!!(sbSess()&&sbSess().uid===x.user_id)}))}catch(e){return []}
+}
+async function sbCoComment(rid,author,body){
+  const tk=await sbToken();if(!tk||!isUuid(rid))return false;
+  try{await sbFetch("company_comments",{method:"POST",headers:{Authorization:"Bearer "+tk,Prefer:"return=minimal"},body:{company_id:rid,author:author.slice(0,40)||"?",body:body.slice(0,500)}});return true}catch(e){return false}
+}
+async function sbCoDelComment(id){
+  const tk=await sbToken();if(!tk)return false;
+  try{await sbFetch("company_comments?id=eq."+encodeURIComponent(id),{method:"DELETE",headers:{Authorization:"Bearer "+tk}});return true}catch(e){return false}
+}
+
 /* contador global: soma 1 por visita (uma vez por sessão) e devolve o total */
 async function sbVisits(){
   if(!SB_ON)return null;
@@ -125,7 +158,7 @@ async function sbSaveProfile(u){
   const s=sbSess(),tk=await sbToken();if(!s||!tk)return false;
   try{
     await sbFetch("profiles?id=eq."+encodeURIComponent(s.uid),{method:"PATCH",headers:{Authorization:"Bearer "+tk,Prefer:"return=minimal"},
-      body:{name:u.name,phone:u.phone||null,country:u.country||null,game:{points:u.points||0,badges:u.badges||[],trips:u.trips||[],checkins:u.checkins||0}}});
+      body:{name:u.name,phone:u.phone||null,country:u.country||null,game:{points:u.points||0,badges:u.badges||[],trips:u.trips||[],checkins:u.checkins||0,streak:u.streak||0,last:u.last||"",mis:u.mis||null,visited:u.visited||{},stamps:u.stamps||[]}}});
     return true;
   }catch(e){return false}
 }
