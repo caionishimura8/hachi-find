@@ -77,15 +77,40 @@ function markLang(lang){
 
 /* ===== Menu escondido (hambúrguer) ===== */
 const MENU_TXT={
- pt:{"menu": "Menu", "close": "Fechar", "home": "Início", "cats": "Categorias", "map": "Mapa do Japão", "biz": "Todas as empresas", "trips": "Roteiros com IA", "reg": "Cadastrar minha empresa", "plans": "Planos e preços", "cls": "Classificados", "g1": "Procurar", "g2": "Viagem", "g3": "Para empresas", "t_home": "Início", "t_find": "Buscar", "t_cls": "Classificados", "t_trips": "Roteiros", "t_more": "Menu", "n_biz": "Para empresas"},
- en:{"menu": "Menu", "close": "Close", "home": "Home", "cats": "Categories", "map": "Map of Japan", "biz": "All businesses", "trips": "AI trip planner", "reg": "Register my business", "plans": "Plans & pricing", "cls": "Classifieds", "g1": "Find", "g2": "Travel", "g3": "For businesses", "t_home": "Home", "t_find": "Find", "t_cls": "Classifieds", "t_trips": "Trips", "t_more": "Menu", "n_biz": "For businesses"},
- ja:{"menu": "メニュー", "close": "閉じる", "home": "ホーム", "cats": "カテゴリ", "map": "日本地図", "biz": "企業一覧", "trips": "AI旅行プラン", "reg": "企業を登録", "plans": "料金プラン", "cls": "中古品の掲示板", "g1": "探す", "g2": "旅行", "g3": "企業の方へ", "t_home": "ホーム", "t_find": "探す", "t_cls": "掲示板", "t_trips": "旅程", "t_more": "メニュー", "n_biz": "企業の方へ"},
- zh:{"menu": "菜单", "close": "关闭", "home": "首页", "cats": "类别", "map": "日本地图", "biz": "全部商家", "trips": "AI 行程规划", "reg": "登记我的公司", "plans": "套餐与价格", "cls": "二手闲置", "g1": "查找", "g2": "旅行", "g3": "面向商家", "t_home": "首页", "t_find": "查找", "t_cls": "二手", "t_trips": "行程", "t_more": "菜单", "n_biz": "面向商家"},
- es:{"menu": "Menú", "close": "Cerrar", "home": "Inicio", "cats": "Categorías", "map": "Mapa de Japón", "biz": "Todas las empresas", "trips": "Itinerarios con IA", "reg": "Registrar mi empresa", "plans": "Planes y precios", "cls": "Clasificados", "g1": "Buscar", "g2": "Viaje", "g3": "Para empresas", "t_home": "Inicio", "t_find": "Buscar", "t_cls": "Clasificados", "t_trips": "Rutas", "t_more": "Menú", "n_biz": "Para empresas"}
+ pt:{"menu": "Menu", "close": "Fechar", "home": "Início", "cats": "Categorias", "map": "Mapa do Japão", "biz": "Todas as empresas", "trips": "Roteiros com IA", "reg": "Cadastro e planos", "plans": "Cadastro e planos", "g4": "Informações", "about": "Sobre o Hachi Find", "contact": "Contato", "terms": "Termos de uso", "privacy": "Privacidade", "cls": "Classificados", "g1": "Procurar", "g2": "Viagem", "g3": "Para empresas", "t_home": "Início", "t_find": "Buscar", "t_cls": "Classificados", "t_trips": "Roteiros", "t_more": "Menu", "n_biz": "Para empresas"},
+ en:{"menu": "Menu", "close": "Close", "home": "Home", "cats": "Categories", "map": "Map of Japan", "biz": "All businesses", "trips": "AI trip planner", "reg": "Sign-up & plans", "plans": "Sign-up & plans", "g4": "Information", "about": "About Hachi Find", "contact": "Contact", "terms": "Terms of use", "privacy": "Privacy", "cls": "Classifieds", "g1": "Find", "g2": "Travel", "g3": "For businesses", "t_home": "Home", "t_find": "Find", "t_cls": "Classifieds", "t_trips": "Trips", "t_more": "Menu", "n_biz": "For businesses"},
+ ja:{"menu": "メニュー", "close": "閉じる", "home": "ホーム", "cats": "カテゴリ", "map": "日本地図", "biz": "企業一覧", "trips": "AI旅行プラン", "reg": "企業登録・料金プラン", "plans": "企業登録・料金プラン", "g4": "情報", "about": "Hachi Findについて", "contact": "お問い合わせ", "terms": "利用規約", "privacy": "プライバシー", "cls": "中古品の掲示板", "g1": "探す", "g2": "旅行", "g3": "企業の方へ", "t_home": "ホーム", "t_find": "探す", "t_cls": "掲示板", "t_trips": "旅程", "t_more": "メニュー", "n_biz": "企業の方へ"},
+ zh:{"menu": "菜单", "close": "关闭", "home": "首页", "cats": "类别", "map": "日本地图", "biz": "全部商家", "trips": "AI 行程规划", "reg": "登记与套餐", "plans": "登记与套餐", "g4": "信息", "about": "关于 Hachi Find", "contact": "联系我们", "terms": "使用条款", "privacy": "隐私政策", "cls": "二手闲置", "g1": "查找", "g2": "旅行", "g3": "面向商家", "t_home": "首页", "t_find": "查找", "t_cls": "二手", "t_trips": "行程", "t_more": "菜单", "n_biz": "面向商家"},
+ es:{"menu": "Menú", "close": "Cerrar", "home": "Inicio", "cats": "Categorías", "map": "Mapa de Japón", "biz": "Todas las empresas", "trips": "Itinerarios con IA", "reg": "Registro y planes", "plans": "Registro y planes", "g4": "Información", "about": "Sobre Hachi Find", "contact": "Contacto", "terms": "Términos de uso", "privacy": "Privacidad", "cls": "Clasificados", "g1": "Buscar", "g2": "Viaje", "g3": "Para empresas", "t_home": "Inicio", "t_find": "Buscar", "t_cls": "Clasificados", "t_trips": "Rutas", "t_more": "Menú", "n_biz": "Para empresas"}
 };
-const MENU_GROUPS=[["g1",[["🏠","index.html","home"],["🧩","index.html#cats","cats"],["🗺️","index.html#map","map"],["🏢","index.html#results","biz"]]],["g2",[["✨","roteiro.html","trips"]]],["g3",[["📝","empresa.html","reg"],["💰","empresa.html#planSec","plans"]]]];
+const MENU_GROUPS=[["g1",[["🏠","index.html","home"],["🧩","index.html#cats","cats"],["🗺️","index.html#map","map"],["🏢","index.html#results","biz"]]],["g2",[["✨","roteiro.html","trips"]]],["g3",[["📝","empresa.html","reg"]]],["g4",[["ℹ️","sobre.html","about"],["✉️","contato.html","contact"],["📄","termos.html","terms"],["🔒","privacidade.html","privacy"]]]];
 const TABS=[["🏠","index.html","t_home"],["🔎","index.html#cats","t_find"],["✨","roteiro.html","t_trips"]];
 const NAVS=[["index.html#cats","t_find"],["roteiro.html","t_trips"],["empresa.html","n_biz"]];
+const SITE={owner:"Caio Cesar Nishimura",phone:"070-3892-8808",wa:"817038928808",email:"contato@hachifind.com",updated:"2026-12-22"};
+function buildFooter(){
+  if(document.querySelector(".sitefoot")||document.body.dataset.nofooter)return;
+  const f=document.createElement("footer");f.className="sitefoot";
+  f.innerHTML='<div class="wrap wide"><nav class="sf-links" aria-label="Info"><a href="sobre.html" data-fk="about"></a><a href="contato.html" data-fk="contact"></a><a href="termos.html" data-fk="terms"></a><a href="privacidade.html" data-fk="privacy"></a></nav><p class="sf-own"></p></div>';
+  const t=document.querySelector(".tabbar");document.body.insertBefore(f,t||null);
+}
+function markFooter(lang){
+  const T=MENU_TXT[lang]||MENU_TXT.en,f=document.querySelector(".sitefoot");if(!f)return;
+  f.querySelectorAll("[data-fk]").forEach(a=>a.textContent=T[a.dataset.fk]);
+  const o={pt:"Responsável",en:"Operator",ja:"運営責任者",zh:"负责人",es:"Responsable"}[lang]||"Operator";
+  f.querySelector(".sf-own").textContent="© 2026 Hachi Find · "+o+": "+SITE.owner+" · "+SITE.email;
+}
+function hfUser(){try{const s=JSON.parse(localStorage.getItem("hf-sb")||"null");if(!s||!(s.access_token||s.email||s.user))return null;const u=JSON.parse(localStorage.getItem("hf-user")||"null");return {name:(u&&u.name)||s.email||(s.user&&s.user.email)||""}}catch(e){return null}}
+const ST_TXT={pt:{on:"Online",in:"Entrar",hi:"Você está online"},en:{on:"Online",in:"Log in",hi:"You are online"},ja:{on:"オンライン",in:"ログイン",hi:"オンライン中"},zh:{on:"在线",in:"登录",hi:"您在线"},es:{on:"En línea",in:"Entrar",hi:"Estás en línea"}};
+function buildStatus(){
+  const hr=document.querySelector(".top .hdr-r");if(!hr||hr.querySelector(".ustat"))return;
+  const a=document.createElement("a");a.className="ustat";a.href="roteiro.html";hr.insertBefore(a,hr.firstChild);
+}
+function markStatus(lang){
+  const a=document.querySelector(".ustat");if(!a)return;
+  const T=ST_TXT[lang]||ST_TXT.en,u=hfUser();
+  if(u){const n=String(u.name||"").split(/[ @]/)[0].slice(0,14).replace(/[<>&"]/g,"");a.className="ustat on";a.title=T.hi;a.innerHTML='<i class="dot" aria-hidden="true"></i><span><b>'+T.on+'</b>'+(n?'<em class="un"> · '+n+'</em>':'')+'</span>'}
+  else{a.className="ustat off";a.title=T.in;a.innerHTML='<i class="dot" aria-hidden="true"></i><span>'+T.in+'</span>'}
+}
 function closeDrawer(){const m=document.querySelector(".mn-root");if(!m)return;m.classList.remove("open");m.querySelector(".mn-btn").setAttribute("aria-expanded","false");document.body.classList.remove("mn-lock")}
 function buildMenu(el){
   const page=(location.pathname.split("/").pop()||"index.html");
@@ -106,6 +131,7 @@ function markMenu(lang){
     m.querySelectorAll("[data-mg]").forEach(g=>g.textContent=T[g.dataset.mg]);
   });
   document.querySelectorAll("[data-tk]").forEach(e=>{const t=e.querySelector("span");(t||e).textContent=T[e.dataset.tk]});
+  markFooter(lang);markStatus(lang);
 }
 function buildNav(){
   const page=(location.pathname.split("/").pop()||"index.html");
@@ -124,7 +150,7 @@ function initChrome(){
   document.querySelectorAll("[data-logomark]").forEach(e=>e.innerHTML=BEE);
   document.querySelectorAll("[data-langmenu]").forEach(buildLangMenu);
   document.querySelectorAll("[data-menu]").forEach(buildMenu);
-  buildNav();
+  buildStatus();buildNav();buildFooter();
   if(window.__hl)markLang(window.__hl);
 }
 document.addEventListener("click",closeMenus);
@@ -189,14 +215,14 @@ function priceTxt(p,lang){const T=PLAN_TXT[lang]||PLAN_TXT.en;return PLAN_PRICE[
 /* ===== Empresas de exemplo (fictícias) + cadastradas neste aparelho ===== */
 const D=(pt,en,ja,zh,es)=>({pt,en,ja,zh,es});
 const SAMPLES=[
-{id:1,plan:3,contacts:{line:1,wa:1},name:"Exemplo Elétrica Ota",cat:"eletricista",pref:"gunma",cityName:"Ota",langs:["PT","JA"],d:D("Instalação e reparo elétrico residencial.","Residential electrical installation and repair.","住宅の電気工事・修理。","住宅电气安装与维修。","Instalación y reparación eléctrica residencial.")},
-{id:2,plan:2,contacts:{wa:1},name:"Exemplo Auto Isesaki",cat:"mecanico",pref:"gunma",cityName:"Isesaki",langs:["PT","EN","JA"],d:D("Revisão, pneus e inspeção (shaken).","Servicing, tires and shaken inspection.","点検、タイヤ、車検。","保养、轮胎和车检（shaken）。","Revisión, neumáticos e inspección (shaken).")},
-{id:3,plan:1,contacts:{line:1,email:1},name:"Exemplo Documentos Takasaki",cat:"traducao",pref:"gunma",cityName:"Takasaki",langs:["PT","EN","JA","ZH"],d:D("Tradução, visto e documentos da prefeitura.","Translation, visas and city-office paperwork.","翻訳、ビザ、役所の手続き。","翻译、签证和市政厅文件办理。","Traducción, visados y trámites del ayuntamiento.")},
-{id:4,plan:1,contacts:{line:1},name:"Exemplo Imóveis Oizumi",cat:"imoveis",pref:"gunma",cityName:"Oizumi",langs:["PT","JA"],d:D("Aluguel de apartamentos para estrangeiros.","Apartment rentals for foreign residents.","外国人向け賃貸物件。","面向外国居民的公寓出租。","Alquiler de apartamentos para extranjeros.")},
-{id:5,plan:2,contacts:{wa:1,line:1},name:"Exemplo Beauty Maebashi",cat:"beleza",pref:"gunma",cityName:"Maebashi",langs:["PT","EN"],d:D("Cabelo, unhas e estética.","Hair, nails and aesthetics.","ヘア、ネイル、エステ。","美发、美甲和美容。","Peluquería, uñas y estética.")},
-{id:6,plan:1,contacts:{wa:1},name:"Exemplo Sabor Ota",cat:"restaurante",pref:"gunma",cityName:"Ota",langs:["PT","JA"],d:D("Comida brasileira, marmitas e encomendas.","Brazilian food, takeaway and orders.","ブラジル料理、お弁当、予約注文。","巴西美食、外卖和预订。","Comida brasileña, viandas y encargos.")},
-{id:7,plan:3,contacts:{wa:1,line:1},name:"Exemplo Mercado Brasil Oizumi",cat:"mercado",pref:"gunma",cityName:"Oizumi",langs:["PT","JA"],d:D("Produtos brasileiros: pão de queijo, guaraná e carnes.","Brazilian products: cheese bread, guaraná and meats.","ブラジル食品：ポン・デ・ケージョ、ガラナ、お肉。","巴西食品：奶酪面包、瓜拉纳和肉类。","Productos brasileños: pan de queso, guaraná y carnes.")},
-{id:8,plan:2,contacts:{line:1},name:"Exemplo Café Takasaki",cat:"cafe",pref:"gunma",cityName:"Takasaki",langs:["JA","EN"],d:D("Café artesanal e doces perto da estação.","Specialty coffee and sweets near the station.","駅近のスペシャルティコーヒーとスイーツ。","车站附近的精品咖啡和甜点。","Café de especialidad y dulces cerca de la estación.")},
+{id:1,plan:3,contacts:{line:1,wa:1},name:"Exemplo Elétrica Shinjuku",cat:"eletricista",pref:"tokyo",cityName:"Shinjuku",langs:["PT","JA"],d:D("Instalação e reparo elétrico residencial.","Residential electrical installation and repair.","住宅の電気工事・修理。","住宅电气安装与维修。","Instalación y reparación eléctrica residencial.")},
+{id:2,plan:2,contacts:{wa:1},name:"Exemplo Auto Nagoya",cat:"mecanico",pref:"aichi",cityName:"Nagoya",langs:["PT","EN","JA"],d:D("Revisão, pneus e inspeção (shaken).","Servicing, tires and shaken inspection.","点検、タイヤ、車検。","保养、轮胎和车检（shaken）。","Revisión, neumáticos e inspección (shaken).")},
+{id:3,plan:1,contacts:{line:1,email:1},name:"Exemplo Documentos Osaka",cat:"traducao",pref:"osaka",cityName:"Osaka",langs:["PT","EN","JA","ZH"],d:D("Tradução, visto e documentos da prefeitura.","Translation, visas and city-office paperwork.","翻訳、ビザ、役所の手続き。","翻译、签证和市政厅文件办理。","Traducción, visados y trámites del ayuntamiento.")},
+{id:4,plan:1,contacts:{line:1},name:"Exemplo Imóveis Yokohama",cat:"imoveis",pref:"kanagawa",cityName:"Yokohama",langs:["PT","JA"],d:D("Aluguel de apartamentos para estrangeiros.","Apartment rentals for foreign residents.","外国人向け賃貸物件。","面向外国居民的公寓出租。","Alquiler de apartamentos para extranjeros.")},
+{id:5,plan:2,contacts:{wa:1,line:1},name:"Exemplo Beauty Fukuoka",cat:"beleza",pref:"fukuoka",cityName:"Fukuoka",langs:["PT","EN"],d:D("Cabelo, unhas e estética.","Hair, nails and aesthetics.","ヘア、ネイル、エステ。","美发、美甲和美容。","Peluquería, uñas y estética.")},
+{id:6,plan:1,contacts:{wa:1},name:"Exemplo Sabor Sapporo",cat:"restaurante",pref:"hokkaido",cityName:"Sapporo",langs:["PT","JA"],d:D("Comida brasileira, marmitas e encomendas.","Brazilian food, takeaway and orders.","ブラジル料理、お弁当、予約注文。","巴西美食、外卖和预订。","Comida brasileña, viandas y encargos.")},
+{id:7,plan:3,contacts:{wa:1,line:1},name:"Exemplo Mercado Brasil Hamamatsu",cat:"mercado",pref:"shizuoka",cityName:"Hamamatsu",langs:["PT","JA"],d:D("Produtos brasileiros: pão de queijo, guaraná e carnes.","Brazilian products: cheese bread, guaraná and meats.","ブラジル食品：ポン・デ・ケージョ、ガラナ、お肉。","巴西食品：奶酪面包、瓜拉纳和肉类。","Productos brasileños: pan de queso, guaraná y carnes.")},
+{id:8,plan:2,contacts:{line:1},name:"Exemplo Café Kyoto",cat:"cafe",pref:"kyoto",cityName:"Kyoto",langs:["JA","EN"],d:D("Café artesanal e doces perto da estação.","Specialty coffee and sweets near the station.","駅近のスペシャルティコーヒーとスイーツ。","车站附近的精品咖啡和甜点。","Café de especialidad y dulces cerca de la estación.")},
 {id:9,plan:3,contacts:{line:1,email:1},name:"Exemplo Café Shibuya",cat:"cafe",pref:"tokyo",cityName:"Shibuya",langs:["JA","EN","ZH","PT"],d:D("Cafeteria com wi-fi e cardápio em vários idiomas.","Café with wi-fi and a multilingual menu.","Wi-Fi完備、多言語メニューのカフェ。","提供 Wi-Fi 和多语言菜单的咖啡馆。","Cafetería con wifi y carta en varios idiomas.")},
 {id:10,plan:1,contacts:{line:1},name:"Exemplo Café Namba",cat:"cafe",pref:"osaka",cityName:"Osaka",langs:["JA","EN"],d:D("Café tradicional kissaten com bolo e café na hora.","Traditional kissaten with cake and fresh coffee.","ケーキと淹れたてコーヒーの昔ながらの喫茶店。","提供蛋糕和现磨咖啡的传统喫茶店。","Kissaten tradicional con pastel y café recién hecho.")},
 {id:11,plan:2,contacts:{line:1,wa:1},name:"Exemplo Ramen Sapporo",cat:"restaurante",pref:"hokkaido",cityName:"Sapporo",langs:["JA","EN"],d:D("Ramen de missô com cardápio em inglês.","Miso ramen with an English menu.","英語メニューのある味噌ラーメン。","有英文菜单的味噌拉面。","Ramen de miso con carta en inglés.")},
@@ -204,7 +230,7 @@ const SAMPLES=[
 ];
 function normCo(c){
   const o=Object.assign({},c);
-  if(!o.pref)o.pref="gunma";
+  if(!o.pref)o.pref="tokyo";
   if(!o.cityName)o.cityName=(CITIES[o.city]&&CITIES[o.city].en)||"";
   o.plan=o.plan||1;
   if(!CATS[o.cat])o.cat="restaurante";
@@ -293,10 +319,10 @@ const CLS_COND={
 function clsExpires(ts){const d=new Date(ts);return CLS_MODE==="30days"?ts+30*864e5:new Date(d.getFullYear(),d.getMonth()+1,1).getTime()-1}
 function tx(v,lang){return typeof v==="string"?v:(v&&(v[lang]||v.en||v.pt))||""}
 const SAMPLE_ADS=[
-{id:"s1",cat:"bebe",price:3000,cond:"good",pref:"gunma",cityName:"Ota",title:D("Bicicleta infantil 16 polegadas","Kids' bike, 16 inch","子ども用自転車 16インチ","儿童自行车 16寸","Bicicleta infantil 16 pulgadas"),desc:D("Com rodinhas, bem conservada. Retirada em mãos.","With training wheels, well kept. Pick-up only.","補助輪付き、きれいな状態。手渡しのみ。","带辅助轮，保养良好。仅限当面自取。","Con ruedines, bien conservada. Solo recogida en mano."),contact:{line:"exemplo"}},
-{id:"s2",cat:"casa",price:8000,cond:"likenew",pref:"gunma",cityName:"Oizumi",title:D("Geladeira 2 portas, 2019","Refrigerator, 2 doors, 2019","冷蔵庫 2ドア 2019年製","双门冰箱 2019 年款","Refrigerador de 2 puertas, 2019"),desc:D("Funcionando perfeitamente. Preciso retirar até o fim do mês.","Works perfectly. Must be collected by the end of the month.","問題なく動作します。今月中の引き取り希望。","运转正常，需在本月底前取走。","Funciona perfectamente. Debe recogerse antes de fin de mes."),contact:{wa:"819012345678"}},
+{id:"s1",cat:"bebe",price:3000,cond:"good",pref:"aichi",cityName:"Nagoya",title:D("Bicicleta infantil 16 polegadas","Kids' bike, 16 inch","子ども用自転車 16インチ","儿童自行车 16寸","Bicicleta infantil 16 pulgadas"),desc:D("Com rodinhas, bem conservada. Retirada em mãos.","With training wheels, well kept. Pick-up only.","補助輪付き、きれいな状態。手渡しのみ。","带辅助轮，保养良好。仅限当面自取。","Con ruedines, bien conservada. Solo recogida en mano."),contact:{line:"exemplo"}},
+{id:"s2",cat:"casa",price:8000,cond:"likenew",pref:"tokyo",cityName:"Setagaya",title:D("Geladeira 2 portas, 2019","Refrigerator, 2 doors, 2019","冷蔵庫 2ドア 2019年製","双门冰箱 2019 年款","Refrigerador de 2 puertas, 2019"),desc:D("Funcionando perfeitamente. Preciso retirar até o fim do mês.","Works perfectly. Must be collected by the end of the month.","問題なく動作します。今月中の引き取り希望。","运转正常，需在本月底前取走。","Funciona perfectamente. Debe recogerse antes de fin de mes."),contact:{wa:"819012345678"}},
 {id:"s3",cat:"hobbies",price:22000,cond:"good",pref:"tokyo",cityName:"Shinjuku",title:D("Nintendo Switch com 2 jogos","Nintendo Switch with 2 games","Nintendo Switch ソフト2本付き","任天堂 Switch 附 2 款游戏","Nintendo Switch con 2 juegos"),desc:D("Acompanha dock, carregador e 2 controles.","Includes dock, charger and 2 controllers.","ドック・充電器・コントローラー2個付き。","含底座、充电器和 2 个手柄。","Incluye dock, cargador y 2 mandos."),contact:{email:"exemplo@example.com"}},
-{id:"s4",cat:"bebe",price:0,cond:"worn",pref:"gunma",cityName:"Isesaki",title:D("Carrinho de bebê (doação)","Baby stroller (free)","ベビーカー（無料でお譲りします）","婴儿推车（免费赠送）","Carrito de bebé (donación)"),desc:D("Usado, funciona bem. Doação para quem buscar.","Used, works well. Free to whoever picks it up.","使用済みですが問題なく使えます。取りに来られる方へ。","二手，功能正常。免费送给上门自取的人。","Usado, funciona bien. Gratis para quien lo recoja."),contact:{line:"exemplo"}},
+{id:"s4",cat:"bebe",price:0,cond:"worn",pref:"osaka",cityName:"Osaka",title:D("Carrinho de bebê (doação)","Baby stroller (free)","ベビーカー（無料でお譲りします）","婴儿推车（免费赠送）","Carrito de bebé (donación)"),desc:D("Usado, funciona bem. Doação para quem buscar.","Used, works well. Free to whoever picks it up.","使用済みですが問題なく使えます。取りに来られる方へ。","二手，功能正常。免费送给上门自取的人。","Usado, funciona bien. Gratis para quien lo recoja."),contact:{line:"exemplo"}},
 {id:"s5",cat:"eletronicos",price:35000,cond:"good",pref:"osaka",cityName:"Osaka",title:D("iPhone 12, 128 GB","iPhone 12, 128 GB","iPhone 12 128GB","iPhone 12，128GB","iPhone 12, 128 GB"),desc:D("Sem SIM lock, com capa e película.","SIM-free, with case and screen protector.","SIMフリー、ケースとフィルム付き。","无锁机，附保护壳和贴膜。","Libre de operador, con funda y protector."),contact:{wa:"819012345678"}},
 {id:"s6",cat:"moda",price:2500,cond:"likenew",pref:"hokkaido",cityName:"Sapporo",title:D("Jaqueta de inverno, tamanho M","Winter jacket, size M","冬用ジャケット Mサイズ","冬季夹克 M 码","Chaqueta de invierno, talla M"),desc:D("Muito quente, usada uma temporada.","Very warm, worn for one season.","とても暖かい。1シーズン着用。","非常保暖，只穿过一季。","Muy abrigada, usada una temporada."),contact:{email:"exemplo@example.com"}}
 ];
@@ -326,9 +352,12 @@ function flagsHtml(langs){return '<span class="flags">'+(langs||[]).map(flagSvg)
 const SOC_ICON={
  ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>',
  fb:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.5V6.9c0-.8.2-1.3 1.4-1.3H17V2.2C16.7 2.2 15.7 2 14.6 2 12.2 2 10.5 3.5 10.5 6.2v2.3H8v3.3h2.5V22H14V11.8h2.6l.4-3.3z"/></svg>',
+ wa:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>',
+ line:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.800-3.400 7.900-5.800C21.300 14.500 22 12.800 22 11c0-4.400-4.500-8-10-8zM8.200 13.300H6.200c-.3 0-.5-.2-.5-.5V9.200c0-.3.2-.5.5-.5s.5.200.5.500v3.100h1.500c.3 0 .5.200.5.500s-.2.500-.5.500zm2 0c0 .3-.2.500-.5.500s-.5-.2-.5-.5V9.200c0-.3.2-.5.5-.5s.5.200.5.500v4.100zm5 0c0 .2-.1.400-.3.500h-.2c-.2 0-.3-.1-.4-.2l-2-2.800v2.500c0 .3-.2.500-.5.500s-.5-.2-.5-.5V9.200c0-.2.1-.4.3-.5h.2c.2 0 .3.100.4.200l2 2.800V9.200c0-.3.2-.5.5-.5s.5.200.5.500v4.100zm3.200-2.300c.3 0 .5.200.5.500s-.2.500-.5.500h-1.500v1h1.500c.3 0 .5.200.5.500s-.2.500-.5.500h-2c-.3 0-.5-.2-.5-.5V9.200c0-.3.2-.5.5-.5h2c.3 0 .5.200.5.500s-.2.500-.5.500h-1.500v1h1.500z"/></svg>',
+ mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>',
  web:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3 3.2 15 0 18M12 3c-3.2 3-3.2 15 0 18"/></svg>'
 };
-function socKind(l){const t=(String(l.label||"")+" "+String(l.url||"")).toLowerCase();return /instagram/.test(t)?"ig":/facebook|fb\.com/.test(t)?"fb":"web"}
+function socKind(l){const t=(String(l.label||"")+" "+String(l.url||"")).toLowerCase();return /instagram/.test(t)?"ig":/facebook|fb\.com/.test(t)?"fb":/wa\.me|whatsapp/.test(t)?"wa":/line\.me|lin\.ee/.test(t)?"line":"web"}
 function socHtml(links,withLabel){
   if(!links||!links.length)return "";
   return '<div class="socs">'+links.map(l=>{const k=socKind(l);

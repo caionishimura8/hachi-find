@@ -56,7 +56,7 @@ const GTH=[0,100,250,500,900,1500],GICON=["🌱","🧭","🗾","👑","🏆","�
 const BDG=[["first","🗺️"],["three","🎒"],["five","📍"],["day","✅"],["streak3","🔥"],["stamp","🛂"],["multi","🗾"],["share","📸"]];
 const TYPE_C={food:"#ff7b54",culture:"#7b61ff",nature:"#2fbf71",anime:"#ff5d8f",shopping:"#f4b400",onsen:"#35c1f1",partner:"#0d1426"};
 const TIMES={1:["10:00"],2:["10:30","15:00"],3:["10:00","13:30","17:00"],4:["09:30","12:30","15:30","18:30"]};
-const REGPREF={tokyo:["tokyo","kanagawa","saitama","chiba"],kansai:["mie","shiga","kyoto","osaka","hyogo","nara","wakayama"],hokkaido:["hokkaido"],gunma:["gunma"]};
+const REGPREF={tokyo:["tokyo","kanagawa","saitama","chiba"],kansai:["mie","shiga","kyoto","osaka","hyogo","nara","wakayama"],hokkaido:["hokkaido"],chubu:["aichi","gifu","mie"],fuji:["yamanashi","shizuoka"],yokohama:["kanagawa"],hiroshima:["hiroshima"],fukuoka:["fukuoka","oita"],okinawa:["okinawa"]};
 const PT_TIME={restaurante:"12:30",cafe:"15:30",hospedagem:"18:30"};
 const B={who:"tour",regs:new Set(),days:3,pace:"normal",ints:new Set(),favs:new Set(),ask:""};
 let GT="new",gOpen=null,justDone=null;
@@ -131,7 +131,34 @@ function pinMap(ids,o){
       (o.route?'<text x="'+p[0].toFixed(1)+'" y="'+(p[1]+29).toFixed(1)+'" text-anchor="middle" font-size="10" font-weight="700" fill="#0d1426" stroke="#e8f5ff" stroke-width="3" paint-order="stroke">'+esc(PL[id].n.length>20?PL[id].n.slice(0,19)+"…":PL[id].n)+'</text>':'')+
       '</g>';
   });
-  return svg+'</svg>';
+  svg+='</svg>';
+  const ho=o.h||190,od={pick:!!o.pick,route:!!o.route,done:o.done||null,sel:o.sel?[...o.sel]:null,h:ho};
+  return '<div class="lmw" data-ids="'+ids.join(",")+'" data-o="'+esc(JSON.stringify(od))+'">'+svg+'</div>';
+}
+/* mapa de verdade (Leaflet + OpenStreetMap); se não carregar, fica o mapa esquemático */
+function mountMaps(root){
+  if(!window.L)return;
+  (root||document).querySelectorAll(".lmw:not([data-m])").forEach(w=>{
+    w.dataset.m="1";
+    let ids=[],o={};try{ids=w.dataset.ids.split(",").filter(id=>PL[id]);o=JSON.parse(w.dataset.o||"{}")}catch(e){return}
+    if(!ids.length)return;
+    try{
+      const fallback=w.innerHTML;w.innerHTML="";w.classList.add("lm");w.style.height=(o.route?250:280)+"px";
+      const map=L.map(w,{scrollWheelZoom:false,dragging:!L.Browser.mobile,zoomControl:true,attributionControl:true});
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"© OpenStreetMap"}).addTo(map);
+      const pts=ids.map(id=>PL[id].ll),sel=new Set(o.sel||[]);
+      if(o.route&&pts.length>1)L.polyline(pts,{color:"#0d1426",weight:3,dashArray:"2 8",opacity:.8}).addTo(map);
+      ids.forEach((id,i)=>{
+        const p=PL[id],on=sel.has(id),done=o.done&&o.done[i],c=done?"#17a34a":(TYPE_C[p.i]||"#0d1426");
+        const txt=o.route?(done?"✓":(i+1)):(on?"♥":p.ic);
+        const mk=L.marker(p.ll,{icon:L.divIcon({className:"mkw",html:'<span class="mk'+(on?' on':'')+'" style="background:'+c+'">'+txt+'</span>',iconSize:[34,34],iconAnchor:[17,17]}),keyboard:true,title:p.n}).addTo(map);
+        mk.bindTooltip(esc(p.n),{direction:"top",offset:[0,-16],permanent:!!o.route&&ids.length<=6,className:"mkt"});
+        if(o.pick)mk.on("click",()=>{B.favs.has(id)?B.favs.delete(id):B.favs.add(id);const y=window.scrollY;renderDash();window.scrollTo(0,y)});
+      });
+      if(pts.length===1)map.setView(pts[0],12);else map.fitBounds(pts,{padding:[34,34],maxZoom:13});
+      setTimeout(()=>map.invalidateSize(),50);
+    }catch(e){w.classList.remove("lm");w.style.height="";w.innerHTML=fallback}
+  });
 }
 const mapsUrl=id=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(PL[id].n+" "+PL[id].ja);
 const tileStyle=id=>{const c=TYPE_C[PL[id].i]||"#0d1426";return '--c:'+c};
@@ -153,6 +180,7 @@ function renderDash(){
   const pn=$("gpanel");
   pn.innerHTML=GT==="new"?newHtml():GT==="trips"?tripsHtml():GT==="pass"?passHtml():GT==="ev"?evPanel():misHtml();
   if(GT==="ev"&&window.evRender)evRender();
+  mountMaps(pn);
 }
 
 /* --- criar --- */
@@ -221,12 +249,12 @@ function generateTrip(){
 function addPartners(days,regs,ask){
   const missing=[],all=allCompanies();
   matchCats(ask).slice(0,3).forEach(k=>{
-    const c=all.filter(x=>x.cat===k&&regs.some(r=>REGPREF[r].includes(x.pref))).sort(planSort)[0];
+    const c=all.filter(x=>x.cat===k&&regs.some(r=>x.pref==="all"||REGPREF[r].includes(x.pref))).sort(planSort)[0];
     if(!c){missing.push({k,r:regs[0]});return}
-    const cand=days.filter(d=>REGPREF[d.region].includes(c.pref));
+    const cand=days.filter(d=>c.pref==="all"||REGPREF[d.region].includes(c.pref));
     if(!cand.length){missing.push({k,r:regs[0]});return}
     const d=cand.reduce((a,b)=>b.stops.length<a.stops.length?b:a);
-    d.stops.push({n:c.name,i:"partner",time:PT_TIME[k]||"16:30",done:false,co:{id:String(c.id),cat:c.cat,plan:c.plan,loc:(c.cityName?c.cityName+", ":"")+prefName(c.pref,lang)}});
+    d.stops.push({n:c.name,i:"partner",time:PT_TIME[k]||"16:30",done:false,co:{id:String(c.id),cat:c.cat,plan:c.plan,loc:(c.cityName?c.cityName+", ":"")+(c.pref==="all"?(({pt:"Todo o Japão",en:"All Japan",ja:"日本全国",zh:"全日本",es:"Todo Japón"})[lang]||"All Japan"):prefName(c.pref,lang))}});
     d.stops.sort((a,b)=>a.time.localeCompare(b.time));
   });
   return missing;
@@ -397,7 +425,7 @@ const INT_KW={
  anime:["anime","manga","mangá","akihabara","otaku","cosplay","アニメ","漫画","动漫"],
  shopping:["compras","shopping","loja","lojas","souvenir","lembrancinha","買い物","购物","tiendas","compras"],
  onsen:["onsen","banho","termal","hot spring","温泉","泡温泉","aguas termales"]};
-const REG_KW={tokyo:["tokyo","toquio","tóquio","tokio","東京","东京","shibuya","shinjuku","asakusa","akihabara","harajuku"],kansai:["kansai","osaka","kyoto","quioto","kioto","大阪","京都","nara","kobe","uji","fushimi","dotonbori"],hokkaido:["hokkaido","sapporo","otaru","北海道","札幌","niseko"],gunma:["gunma","haruna","ikaho","kusatsu","群馬","群马","akagi","takasaki","ota "]};
+const REG_KW={tokyo:["tokyo","toquio","tóquio","tokio","東京","东京","shibuya","shinjuku","asakusa","akihabara","harajuku"],kansai:["kansai","osaka","kyoto","quioto","kioto","大阪","京都","nara","kobe","uji","fushimi","dotonbori"],hokkaido:["hokkaido","sapporo","otaru","北海道","札幌","niseko"],chubu:["nagoya","名古屋","ghibli","ジブリ","shirakawa","白川","nabana"],fuji:["fuji","富士","kawaguchi","河口湖","chureito"],yokohama:["yokohama","横浜","kamakura","鎌倉","enoshima","江の島","slam dunk"],hiroshima:["hiroshima","広島","広岛","miyajima","宮島","宫岛"],fukuoka:["fukuoka","福岡","福冈","hakata","博多","dazaifu"],okinawa:["okinawa","沖縄","冲绳","naha","那覇","churaumi"]};
 function parseAsk(txt){
   const out={favs:new Set(),ints:new Set(),regs:new Set()},q=" "+nrm(txt)+" ";
   if(q.trim().length<2)return out;
@@ -425,7 +453,12 @@ const TP={
  reg:{tokyo:{pt:"Tóquio: evite os trens lotados entre 7h30 e 9h30.",en:"Tokyo: avoid packed trains between 7:30 and 9:30.",ja:"東京：7:30〜9:30の通勤ラッシュは避けましょう。",zh:"东京：避开 7:30–9:30 的通勤高峰。",es:"Tokio: evita los trenes llenos entre las 7:30 y las 9:30."},
   kansai:{pt:"Kansai: Quioto lota; vá aos santuários famosos antes das 8h.",en:"Kansai: Kyoto gets crowded; visit the famous shrines before 8 a.m.",ja:"関西：京都は混雑します。有名な神社は8時前が狙い目。",zh:"关西：京都游客很多，著名神社建议 8 点前到。",es:"Kansai: Kioto se llena; visita los santuarios famosos antes de las 8."},
   hokkaido:{pt:"Hokkaido: as distâncias são grandes; no inverno há neve e gelo nas estradas.",en:"Hokkaido: distances are long; in winter expect snow and ice on roads.",ja:"北海道：移動距離が長く、冬は道路が雪や凍結で危険です。",zh:"北海道：距离很远，冬季道路有积雪和结冰。",es:"Hokkaido: las distancias son largas; en invierno hay nieve y hielo en las rutas."},
-  gunma:{pt:"Gunma: estradas de montanha (Haruna, Akagi) podem fechar no inverno; confira antes.",en:"Gunma: mountain roads (Haruna, Akagi) can close in winter; check first.",ja:"群馬：冬は榛名・赤城などの山道が通行止めになることがあります。",zh:"群马：冬季榛名、赤城等山路可能封闭，出发前请确认。",es:"Gunma: las rutas de montaña (Haruna, Akagi) pueden cerrar en invierno; confirma antes."}},
+  chubu:{pt:"Nagoya: o Ghibli Park exige ingresso com hora marcada; compre com antecedência.",en:"Nagoya: Ghibli Park needs timed tickets; book ahead.",ja:"名古屋：ジブリパークは日時指定の予約制。早めに購入を。",zh:"名古屋：吉卜力公园需预约时段，请提前购票。",es:"Nagoya: Ghibli Park requiere entrada con hora; reserva con tiempo."},
+  fuji:{pt:"Fuji: o Monte Fuji costuma ficar escondido por nuvens; a manhã e o inverno dão mais chance de vista limpa.",en:"Fuji: the mountain is often in clouds; mornings and winter give the best chance of a clear view.",ja:"富士山：雲に隠れがち。朝と冬のほうが見える確率が高いです。",zh:"富士山：常被云遮住，清晨和冬季更容易看到。",es:"Fuji: suele estar entre nubes; la mañana y el invierno dan más opciones de verlo."},
+  yokohama:{pt:"Yokohama e Kamakura: Kamakura lota nos fins de semana; vá cedo e use o trem Enoden.",en:"Yokohama & Kamakura: Kamakura is packed on weekends; go early and take the Enoden train.",ja:"横浜・鎌倉：鎌倉は週末が混雑。早めに行き、江ノ電を利用しましょう。",zh:"横滨与镰仓：周末镰仓人多，请早出发并乘江之电。",es:"Yokohama y Kamakura: Kamakura se llena los fines de semana; ve temprano y usa el tren Enoden."},
+  hiroshima:{pt:"Hiroshima: para Miyajima, confira os horários da balsa e a maré (o portal fica no mar na maré alta).",en:"Hiroshima: for Miyajima, check ferry times and the tide (the torii stands in water at high tide).",ja:"広島：宮島はフェリーの時間と潮位を確認（満潮だと大鳥居が海に浮かびます）。",zh:"广岛：去宫岛请查看渡轮时间与潮汐（涨潮时鸟居立于海中）。",es:"Hiroshima: para Miyajima, revisa los horarios del ferry y la marea (con marea alta el torii queda en el agua)."},
+  fukuoka:{pt:"Fukuoka: as barraquinhas (yatai) abrem à noite e lotam; chegue cedo.",en:"Fukuoka: yatai stalls open at night and fill up; arrive early.",ja:"福岡：屋台は夜に営業し混み合います。早めの来店を。",zh:"福冈：屋台夜间营业且很拥挤，请早点去。",es:"Fukuoka: los puestos yatai abren de noche y se llenan; llega temprano."},
+  okinawa:{pt:"Okinawa: entre junho e outubro há risco de tufão; veja a previsão antes de viajar.",en:"Okinawa: typhoon risk from June to October; check the forecast before you travel.",ja:"沖縄：6〜10月は台風に注意。出発前に予報を確認しましょう。",zh:"冲绳：6–10 月有台风风险，出行前请查看预报。",es:"Okinawa: de junio a octubre hay riesgo de tifones; revisa el pronóstico antes de viajar."}},
  sea:{newyear:{pt:"Fim de ano: de 29/12 a 3/1 muitos comércios e restaurantes fecham.",en:"New Year: from Dec 29 to Jan 3 many shops and restaurants close.",ja:"年末年始：12/29〜1/3は休業する店が多いです。",zh:"年末年初：12/29–1/3 许多商店和餐厅休息。",es:"Fin de año: del 29/12 al 3/1 muchas tiendas y restaurantes cierran."},
   gw:{pt:"Golden Week: trens e pontos turísticos lotados; reserve com antecedência.",en:"Golden Week: trains and sights are packed; book ahead.",ja:"ゴールデンウィーク：電車も観光地も大混雑。早めの予約を。",zh:"黄金周：电车和景点非常拥挤，请提前预订。",es:"Golden Week: trenes y atracciones llenos; reserva con tiempo."},
   obon:{pt:"Obon: o país viaja; reserve hospedagem e trens com antecedência.",en:"Obon: the whole country travels; book lodging and trains ahead.",ja:"お盆：帰省・旅行で混雑。宿と電車は早めに予約を。",zh:"盂兰盆节：全国出行高峰，请提前订住宿和车票。",es:"Obon: todo el país viaja; reserva alojamiento y trenes con tiempo."},
@@ -452,7 +485,7 @@ function tipsHtml(tr){
   const sk=seasonKey();if(sk)list.push((TP.sea[sk][lang]||TP.sea[sk].en));
   return '<div class="gbox tipbox"><h4>🧑‍🏫 '+L.tips_t+' · '+(who==="res"?L.who_res:L.who_tour)+'</h4><ul>'+list.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul></div>';
 }
-const EV_REG={tokyo:["tokyo","yokohama"],kansai:["osaka","kyoto","kobe"],hokkaido:["sapporo"],gunma:["gunma"]};
+const EV_REG={tokyo:["tokyo","yokohama","chiba","saitama","ibaraki"],kansai:["osaka","kyoto","kobe"],hokkaido:["sapporo"],chubu:["nagoya"],fuji:[],yokohama:["yokohama"],hiroshima:["hiroshima"],fukuoka:["fukuoka"],okinawa:[]};
 function evNear(tr){
   if(typeof EV==="undefined")return"";
   const m=new Date().getMonth()+1,cities=new Set();(tr.regions||[tr.region]).forEach(r=>(EV_REG[r]||[]).forEach(c=>cities.add(c)));

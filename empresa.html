@@ -37,6 +37,13 @@
   <a class="back" href="index.html" data-i18n="back">…</a>
   <h1 data-i18n="title" style="margin-top:12px">…</h1>
   <p class="intro" data-i18n="intro">…</p>
+  <section class="sell" id="sellSec" aria-labelledby="sellT">
+    <h2 id="sellT"></h2>
+    <p class="sell-s" id="sellS"></p>
+    <div class="sell-grid" id="sellGrid"></div>
+    <div class="cmp-wrap"><table class="cmp" id="cmp"></table></div>
+    <p class="sell-note" id="sellN"></p>
+  </section>
   <div class="box">
     <form class="form" id="bizForm" novalidate>
       <div id="planBlock">
@@ -48,6 +55,7 @@
       <label><span data-i18n="f_company">…</span><input id="b-name" type="text" maxlength="80"></label>
       <label><span data-i18n="f_cat">…</span><select id="b-cat"></select></label>
       <div class="two">
+        <label class="allj"><input id="b-all" type="checkbox"> <span data-i18n="f_all">…</span></label>
         <label><span data-i18n="f_pref">…</span><select id="b-pref"></select></label>
         <label><span data-i18n="f_cityname">…</span><input id="b-cityname" type="text" maxlength="40" data-i18n-ph="ph_city" autocomplete="off"></label>
       </div>
@@ -131,21 +139,21 @@ ja:{back:"← ホームに戻る",title:"企業を登録",intro:"以下の情報
 zh:{back:"← 返回首页",title:"登记您的公司",intro:"请填写以下信息。免费，只需 2 分钟。",f_company:"公司名称",f_cat:"类别",f_city:"城市",f_langs:"服务语言",f_channels:"公司如何接收需求？（至少填写一项）",ph_line:"LINE ID",ph_wa:"WhatsApp（含国家区号，例如 +81 90 1234 5678）",ph_email:"邮箱",f_desc:"公司介绍（选填）",f_social:"社交媒体和网站（选填）",ph_ig:"Instagram（链接或 @用户名）",ph_fb:"Facebook（链接）",ph_web:"网站或其他链接",f_logo:"公司标志（选填）",logo_hint:"JPG、PNG 或 WebP，最大 2 MB。只上传您自己品牌的标志。",logo_err:"文件无效。请使用 2 MB 以内的 JPG、PNG 或 WebP。",name_err:"请填写公司名称。",ch_err:"请至少填写一种联系方式。",wa_err:"WhatsApp 号码无效，请包含国家区号，例如 +81 90 1234 5678。",mail_err:"邮箱无效。",link_err:"链接无效，请使用以 http 或 https 开头的地址。",btn_register:"登记公司",demo_note:"演示版：登记信息仅保存在此设备上。正式版会先审核再显示。",registered:"完成！您的示例登记已创建，并显示在商家列表中（仅此设备）。",see_list:"在商家列表中查看"}
 };
 
-Object.assign(T.pt,{registered_ok:"Recebemos o seu cadastro! Ele aparece no site depois que a nossa equipe aprovar.",intro:"Preencha os dados e escolha o plano de anúncio.",f_pref:"Província (prefeitura)",f_cityname:"Cidade",ph_city:"Ex.: Ota",f_plan:"Plano de anúncio",plan_note:"Demonstração: nenhum pagamento é feito aqui. Na versão final, o plano é ativado depois do pagamento e da aprovação.",demo_note:"Versão de demonstração: o cadastro fica só neste aparelho. Na versão final, passa por aprovação antes de aparecer.",registered:"Pronto! Seu cadastro de exemplo foi criado e aparece na lista de empresas, só neste aparelho."});
-Object.assign(T.en,{registered_ok:"We got your sign-up! It will show on the site after our team approves it.",intro:"Fill in the details and choose an advertising plan.",f_pref:"Prefecture",f_cityname:"City",ph_city:"E.g. Ota",f_plan:"Advertising plan",plan_note:"Demo: no payment is made here. In the final version the plan is activated after payment and review.",demo_note:"Demo version: the sign-up stays on this device only. In the final version it is reviewed before appearing."});
-Object.assign(T.ja,{registered_ok:"登録を受け付けました。運営の承認後にサイトに表示されます。",intro:"情報を入力し、掲載プランを選んでください。",f_pref:"都道府県",f_cityname:"市区町村",ph_city:"例：太田市",f_plan:"掲載プラン",plan_note:"デモ：ここでは支払いは行われません。正式版では、支払いと審査の後にプランが有効になります。"});
-Object.assign(T.zh,{registered_ok:"我们已收到您的登记！经团队审核通过后将显示在网站上。",intro:"请填写信息并选择广告套餐。",f_pref:"都道府县",f_cityname:"城市",ph_city:"例如：太田市",f_plan:"广告套餐",plan_note:"演示：此处不会产生任何付款。正式版会在付款和审核后开通套餐。"});
-T.es=Object.assign({},T.en,{registered_ok:"¡Recibimos tu registro! Aparecerá en el sitio cuando nuestro equipo lo apruebe.",back:"← Volver al inicio",title:"Registra tu empresa",intro:"Completa los datos y elige un plan de anuncio.",f_company:"Nombre de la empresa",f_cat:"Categoría",f_pref:"Prefectura",f_cityname:"Ciudad",ph_city:"Ej.: Ota",f_langs:"Idiomas que atiende",f_channels:"¿Cómo recibe pedidos la empresa? (completa al menos uno)",ph_line:"LINE ID",ph_wa:"WhatsApp con código de país (ej.: +81 90 1234 5678)",ph_email:"Correo electrónico",f_desc:"Descripción de la empresa (opcional)",f_social:"Redes sociales y sitio web (opcional)",ph_ig:"Instagram (enlace o @usuario)",ph_fb:"Facebook (enlace)",ph_web:"Sitio web u otro enlace",f_logo:"Logo de la empresa (opcional)",logo_hint:"JPG, PNG o WebP, hasta 2 MB. Sube solo el logo de tu propia marca.",logo_err:"Archivo no válido. Usa JPG, PNG o WebP de hasta 2 MB.",name_err:"Escribe el nombre de la empresa.",ch_err:"Indica al menos un canal de contacto.",wa_err:"WhatsApp no válido. Incluye el código de país, por ejemplo +81 90 1234 5678.",mail_err:"Correo no válido.",link_err:"Enlace no válido. Usa una dirección que empiece por http o https.",btn_register:"Registrar empresa",f_plan:"Plan de anuncio",plan_note:"Demostración: aquí no se hace ningún pago. En la versión final, el plan se activa tras el pago y la revisión.",demo_note:"Versión de demostración: el registro queda solo en este dispositivo. En la versión final se revisa antes de aparecer.",registered:"¡Listo! Tu registro de ejemplo se creó y aparece en la lista de empresas, solo en este dispositivo.",see_list:"Verlo en la lista de empresas"});
-Object.assign(T.pt,{"intro": "Escolha o plano primeiro e depois preencha os dados do seu negócio.", "f_plan": "1. Escolha o plano", "extra_t": "Página completa do seu negócio", "f_address": "Endereço (para mostrar o mapa)", "ph_address": "Ex.: 1-2-3 Honcho, Ota, Gunma", "f_photos": "Até 4 fotos do negócio ou produto", "photos_hint": "JPG, PNG ou WebP, até 5 MB cada. Envie só fotos suas.", "photos_err": "Arquivo inválido. Use JPG, PNG ou WebP de até 5 MB.", "plan_note": "O pagamento é por transferência bancária, e os dados aparecem depois do cadastro. O plano é ativado quando o pagamento for confirmado.", "demo_note": "Seu cadastro passa por aprovação da nossa equipe antes de aparecer no site.", "rm": "Remover"});
-Object.assign(T.en,{"intro": "Choose your plan first, then fill in your business details.", "f_plan": "1. Choose your plan", "extra_t": "Your business's full page", "f_address": "Address (to show the map)", "ph_address": "E.g. 1-2-3 Honcho, Ota, Gunma", "f_photos": "Up to 4 photos of the business or product", "photos_hint": "JPG, PNG or WebP, up to 5 MB each. Only upload your own photos.", "photos_err": "Invalid file. Use JPG, PNG or WebP up to 5 MB.", "plan_note": "Payment is by bank transfer; the details appear after you sign up. The plan is activated once the payment is confirmed.", "demo_note": "Your sign-up is reviewed by our team before it appears on the site.", "rm": "Remove"});
-Object.assign(T.ja,{"intro": "まずプランを選び、次にビジネス情報を入力してください。", "f_plan": "1. プランを選ぶ", "extra_t": "お店のフルページ", "f_address": "住所（地図表示用）", "ph_address": "例：群馬県太田市本町1-2-3", "f_photos": "お店・商品の写真（最大4枚）", "photos_hint": "JPG・PNG・WebP、各5MBまで。ご自身で撮影した写真のみ。", "photos_err": "無効なファイルです。5MBまでのJPG・PNG・WebPをご利用ください。", "plan_note": "お支払いは銀行振込です。振込先は登録後に表示されます。入金確認後にプランが有効になります。", "demo_note": "登録内容は運営の審査後にサイトへ表示されます。", "rm": "削除"});
-Object.assign(T.zh,{"intro": "请先选择套餐，再填写您的商家信息。", "f_plan": "1. 选择套餐", "extra_t": "商家完整页面", "f_address": "地址（用于显示地图）", "ph_address": "例如：群马县太田市本町1-2-3", "f_photos": "最多 4 张店铺或产品照片", "photos_hint": "JPG、PNG 或 WebP，每张最大 5 MB。只上传您自己的照片。", "photos_err": "文件无效。请使用 5 MB 以内的 JPG、PNG 或 WebP。", "plan_note": "通过银行转账付款，登记后会显示收款信息。确认到账后套餐开通。", "demo_note": "您的登记将先经团队审核，之后才会显示在网站上。", "rm": "删除"});
-Object.assign(T.es,{"intro": "Elige primero el plan y luego completa los datos de tu negocio.", "f_plan": "1. Elige el plan", "extra_t": "Página completa de tu negocio", "f_address": "Dirección (para mostrar el mapa)", "ph_address": "Ej.: 1-2-3 Honcho, Ota, Gunma", "f_photos": "Hasta 4 fotos del negocio o producto", "photos_hint": "JPG, PNG o WebP, hasta 5 MB cada una. Sube solo fotos tuyas.", "photos_err": "Archivo no válido. Usa JPG, PNG o WebP de hasta 5 MB.", "plan_note": "El pago es por transferencia bancaria; los datos aparecen después del registro. El plan se activa al confirmarse el pago.", "demo_note": "Tu registro es revisado por nuestro equipo antes de aparecer en el sitio.", "rm": "Quitar"});
+Object.assign(T.pt,{registered_ok:"Recebemos o seu cadastro! Ele aparece no site depois que a nossa equipe aprovar.",intro:"Preencha os dados e escolha o plano de anúncio.",f_pref:"Província (prefeitura)",f_cityname:"Cidade",ph_city:"Ex.: Shinjuku",f_plan:"Plano de anúncio",plan_note:"Demonstração: nenhum pagamento é feito aqui. Na versão final, o plano é ativado depois do pagamento e da aprovação.",demo_note:"Versão de demonstração: o cadastro fica só neste aparelho. Na versão final, passa por aprovação antes de aparecer.",registered:"Pronto! Seu cadastro de exemplo foi criado e aparece na lista de empresas, só neste aparelho."});
+Object.assign(T.en,{registered_ok:"We got your sign-up! It will show on the site after our team approves it.",intro:"Fill in the details and choose an advertising plan.",f_pref:"Prefecture",f_cityname:"City",ph_city:"E.g. Shinjuku",f_plan:"Advertising plan",plan_note:"Demo: no payment is made here. In the final version the plan is activated after payment and review.",demo_note:"Demo version: the sign-up stays on this device only. In the final version it is reviewed before appearing."});
+Object.assign(T.ja,{registered_ok:"登録を受け付けました。運営の承認後にサイトに表示されます。",intro:"情報を入力し、掲載プランを選んでください。",f_pref:"都道府県",f_cityname:"市区町村",ph_city:"例：新宿区",f_plan:"掲載プラン",plan_note:"デモ：ここでは支払いは行われません。正式版では、支払いと審査の後にプランが有効になります。"});
+Object.assign(T.zh,{registered_ok:"我们已收到您的登记！经团队审核通过后将显示在网站上。",intro:"请填写信息并选择广告套餐。",f_pref:"都道府县",f_cityname:"城市",ph_city:"例如：新宿区",f_plan:"广告套餐",plan_note:"演示：此处不会产生任何付款。正式版会在付款和审核后开通套餐。"});
+T.es=Object.assign({},T.en,{registered_ok:"¡Recibimos tu registro! Aparecerá en el sitio cuando nuestro equipo lo apruebe.",back:"← Volver al inicio",title:"Registra tu empresa",intro:"Completa los datos y elige un plan de anuncio.",f_company:"Nombre de la empresa",f_cat:"Categoría",f_pref:"Prefectura",f_cityname:"Ciudad",ph_city:"Ej.: Shinjuku",f_langs:"Idiomas que atiende",f_channels:"¿Cómo recibe pedidos la empresa? (completa al menos uno)",ph_line:"LINE ID",ph_wa:"WhatsApp con código de país (ej.: +81 90 1234 5678)",ph_email:"Correo electrónico",f_desc:"Descripción de la empresa (opcional)",f_social:"Redes sociales y sitio web (opcional)",ph_ig:"Instagram (enlace o @usuario)",ph_fb:"Facebook (enlace)",ph_web:"Sitio web u otro enlace",f_logo:"Logo de la empresa (opcional)",logo_hint:"JPG, PNG o WebP, hasta 2 MB. Sube solo el logo de tu propia marca.",logo_err:"Archivo no válido. Usa JPG, PNG o WebP de hasta 2 MB.",name_err:"Escribe el nombre de la empresa.",ch_err:"Indica al menos un canal de contacto.",wa_err:"WhatsApp no válido. Incluye el código de país, por ejemplo +81 90 1234 5678.",mail_err:"Correo no válido.",link_err:"Enlace no válido. Usa una dirección que empiece por http o https.",btn_register:"Registrar empresa",f_plan:"Plan de anuncio",plan_note:"Demostración: aquí no se hace ningún pago. En la versión final, el plan se activa tras el pago y la revisión.",demo_note:"Versión de demostración: el registro queda solo en este dispositivo. En la versión final se revisa antes de aparecer.",registered:"¡Listo! Tu registro de ejemplo se creó y aparece en la lista de empresas, solo en este dispositivo.",see_list:"Verlo en la lista de empresas"});
+Object.assign(T.pt,{"intro": "Escolha o plano primeiro e depois preencha os dados do seu negócio.", "f_plan": "1. Escolha o plano", "extra_t": "Página completa do seu negócio", "f_address": "Endereço (para mostrar o mapa)", "ph_address": "Ex.: 1-2-3 Nishishinjuku, Shinjuku, Tokyo", "f_photos": "Até 4 fotos do negócio ou produto", "photos_hint": "JPG, PNG ou WebP, até 5 MB cada. Envie só fotos suas.", "photos_err": "Arquivo inválido. Use JPG, PNG ou WebP de até 5 MB.", "plan_note": "O pagamento é por transferência bancária, e os dados aparecem depois do cadastro. O plano é ativado quando o pagamento for confirmado.", "demo_note": "Seu cadastro passa por aprovação da nossa equipe antes de aparecer no site.", "rm": "Remover"});
+Object.assign(T.en,{"intro": "Choose your plan first, then fill in your business details.", "f_plan": "1. Choose your plan", "extra_t": "Your business's full page", "f_address": "Address (to show the map)", "ph_address": "E.g. 1-2-3 Nishishinjuku, Shinjuku, Tokyo", "f_photos": "Up to 4 photos of the business or product", "photos_hint": "JPG, PNG or WebP, up to 5 MB each. Only upload your own photos.", "photos_err": "Invalid file. Use JPG, PNG or WebP up to 5 MB.", "plan_note": "Payment is by bank transfer; the details appear after you sign up. The plan is activated once the payment is confirmed.", "demo_note": "Your sign-up is reviewed by our team before it appears on the site.", "rm": "Remove"});
+Object.assign(T.ja,{"intro": "まずプランを選び、次にビジネス情報を入力してください。", "f_plan": "1. プランを選ぶ", "extra_t": "お店のフルページ", "f_address": "住所（地図表示用）", "ph_address": "例：東京都新宿区西新宿1-2-3", "f_photos": "お店・商品の写真（最大4枚）", "photos_hint": "JPG・PNG・WebP、各5MBまで。ご自身で撮影した写真のみ。", "photos_err": "無効なファイルです。5MBまでのJPG・PNG・WebPをご利用ください。", "plan_note": "お支払いは銀行振込です。振込先は登録後に表示されます。入金確認後にプランが有効になります。", "demo_note": "登録内容は運営の審査後にサイトへ表示されます。", "rm": "削除"});
+Object.assign(T.zh,{"intro": "请先选择套餐，再填写您的商家信息。", "f_plan": "1. 选择套餐", "extra_t": "商家完整页面", "f_address": "地址（用于显示地图）", "ph_address": "例如：东京都新宿区西新宿1-2-3", "f_photos": "最多 4 张店铺或产品照片", "photos_hint": "JPG、PNG 或 WebP，每张最大 5 MB。只上传您自己的照片。", "photos_err": "文件无效。请使用 5 MB 以内的 JPG、PNG 或 WebP。", "plan_note": "通过银行转账付款，登记后会显示收款信息。确认到账后套餐开通。", "demo_note": "您的登记将先经团队审核，之后才会显示在网站上。", "rm": "删除"});
+Object.assign(T.es,{"intro": "Elige primero el plan y luego completa los datos de tu negocio.", "f_plan": "1. Elige el plan", "extra_t": "Página completa de tu negocio", "f_address": "Dirección (para mostrar el mapa)", "ph_address": "Ej.: 1-2-3 Nishishinjuku, Shinjuku, Tokyo", "f_photos": "Hasta 4 fotos del negocio o producto", "photos_hint": "JPG, PNG o WebP, hasta 5 MB cada una. Sube solo fotos tuyas.", "photos_err": "Archivo no válido. Usa JPG, PNG o WebP de hasta 5 MB.", "plan_note": "El pago es por transferencia bancaria; los datos aparecen después del registro. El plan se activa al confirmarse el pago.", "demo_note": "Tu registro es revisado por nuestro equipo antes de aparecer en el sitio.", "rm": "Quitar"});
 const $=id=>document.getElementById(id);
 let plan=1;{const m=/plan=([123])/.exec(location.hash);if(m)plan=+m[1]}
 let lang=pickLang(Object.keys(T)),pendingLogo="";
 function fill(){
-  const bp=$("b-pref").value||"gunma",bk=$("b-cat").value;
+  const bp=$("b-pref").value||"tokyo",bk=$("b-cat").value;
   $("b-pref").innerHTML=REGIONS.map(r=>'<optgroup label="'+esc(r.n[lang])+'">'+r.prefs.map(p=>'<option value="'+p+'">'+esc(prefName(p,lang))+'</option>').join("")+'</optgroup>').join("");
   $("b-cat").innerHTML=Object.keys(CATS).sort((a,b)=>CATS[a][lang].localeCompare(CATS[b][lang],HTML_LANG[lang])).map(k=>'<option value="'+k+'">'+CATS[k].ic+' '+esc(CATS[k][lang])+'</option>').join("");
   $("b-pref").value=bp;if(bk)$("b-cat").value=bk;
@@ -158,11 +166,59 @@ function renderPlanPick(){
   $("planPick").innerHTML=[1,2,3].map(i=>'<button type="button" class="pp" role="radio" aria-checked="'+(plan===i)+'" data-plan="'+i+'"><b>'+esc(P.name[i-1])+'</b><span class="pr">'+esc(priceTxt(i,lang))+'</span>'+(freeTxt(i,lang)?'<span class="fr">🎁 '+esc(freeTxt(i,lang))+'</span>':'')+'<small>'+esc(setupTxt(i,lang))+'</small></button>').join("");
 }
 $("planPick").addEventListener("click",e=>{const b=e.target.closest("[data-plan]");if(b){plan=+b.dataset.plan;renderPlanPick()}});
+
+Object.assign(T.pt,{f_all:"Atendo todo o Japão (aparecer em todas as províncias)"});
+Object.assign(T.en,{f_all:"I serve all of Japan (show in every prefecture)"});
+Object.assign(T.ja,{f_all:"日本全国に対応（すべての都道府県に表示）"});
+Object.assign(T.zh,{f_all:"服务全日本（在所有都道府县显示）"});
+Object.assign(T.es,{f_all:"Atiendo todo Japón (aparecer en todas las prefecturas)"});
+const SELL={
+pt:{t:"Escolha o plano que faz a sua empresa ser encontrada",s:"Quem procura serviço no Japão em português, inglês, japonês, chinês ou espanhol chega até você, com o pedido já traduzido.",
+ p:[{h:"Comece sem risco",d:"Sem mensalidade. Sua empresa entra na lista e nas buscas em 5 idiomas, e cada pedido chega traduzido. Ótimo para testar e já receber contatos.",who:"Para quem está começando"},
+    {h:"Mostre o negócio por inteiro e seja indicado pela IA",d:"Fotos, mapa, curtidas e comentários dão confiança a quem decide. E a nossa IA recomenda você primeiro nos roteiros e nas conversas.",who:"Para quem quer mais clientes todo mês"},
+    {h:"Seja a primeira empresa que todo mundo vê",d:"Topo da categoria e vaga no banner da página principal, visto por todos os visitantes. Inclui tudo do plano Anunciar + IA.",who:"Para quem quer a maior visibilidade"}],
+ rows:["Aparece na lista e nas buscas","Perfil com logo, redes e contatos","Pedidos de clientes traduzidos","Até 4 fotos extras","Endereço com mapa","Curtidas, comentários e visitas","Preferência da IA nos roteiros","Topo da página da categoria","Anúncio no banner da página principal"],
+ note:"Plano pago: pagamento por transferência bancária, com os dados mostrados logo depois do cadastro. Ativação após a confirmação.",pick:"Quero este plano",best:"Mais vendido"},
+en:{t:"Pick the plan that gets your business found",s:"People looking for services in Japan in Portuguese, English, Japanese, Chinese or Spanish reach you, with each request already translated.",
+ p:[{h:"Start with no risk",d:"No monthly fee. Your business is listed and searchable in 5 languages, and every request arrives translated. Great for testing and getting your first contacts.",who:"For those just starting"},
+    {h:"Show the whole business and get recommended by the AI",d:"Photos, a map, likes and comments build trust with people deciding. And our AI recommends you first in itineraries and chats.",who:"For more customers every month"},
+    {h:"Be the first business everyone sees",d:"Top of the category plus a slot in the home page banner, seen by every visitor. Includes everything in Advertise + AI.",who:"For maximum visibility"}],
+ rows:["Listed and searchable","Profile with logo, social links and contacts","Customer requests translated","Up to 4 extra photos","Address with map","Likes, comments and visits","AI preference in itineraries","Top of the category page","Ad in the home page banner"],
+ note:"Paid plans: payment by bank transfer, with the details shown right after sign-up. Activated after confirmation.",pick:"Choose this plan",best:"Best seller"},
+ja:{t:"見つけてもらえるプランを選びましょう",s:"日本でサービスを探す人が、ポルトガル語・英語・日本語・中国語・スペイン語であなたを見つけ、依頼は翻訳されて届きます。",
+ p:[{h:"リスクなしで始める",d:"月額無料。5言語で一覧と検索に掲載され、依頼は翻訳されて届きます。お試しと最初の問い合わせに最適。",who:"これから始める方に"},
+    {h:"お店を丁寧に見せ、AIにも推薦される",d:"写真・地図・いいね・コメントで信頼を獲得。旅程やチャットでAIが優先的に紹介します。",who:"毎月もっとお客様を増やしたい方に"},
+    {h:"いちばん最初に見てもらえる企業に",d:"カテゴリ最上部とホームのバナーに掲載。すべての訪問者の目に入ります。掲載＋AI優先の内容を全部含みます。",who:"最大限の露出がほしい方に"}],
+ rows:["一覧・検索に掲載","ロゴ・SNS・連絡先つき詳細ページ","依頼を翻訳して受信","追加写真（最大4枚）","住所と地図","いいね・コメント・訪問数","旅程でAI優先おすすめ","カテゴリページ最上部","ホームのバナー広告"],
+ note:"有料プランは銀行振込です。振込先は登録直後に表示されます。入金確認後に有効になります。",pick:"このプランにする",best:"人気No.1"},
+zh:{t:"选择能让您的公司被找到的套餐",s:"在日本用葡语、英语、日语、中文或西语找服务的人都能联系到您，需求已为您翻译好。",
+ p:[{h:"零风险起步",d:"无月费。公司以 5 种语言列入列表和搜索，每个需求都已翻译。适合试用并获得第一批咨询。",who:"适合刚起步的商家"},
+    {h:"完整展示业务，并获得 AI 优先推荐",d:"照片、地图、点赞和评论让客户更放心。AI 会在行程和对话中优先推荐您。",who:"适合想每月获得更多客户的商家"},
+    {h:"成为大家第一眼看到的公司",d:"类别页置顶，并占据首页横幅，所有访客都能看到。包含展示 + AI 优先的全部内容。",who:"适合追求最大曝光的商家"}],
+ rows:["列入列表和搜索","含标志、社交账号和联系方式的页面","客户需求已翻译","最多 4 张额外照片","地址与地图","点赞、评论和访问量","行程中的 AI 优先推荐","类别页置顶","首页横幅广告"],
+ note:"付费套餐通过银行转账支付，注册后会立即显示收款信息。确认到账后开通。",pick:"选择此套餐",best:"最受欢迎"},
+es:{t:"Elige el plan que hace que te encuentren",s:"Quien busca servicios en Japón en portugués, inglés, japonés, chino o español llega hasta ti, con el pedido ya traducido.",
+ p:[{h:"Empieza sin riesgo",d:"Sin mensualidad. Tu empresa aparece en la lista y en las búsquedas en 5 idiomas, y cada pedido llega traducido. Ideal para probar y recibir tus primeros contactos.",who:"Para quien está empezando"},
+    {h:"Muestra todo tu negocio y que la IA te recomiende",d:"Fotos, mapa, me gusta y comentarios dan confianza a quien decide. Y nuestra IA te recomienda primero en itinerarios y chats.",who:"Para tener más clientes cada mes"},
+    {h:"Sé la primera empresa que todos ven",d:"Parte superior de la categoría y espacio en el banner de la página principal, visto por todos los visitantes. Incluye todo lo de Anunciar + IA.",who:"Para la máxima visibilidad"}],
+ rows:["Aparece en la lista y búsquedas","Perfil con logo, redes y contactos","Pedidos de clientes traducidos","Hasta 4 fotos extra","Dirección con mapa","Me gusta, comentarios y visitas","Preferencia de la IA en itinerarios","Parte superior de la categoría","Anuncio en el banner de la página principal"],
+ note:"Planes de pago: pago por transferencia bancaria, con los datos justo después del registro. Se activa tras la confirmación.",pick:"Quiero este plan",best:"Más vendido"}
+};
+const CMP=[[1,1,1],[1,1,1],[1,1,1],[0,1,1],[0,1,1],[0,1,1],[0,1,1],[0,0,1],[0,0,1]];
+function renderSell(){
+  const S=SELL[lang]||SELL.en,P=PLAN_TXT[lang];
+  $("sellT").textContent=S.t;$("sellS").textContent=S.s;$("sellN").textContent=S.note;
+  $("sellGrid").innerHTML=S.p.map((x,i)=>'<article class="sp p'+(i+1)+(i===2?' hot':'')+'">'+(i===2?'<span class="sp-flag">⭐ '+esc(P.best)+'</span>':'')+'<span class="sp-who">'+esc(x.who)+'</span><h3>'+esc(P.name[i])+'</h3><p class="sp-h">'+esc(x.h)+'</p><p class="sp-d">'+esc(x.d)+'</p><div class="sp-pr"><b>'+esc(priceTxt(i+1,lang))+'</b><small>'+esc(setupTxt(i+1,lang))+'</small></div><button type="button" class="btn" data-pickplan="'+(i+1)+'">'+esc(S.pick)+'</button></article>').join("");
+  $("cmp").innerHTML='<thead><tr><th></th>'+P.name.map((n,i)=>'<th class="c'+(i+1)+'">'+esc(n)+'</th>').join("")+'</tr></thead><tbody>'+S.rows.map((r,ri)=>'<tr class="'+(ri===8?'ban':'')+'"><td>'+esc(r)+'</td>'+CMP[ri].map(v=>'<td class="'+(v?'y':'n')+'" aria-label="'+(v?'✓':'–')+'">'+(v?'✓':'–')+'</td>').join("")+'</tr>').join("")+'</tbody>';
+}
+$("sellSec").addEventListener("click",ev=>{const b=ev.target.closest("[data-pickplan]");if(!b)return;plan=+b.dataset.pickplan;renderPlanPick();$("planBlock").scrollIntoView({behavior:"smooth",block:"start"})});
+function syncAll(){const on=$("b-all").checked;$("b-pref").disabled=on;$("b-cityname").disabled=on;$("b-pref").closest("label").style.opacity=on?.45:1;$("b-cityname").closest("label").style.opacity=on?.45:1}
+$("b-all").addEventListener("change",syncAll);
 function applyLang(){
   markLang(lang);
   document.querySelectorAll("[data-i18n]").forEach(e=>{const v=T[lang][e.dataset.i18n];if(typeof v==="string")e.textContent=v});
   document.querySelectorAll("[data-i18n-ph]").forEach(e=>e.placeholder=T[lang][e.dataset.i18nPh]||"");
-  fill();fillPay();
+  fill();fillPay();renderSell();
   document.title="Hachi Find · "+T[lang].title;
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-lang]");if(!b)return;lang=b.dataset.lang;saveLang(lang);applyLang()});
@@ -217,7 +273,7 @@ $("bizForm").addEventListener("submit",async e=>{
   const links=[ig&&{label:"Instagram",url:ig},fb&&{label:"Facebook",url:fb},web&&{label:"Site",url:web}].filter(Boolean);
   const langs=[$("b-pt").checked&&"PT",$("b-en").checked&&"EN",$("b-ja").checked&&"JA",$("b-zh").checked&&"ZH",$("b-es").checked&&"ES"].filter(Boolean);
   const text=$("b-desc").value.trim();
-  const co={id:"c"+Date.now(),name,cat:$("b-cat").value,pref:$("b-pref").value,cityName:$("b-cityname").value.trim(),plan,langs:langs.length?langs:["PT"],d:{pt:text,en:text,ja:text,zh:text,es:text},logo:pendingLogo,photos:plan>=2?pendingPhotos.slice(0,4):[],address:plan>=2?$("b-address").value.trim().slice(0,160):"",links,contacts:{line:lineId,wa:wa,email:mail},mine:true};
+  const co={id:"c"+Date.now(),name,cat:$("b-cat").value,pref:$("b-all").checked?"all":$("b-pref").value,cityName:$("b-all").checked?"":$("b-cityname").value.trim(),plan,langs:langs.length?langs:["PT"],d:{pt:text,en:text,ja:text,zh:text,es:text},logo:pendingLogo,photos:plan>=2?pendingPhotos.slice(0,4):[],address:plan>=2?$("b-address").value.trim().slice(0,160):"",links,contacts:{line:lineId,wa:wa,email:mail},mine:true};
   const sent=await sbRegisterCompany(co);
   if(!sent){const list=lsGet("hf-companies",[])||[];list.push(co);lsSet("hf-companies",list.slice(-20))}
   $("bizForm").hidden=true;$("doneMsg").textContent=sent?T[lang].registered_ok:T[lang].registered;$("done").hidden=false;$("payBox").hidden=false;window.scrollTo({top:0,behavior:"smooth"});

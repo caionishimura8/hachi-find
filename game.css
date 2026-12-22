@@ -97,3 +97,12 @@
 .empty{text-align:center}.empty .bigem{font-size:48px}
 @media(min-width:700px){.pgrid{grid-template-columns:repeat(4,1fr)}.rgrid{grid-template-columns:repeat(4,1fr)}.gtabs button{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.stopc.pop,.cel-box,.conf{animation:none}}
+
+/* mapa real */
+.lmw{border-radius:16px;overflow:hidden}
+.lm{position:relative;z-index:0;isolation:isolate;border:1px solid var(--line,#e6e8ee);background:#e8f5ff}
+.mkw{background:none;border:0}
+.mk{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:3px solid #fff;color:#fff;font-weight:800;font-size:15px;box-shadow:0 2px 8px rgba(13,20,38,.35)}
+.mk.on{box-shadow:0 0 0 5px rgba(244,180,0,.55),0 2px 8px rgba(13,20,38,.35)}
+.mkt{font-weight:700;font-size:12px;border-radius:8px}
+.lm .leaflet-control-attribution{font-size:10px}
