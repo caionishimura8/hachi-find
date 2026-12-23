@@ -19,6 +19,7 @@ const CATS={
   jardinagem:{t:"s",ic:"🌿",bg:"#40916c",pt:"Jardinagem e paisagismo",en:"Gardening & landscaping",ja:"造園・庭仕事",zh:"园艺与绿化",es:"Jardinería"},
   infantil:{t:"s",ic:"🧒",bg:"#f77f00",pt:"Escola e cuidado infantil",en:"Childcare & kids",ja:"保育・こども",zh:"托育与儿童",es:"Cuidado infantil"},
   confeitaria:{t:"p",ic:"🎂",bg:"#e5989b",pt:"Doces e confeitaria",en:"Cakes & sweets",ja:"ケーキ・お菓子",zh:"蛋糕与甜点",es:"Pasteles y dulces"},
+  manicure:{t:"s",ic:"💅",bg:"#c9184a",pt:"Manicure e unhas",en:"Nails & manicure",ja:"ネイル",zh:"美甲",es:"Manicura y uñas"},
   tatuagem:{t:"s",ic:"🖋️",bg:"#343a40",pt:"Tatuagem e piercing",en:"Tattoo & piercing",ja:"タトゥー・ピアス",zh:"纹身与穿孔",es:"Tatuajes y piercing"},
   saude:{t:"s",ic:"🩺",bg:"#ef4f73",pt:"Saúde e clínicas",en:"Health & clinics",ja:"医療・クリニック",zh:"健康与诊所",es:"Salud y clínicas"},
   aulas:{t:"s",ic:"🎓",bg:"#9b5de5",pt:"Aulas e cursos",en:"Lessons & courses",ja:"教室・レッスン",zh:"课程与培训",es:"Clases y cursos"},
@@ -264,6 +265,7 @@ function planSort(a,b){return (b.plan||1)-(a.plan||1)}
 
 /* ===== Busca de categoria por texto livre (usada na busca e na IA do roteiro) ===== */
 const KW={
+ manicure:["manicure","manicura","unhas","unha","nail","nails","nail salon","gel","ネイル","ネイリスト","美甲","uñas","uñas acrílicas"],
  barbeiro:["barbeiro","barbearia","barber","barbershop","corte masculino","理容","床屋","バーバー","理发","barbería","barbero"],
  dentista:["dentista","odontologia","dentist","dental","歯科","歯医者","牙科","牙医","dentista"],
  advogado:["advogado","advogados","visto","vistos","lawyer","attorney","visa","弁護士","ビザ","律师","签证","abogado","visas"],
