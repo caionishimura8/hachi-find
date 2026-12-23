@@ -10,7 +10,7 @@
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#f4f5f8;color:#0D1426}
 header{background:#0D1426;color:#F4B400;padding:14px 16px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
 header button{background:transparent;border:1px solid #F4B400;color:#F4B400;border-radius:10px;padding:6px 12px;font-weight:700}
-main{max-width:720px;margin:0 auto;padding:14px}
+main{max-width:980px;margin:0 auto;padding:14px}
 .box{background:#fff;border-radius:16px;padding:16px;box-shadow:0 2px 10px #0001;margin-bottom:12px}
 input{width:100%;padding:12px;border:1.5px solid #d9dce5;border-radius:12px;font-size:1rem;margin:6px 0}
 button.b{background:#F4B400;color:#0D1426;border:0;border-radius:12px;padding:11px 14px;font-weight:800;font-size:.95rem}
@@ -23,6 +23,15 @@ button.no{background:#fff;color:#b42318;border:1.5px solid #b42318;border-radius
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
 .st{display:inline-block;font-size:.72rem;font-weight:800;border-radius:99px;padding:2px 9px;background:#eee}
 .st.active{background:#d3f9d8;color:#17673a}.st.pending{background:#fff3bf;color:#8a6100}.st.rejected{background:#ffe3e3;color:#b42318}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.kpi{background:#fff;border-radius:16px;padding:14px;box-shadow:0 2px 10px #0001}.kpi small{display:block;color:#5b6270;font-weight:700;font-size:.74rem;text-transform:uppercase;letter-spacing:.3px}
+.kpi b{display:block;font-size:1.55rem;margin:4px 0 2px}.kpi i{font-style:normal;font-size:.78rem;color:#5b6270}.kpi.hot{background:#fff3bf}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.box h4{margin:0 0 10px;font-size:.95rem}
+.bar{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:.85rem}.bar span.l{flex:0 0 38%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar span.t{flex:1;background:#eef0f5;border-radius:99px;height:12px;overflow:hidden}.bar span.t u{display:block;height:100%;background:#F4B400;border-radius:99px}.bar span.n{flex:0 0 36px;text-align:right;font-weight:800}
+.spark{display:flex;align-items:flex-end;gap:2px;height:70px}.spark u{flex:1;background:#F4B400;border-radius:3px 3px 0 0;min-height:2px}.spark u.z{background:#e3e6ee}
+.cap{display:flex;justify-content:space-between;font-size:.72rem;color:#5b6270;margin-top:4px}.muted{color:#5b6270;font-size:.85rem}
 .err{color:#b42318;font-weight:700}
 .imgs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.imgs img{height:64px;width:auto;max-width:110px;object-fit:cover;border-radius:8px;border:1px solid #d9dce5;background:#fff}.imgs img.lg{width:64px;object-fit:contain}
 </style>
@@ -45,8 +54,8 @@ button.no{background:#fff;color:#b42318;border:1.5px solid #b42318;border-radius
 <script>
 const URL_="https://fkbrpnekrbpfwfvbpjed.supabase.co",KEY="sb_publishable_6jdFpxc2orgI7lmoJvE90A_hJyREIzJ";
 const $=id=>document.getElementById(id);
-let tok=null,rows=[],tab="pending";
-const NAMES={pending:"Pendentes",active:"Ativas",rejected:"Recusadas"};
+let tok=null,rows=[],tab="dash",stats=null;
+const NAMES={pending:"Pendentes",active:"Ativas",rejected:"Recusadas"},PRICE={1:0,2:38000,3:98000},SETUP=11000,yen=n=>"¥"+Math.round(n).toLocaleString("en-US");
 function sess(){try{return JSON.parse(sessionStorage.getItem("hf-adm")||"null")}catch(e){return null}}
 async function api(path,opt){
   opt=opt||{};
@@ -69,13 +78,16 @@ async function start(){
 async function load(){
   const r=await api("/rest/v1/companies?select=id,name,cat,pref,city_name,plan,status,descr,contacts,created_at,address,logo,photos&order=created_at.desc");
   if(!r.ok){$("list").textContent="Erro ao carregar ("+r.status+"). Entre de novo.";return}
-  rows=r.data||[];draw();
+  rows=r.data||[];const st=await api("/rest/v1/rpc/admin_stats",{method:"POST",body:{}});stats=st.ok?st.data:null;draw();
 }
 function draw(){
   const cnt=s=>rows.filter(x=>x.status===s).length;
   $("tabs").innerHTML="";
+  {const b=document.createElement("button");b.className="g";b.type="button";b.setAttribute("aria-pressed",tab==="dash");b.textContent="📊 Painel";b.onclick=()=>{tab="dash";draw()};$("tabs").appendChild(b)}
+  {const b=document.createElement("button");b.className="g";b.type="button";b.textContent="↻ Atualizar";b.onclick=()=>load();$("tabs").appendChild(b)}
   Object.keys(NAMES).forEach(k=>{const b=document.createElement("button");b.className="g";b.type="button";b.setAttribute("aria-pressed",tab===k);b.textContent=NAMES[k]+" ("+cnt(k)+")";b.onclick=()=>{tab=k;draw()};$("tabs").appendChild(b)});
   const L=$("list");L.innerHTML="";
+  if(tab==="dash"){dash(L);return}
   const list=rows.filter(x=>x.status===tab);
   if(!list.length){const p=document.createElement("p");p.textContent="Nenhuma empresa aqui.";L.appendChild(p);return}
   list.forEach(c=>{
@@ -96,6 +108,51 @@ function draw(){
     if(c.status!=="rejected"){const b=document.createElement("button");b.className="no";b.type="button";b.textContent="Recusar";b.onclick=()=>{if(confirm("Recusar "+c.name+"?"))upd(c,{status:"rejected"})};r2.appendChild(b)}
     d.appendChild(r2);L.appendChild(d);
   });
+}
+
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+function kpi(l,v,sub,hot){const k=el("div","kpi"+(hot?" hot":""));k.appendChild(el("small","",l));k.appendChild(el("b","",v));if(sub)k.appendChild(el("i","",sub));return k}
+function bars(title,items,fmt){const b=el("div","box");b.appendChild(el("h4","",title));const mx=Math.max(1,...items.map(x=>x.n));
+  if(!items.length)b.appendChild(el("p","muted","Sem dados ainda."));
+  items.forEach(x=>{const r=el("div","bar");r.appendChild(el("span","l",x.k));const t=el("span","t"),u=document.createElement("u");u.style.width=Math.round(x.n/mx*100)+"%";t.appendChild(u);r.appendChild(t);r.appendChild(el("span","n",fmt?fmt(x.n):String(x.n)));b.appendChild(r)});return b}
+function spark(title,series,total){const b=el("div","box");b.appendChild(el("h4","",title+" · "+total));const mx=Math.max(1,...series.map(x=>x.n)),w=el("div","spark");
+  series.forEach(x=>{const u=document.createElement("u");u.style.height=Math.max(3,Math.round(x.n/mx*100))+"%";if(!x.n)u.className="z";u.title=x.d+": "+x.n;w.appendChild(u)});b.appendChild(w);
+  const c=el("div","cap");c.appendChild(el("span","",series.length?series[0].d.slice(5):""));c.appendChild(el("span","",series.length?series[series.length-1].d.slice(5):""));b.appendChild(c);return b}
+function dash(L){
+  const act=rows.filter(x=>x.status==="active"),pend=rows.filter(x=>x.status==="pending").length,rej=rows.filter(x=>x.status==="rejected").length;
+  const byPlan={1:0,2:0,3:0};act.forEach(x=>{if(byPlan[x.plan]!==undefined)byPlan[x.plan]++});
+  const mrr=byPlan[2]*PRICE[2]+byPlan[3]*PRICE[3],paying=byPlan[2]+byPlan[3];
+  const g=el("div","kpis");
+  g.appendChild(kpi("Receita mensal",yen(mrr),paying+" empresa(s) em plano pago"));
+  g.appendChild(kpi("Projeção anual",yen(mrr*12),"se mantiver os planos atuais"));
+  g.appendChild(kpi("Taxas de cadastro",yen(act.length*SETUP),act.length+" × "+yen(SETUP)+" (se pagas)"));
+  g.appendChild(kpi("Empresas ativas",String(act.length),"plano 1: "+byPlan[1]+" · 2: "+byPlan[2]+" · 3: "+byPlan[3]));
+  g.appendChild(kpi("Aguardando aprovação",String(pend),rej+" recusada(s)",pend>0));
+  if(stats){
+    const u=stats.users,e=stats.engagement,a=stats.ai||{};
+    g.appendChild(kpi("Usuários",String(u.total),"+"+u.last7+" em 7 dias · +"+u.last30+" em 30"));
+    g.appendChild(kpi("Roteiros criados",String(u.trips),u.with_trips+" usuário(s) criaram"));
+    g.appendChild(kpi("Visitas ao site",String(e.site_visits),"contador geral"));
+    g.appendChild(kpi("Views de empresas",String(e.company_views),e.likes+" curtidas · "+e.comments+" comentários"));
+    g.appendChild(kpi("IA nos roteiros",String(a.today||0)+" hoje",(a.last7||0)+" em 7 dias · "+(a.users7||0)+" usuário(s)"));
+  }
+  L.appendChild(g);
+  if(pend>0){const b=el("div","box");b.appendChild(el("b","","⚠️ "+pend+" empresa(s) esperando aprovação. "));const bt=el("button","b","Ver pendentes");bt.type="button";bt.onclick=()=>{tab="pending";draw()};b.appendChild(bt);L.appendChild(b)}
+  if(!stats){L.appendChild(el("p","err","Não consegui carregar as estatísticas de usuários. Use ↻ Atualizar ou entre de novo."));}
+  const g2=el("div","grid2");
+  g2.appendChild(bars("Empresas ativas por plano",[{k:"Plano 1 · Anunciar",n:byPlan[1]},{k:"Plano 2 · + IA",n:byPlan[2]},{k:"Plano 3 · Destaque",n:byPlan[3]}]));
+  const cats={};act.forEach(x=>{cats[x.cat]=(cats[x.cat]||0)+1});
+  g2.appendChild(bars("Empresas ativas por categoria",Object.keys(cats).map(k=>({k:k,n:cats[k]})).sort((a,b)=>b.n-a.n).slice(0,8)));
+  if(stats){
+    g2.appendChild(spark("Novos usuários (30 dias)",stats.users.by_day,stats.users.last30));
+    g2.appendChild(spark("Novas empresas (30 dias)",stats.companies.by_day,stats.companies.by_day.reduce((s,x)=>s+x.n,0)));
+    g2.appendChild(bars("Usuários por país",stats.users.by_country));
+    g2.appendChild(bars("Empresas mais vistas",stats.engagement.top_views.map(x=>({k:x.name,n:x.n}))));
+  }
+  const reg={};act.forEach(x=>{const k=x.pref==="all"?"Todo o Japão":x.pref;reg[k]=(reg[k]||0)+1});
+  g2.appendChild(bars("Empresas ativas por região",Object.keys(reg).map(k=>({k:k,n:reg[k]})).sort((a,b)=>b.n-a.n).slice(0,8)));
+  L.appendChild(g2);
+  L.appendChild(el("p","muted","Receita calculada pelos preços de tabela dos planos. Confirme os pagamentos recebidos por transferência antes de contar como receita."));
 }
 async function upd(c,patch){
   const r=await api("/rest/v1/companies?id=eq."+encodeURIComponent(c.id),{method:"PATCH",headers:{Prefer:"return=minimal"},body:patch});

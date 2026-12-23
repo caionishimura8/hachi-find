@@ -114,3 +114,9 @@
 .hop{display:block;margin:6px 0 6px 18px;padding:8px 12px;border-left:3px dashed #F4B400;background:#fffaf0;border-radius:0 10px 10px 0;font-size:.82rem;font-weight:700;color:#0D1426;text-decoration:none}
 
 .aibox .airow{display:flex;gap:8px}.aibox input{flex:1;min-width:0;padding:12px;border:1.5px solid #d9dce5;border-radius:12px;font-size:1rem;box-sizing:border-box}
+
+.edbar{display:flex;gap:8px;margin:10px 0}.edbar .btn{flex:1;min-height:40px;font-size:13px}
+.edrow{display:flex;gap:6px;justify-content:flex-end;margin:-4px 0 10px}.edrow button{min-height:34px;min-width:40px;border:1px solid #d9dce6;background:#fff;border-radius:10px;font-size:13px;font-weight:700;color:#0d1426;padding:0 10px}
+.edrow button:disabled{opacity:.35}.edrow .rm{color:#b3261e;border-color:#f0c4c0}
+.edadd{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}.edadd select{flex:1;min-width:150px;min-height:40px;border:1px solid #d9dce6;border-radius:10px;padding:0 8px;font-size:14px;background:#fff}
+.edadd .btn{min-height:40px;font-size:13px;flex:none}.rmd{color:#b3261e}

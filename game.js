@@ -261,12 +261,41 @@ function addPartners(days,regs,ask){
 }
 
 /* --- roteiros --- */
+
+const ED={
+pt:{del:"🗑 Apagar roteiro",ren:"✏️ Renomear",ren_p:"Nome do roteiro (vazio = nome padrão)",delq:"Apagar este roteiro? Não dá para desfazer.",rm:"Remover lugar",up:"Subir",dn:"Descer",add:"➕ Adicionar",add_ph:"Adicionar um lugar…",rmday:"🗑 Remover dia",rmdayq:"Remover este dia do roteiro?",saved:"Roteiro atualizado ✓",deleted:"Roteiro apagado"},
+en:{del:"🗑 Delete itinerary",ren:"✏️ Rename",ren_p:"Itinerary name (empty = default)",delq:"Delete this itinerary? This can't be undone.",rm:"Remove place",up:"Move up",dn:"Move down",add:"➕ Add",add_ph:"Add a place…",rmday:"🗑 Remove day",rmdayq:"Remove this day from the itinerary?",saved:"Itinerary updated ✓",deleted:"Itinerary deleted"},
+ja:{del:"🗑 プランを削除",ren:"✏️ 名前を変更",ren_p:"プラン名（空欄で標準名）",delq:"このプランを削除しますか？元に戻せません。",rm:"場所を削除",up:"上へ",dn:"下へ",add:"➕ 追加",add_ph:"場所を追加…",rmday:"🗑 この日を削除",rmdayq:"この日をプランから削除しますか？",saved:"プランを更新しました ✓",deleted:"プランを削除しました"},
+zh:{del:"🗑 删除行程",ren:"✏️ 重命名",ren_p:"行程名称（留空为默认）",delq:"删除此行程？此操作无法撤销。",rm:"移除地点",up:"上移",dn:"下移",add:"➕ 添加",add_ph:"添加地点…",rmday:"🗑 删除这一天",rmdayq:"从行程中删除这一天？",saved:"行程已更新 ✓",deleted:"行程已删除"},
+es:{del:"🗑 Borrar itinerario",ren:"✏️ Renombrar",ren_p:"Nombre del itinerario (vacío = predeterminado)",delq:"¿Borrar este itinerario? No se puede deshacer.",rm:"Quitar lugar",up:"Subir",dn:"Bajar",add:"➕ Añadir",add_ph:"Añadir un lugar…",rmday:"🗑 Quitar día",rmdayq:"¿Quitar este día del itinerario?",saved:"Itinerario actualizado ✓",deleted:"Itinerario borrado"}};
+const EDT=()=>ED[lang]||ED.en;
+function tripName(x){const rs=x.regions||[x.region];return x.name||rs.map(regName).join(" + ")}
+function retime(d){const T=TIMES[d.stops.length];if(!T)return;let j=0;d.stops.forEach(s=>{if(!s.co){s.time=T[j]}j++});d.stops.sort((a,b)=>a.time.localeCompare(b.time))}
+function edRow(di,si,n){
+  const E=EDT();
+  return '<div class="edrow"><button type="button" data-act="st-up" data-v="'+di+'|'+si+'" aria-label="'+E.up+'"'+(si===0?' disabled':'')+'>▲</button><button type="button" data-act="st-dn" data-v="'+di+'|'+si+'" aria-label="'+E.dn+'"'+(si===n-1?' disabled':'')+'>▼</button><button type="button" class="rm" data-act="st-rm" data-v="'+di+'|'+si+'" aria-label="'+E.rm+'">✕ '+E.rm+'</button></div>';
+}
+function addRow(tr,di){
+  const E=EDT(),d=tr.days[di],r=d.region||tr.region,have=new Set(d.stops.map(s=>s.id)),ids=plsOf(r).filter(id=>!have.has(id));
+  return '<div class="edadd">'+(ids.length?'<select id="add-'+di+'" aria-label="'+E.add_ph+'"><option value="">'+E.add_ph+'</option>'+ids.map(id=>'<option value="'+id+'">'+PL[id].ic+' '+esc(PL[id].n)+'</option>').join("")+'</select><button type="button" class="btn ghost" data-act="st-add" data-v="'+di+'">'+E.add+'</button>':'')+(tr.days.length>1?'<button type="button" class="btn ghost rmd" data-act="day-rm" data-v="'+di+'">'+E.rmday+'</button>':'')+'</div>';
+}
+function tripEdit(act,v){
+  const tr=user.trips.find(x=>x.id===gOpen);if(!tr)return;const E=EDT(),y=window.scrollY;
+  if(act==="tr-del"){if(!confirm(E.delq))return;user.trips=user.trips.filter(x=>x.id!==tr.id);gOpen=user.trips[0]?user.trips[0].id:null;save();toast(E.deleted);renderDash();return}
+  if(act==="tr-ren"){const n=prompt(E.ren_p,tr.name||tripName(tr));if(n===null)return;tr.name=n.trim().slice(0,40)||undefined;save();renderDash();return}
+  if(act==="day-rm"){if(!confirm(E.rmdayq))return;tr.days.splice(+v,1);save();toast(E.saved);renderDash();window.scrollTo(0,y);return}
+  if(act==="st-add"){const sel=$("add-"+v),id=sel&&sel.value;if(!id||!PL[id])return;const d=tr.days[+v];d.stops.push({id,time:"18:00",done:false});retime(d);save();toast(E.saved);renderDash();window.scrollTo(0,y);return}
+  const [di,si]=String(v).split("|").map(Number),d=tr.days[di];if(!d)return;
+  if(act==="st-rm"){d.stops.splice(si,1);if(!d.stops.length)tr.days.splice(di,1);if(!tr.days.length){user.trips=user.trips.filter(x=>x.id!==tr.id);gOpen=user.trips[0]?user.trips[0].id:null}else retime(d)}
+  else{const j=act==="st-up"?si-1:si+1;if(j<0||j>=d.stops.length)return;const a=d.stops[si],b=d.stops[j],t=a.time;a.time=b.time;b.time=t;d.stops[si]=b;d.stops[j]=a}
+  save();renderDash();window.scrollTo(0,y);
+}
 function tripsHtml(){
   const L=g();
   if(!user.trips.length)return '<div class="gbox empty"><div class="bigem">🧳</div><p>'+L.no_trips+'</p><button type="button" class="btn" data-act="tab-new">'+L.new_trip+'</button></div>';
   if(!user.trips.some(x=>x.id===gOpen))gOpen=user.trips[0].id;
   const tr=user.trips.find(x=>x.id===gOpen);
-  const list='<div class="tchips">'+user.trips.map(x=>{const rs=(x.regions||[x.region]);const n=x.days.reduce((a,d)=>a+d.stops.length,0),dn=x.days.reduce((a,d)=>a+d.stops.filter(s=>s.done).length,0);return '<button type="button" data-act="open" data-v="'+x.id+'" aria-pressed="'+(x.id===gOpen)+'"><span>'+rs.map(r=>(RG[r]?RG[r].ic:"📍")).join("")+' '+esc(rs.map(regName).join(" + "))+'</span><small>'+t().days_n(x.days.length)+' · '+dn+'/'+n+' ✓</small></button>'}).join("")+'</div>';
+  const list='<div class="tchips">'+user.trips.map(x=>{const rs=(x.regions||[x.region]);const n=x.days.reduce((a,d)=>a+d.stops.length,0),dn=x.days.reduce((a,d)=>a+d.stops.filter(s=>s.done).length,0);return '<button type="button" data-act="open" data-v="'+x.id+'" aria-pressed="'+(x.id===gOpen)+'"><span>'+rs.map(r=>(RG[r]?RG[r].ic:"📍")).join("")+' '+esc(tripName(x))+'</span><small>'+t().days_n(x.days.length)+' · '+dn+'/'+n+' ✓</small></button>'}).join("")+'</div>';
   return list+tripHtml(tr)+'<button type="button" class="btn ghost" data-act="tab-new" style="margin-top:12px">'+L.new_trip+'</button>';
 }
 function stopHtml(tr,di,si,s,dayRegion){
@@ -285,7 +314,8 @@ function stopHtml(tr,di,si,s,dayRegion){
 function tripHtml(tr){
   const L=g(),rs=tr.regions||[tr.region],c=(RG[rs[0]]||RG.tokyo);
   const total=tr.days.reduce((a,d)=>a+d.stops.length,0),dn=tr.days.reduce((a,d)=>a+d.stops.filter(s=>s.done).length,0);
-  let h='<div class="thead" style="--c:'+c.c+';--c2:'+c.c2+'"><div class="tem">'+rs.map(r=>RG[r]?RG[r].ic:"📍").join(" ")+'</div><div><h3>'+esc(rs.map(regName).join(" + "))+'</h3><p>'+t().days_n(tr.days.length)+' · '+total+' '+L.visited_n+'</p></div><button type="button" class="btn sharebtn" data-act="share-trip">📸 '+L.share+'</button></div>';
+  let h='<div class="thead" style="--c:'+c.c+';--c2:'+c.c2+'"><div class="tem">'+rs.map(r=>RG[r]?RG[r].ic:"📍").join(" ")+'</div><div><h3>'+esc(tripName(tr))+'</h3><p>'+t().days_n(tr.days.length)+' · '+total+' '+L.visited_n+'</p></div><button type="button" class="btn sharebtn" data-act="share-trip">📸 '+L.share+'</button></div>';
+  h+='<div class="edbar"><button type="button" class="btn ghost" data-act="tr-ren">'+EDT().ren+'</button><button type="button" class="btn ghost rmd" data-act="tr-del">'+EDT().del+'</button></div>';
   h+='<div class="tprog"><i style="width:'+Math.round(dn/Math.max(1,total)*100)+'%"></i></div>';
   if(tr.short)h+='<p class="demo">'+t().few+'</p>';
   if(tr.ask)h+='<div class="gbox askbox"><h4>💬 '+L.ask_t+'</h4><p class="askq">“'+esc(tr.ask)+'”</p><p class="hint">'+((tr.got&&tr.got.length)?L.ask_got+' <b>'+tr.got.map(id=>esc(PL[id].n)).join(", ")+'</b>':L.ask_none)+'</p></div>';
@@ -293,7 +323,7 @@ function tripHtml(tr){
   h+=tipsHtml(tr);
   tr.days.forEach((d,di)=>{
     const placeIds=d.stops.filter(s=>s.id&&PL[s.id]).map(s=>s.id),doneArr=d.stops.filter(s=>s.id&&PL[s.id]).map(s=>s.done);
-    h+='<div class="gday"><h4>'+t().dayn(di+1)+(d.region?' · '+RG[d.region].ic+' '+esc(regName(d.region)):'')+(d.bonus?' 🏅':'')+'</h4>'+(placeIds.length>1?pinMap(placeIds,{route:true,done:doneArr,h:200}):"")+d.stops.map((s,si)=>(si>0?hopHtml(d.stops[si-1],s):"")+stopHtml(tr,di,si,s,d.region)).join("")+'</div>';
+    h+='<div class="gday"><h4>'+t().dayn(di+1)+(d.region?' · '+RG[d.region].ic+' '+esc(regName(d.region)):'')+(d.bonus?' 🏅':'')+'</h4>'+(placeIds.length>1?pinMap(placeIds,{route:true,done:doneArr,h:200}):"")+d.stops.map((s,si)=>(si>0?hopHtml(d.stops[si-1],s):"")+stopHtml(tr,di,si,s,d.region)+edRow(di,si,d.stops.length)).join("")+addRow(tr,di)+'</div>';
   });
   (tr.missing||[]).forEach(m=>{const k=typeof m==="string"?m:m.k,r=typeof m==="string"?tr.region:m.r;if(CATS[k])h+='<p class="miss">'+t().no_partner(CATS[k][lang],regName(r))+'<a href="empresa.html">'+t().invite+'</a></p>'});
   return h+evNear(tr)+'<p class="demo">'+L.checkin_note+'</p>';
@@ -339,6 +369,7 @@ document.addEventListener("click",e=>{
   else if(act==="who"){B.who=v;renderDash();window.scrollTo(0,y)}
   else if(act==="open"){gOpen=v;renderDash()}
   else if(act==="ai-send"){aiSend()}
+  else if(/^(tr-del|tr-ren|day-rm|st-add|st-rm|st-up|st-dn)$/.test(act)){tripEdit(act,v)}
   else if(act==="train-go"){trainGo(a.dataset.v)}
   else if(act==="tab-new"){GT="new";renderDash();window.scrollTo({top:0,behavior:"smooth"})}
   else if(act==="cl"){const id=v;toast(PL[id].ic+" "+PL[id].n+" — "+plDesc(id,lang))}
