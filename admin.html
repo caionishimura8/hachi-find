@@ -24,6 +24,7 @@ button.no{background:#fff;color:#b42318;border:1.5px solid #b42318;border-radius
 .st{display:inline-block;font-size:.72rem;font-weight:800;border-radius:99px;padding:2px 9px;background:#eee}
 .st.active{background:#d3f9d8;color:#17673a}.st.pending{background:#fff3bf;color:#8a6100}.st.rejected{background:#ffe3e3;color:#b42318}
 .err{color:#b42318;font-weight:700}
+.imgs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.imgs img{height:64px;width:auto;max-width:110px;object-fit:cover;border-radius:8px;border:1px solid #d9dce5;background:#fff}.imgs img.lg{width:64px;object-fit:contain}
 </style>
 </head>
 <body>
@@ -66,7 +67,7 @@ async function start(){
   $("login").hidden=true;$("app").hidden=false;$("out").hidden=false;await load();
 }
 async function load(){
-  const r=await api("/rest/v1/companies?select=id,name,cat,pref,city_name,plan,status,descr,contacts,created_at,address&order=created_at.desc");
+  const r=await api("/rest/v1/companies?select=id,name,cat,pref,city_name,plan,status,descr,contacts,created_at,address,logo,photos&order=created_at.desc");
   if(!r.ok){$("list").textContent="Erro ao carregar ("+r.status+"). Entre de novo.";return}
   rows=r.data||[];draw();
 }
@@ -82,6 +83,11 @@ function draw(){
     const h=document.createElement("h3");h.textContent=c.name;d.appendChild(h);
     const s=document.createElement("span");s.className="st "+c.status;s.textContent=NAMES[c.status]||c.status;d.appendChild(s);
     [["Categoria",c.cat],["Local",(c.city_name?c.city_name+" · ":"")+(c.pref==="all"?"Todo o Japão":c.pref)],["Endereço",c.address],["Descrição",c.descr],["Contatos",c.contacts?JSON.stringify(c.contacts):""],["Criada",c.created_at&&c.created_at.slice(0,10)]].forEach(x=>{if(!x[1])return;const m=document.createElement("small");m.textContent=x[0]+": "+x[1];d.appendChild(m)});
+    const okI=u=>typeof u==="string"&&((/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/=]+$/.test(u)&&u.length<400000)||/^photos\/co\/[a-z0-9-]{1,40}\.(jpg|png|webp)$/.test(u));
+    const ims=document.createElement("div");ims.className="imgs";
+    if(okI(c.logo)){const i=document.createElement("img");i.src=c.logo;i.className="lg";i.alt="logo";ims.appendChild(i)}
+    (Array.isArray(c.photos)?c.photos:[]).filter(okI).slice(0,4).forEach(u=>{const i=document.createElement("img");i.src=u;i.alt="foto";ims.appendChild(i)});
+    if(ims.children.length)d.appendChild(ims);
     const row=document.createElement("div");row.className="row";
     [1,2,3].forEach(p=>{const b=document.createElement("button");b.className="g";b.type="button";b.setAttribute("aria-pressed",c.plan===p);b.textContent="Plano "+p;b.onclick=()=>upd(c,{plan:p});row.appendChild(b)});
     d.appendChild(row);
