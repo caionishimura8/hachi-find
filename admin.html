@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin · Hachi Find</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#f4f5f8;color:#0D1426}
+header{background:#0D1426;color:#F4B400;padding:14px 16px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
+header button{background:transparent;border:1px solid #F4B400;color:#F4B400;border-radius:10px;padding:6px 12px;font-weight:700}
+main{max-width:720px;margin:0 auto;padding:14px}
+.box{background:#fff;border-radius:16px;padding:16px;box-shadow:0 2px 10px #0001;margin-bottom:12px}
+input{width:100%;padding:12px;border:1.5px solid #d9dce5;border-radius:12px;font-size:1rem;margin:6px 0}
+button.b{background:#F4B400;color:#0D1426;border:0;border-radius:12px;padding:11px 14px;font-weight:800;font-size:.95rem}
+button.g{background:#fff;border:1.5px solid #d9dce5;color:#0D1426;border-radius:10px;padding:8px 10px;font-weight:700;font-size:.85rem}
+button.g[aria-pressed=true]{background:#0D1426;color:#F4B400;border-color:#0D1426}
+button.ok{background:#17673a;color:#fff;border:0;border-radius:10px;padding:8px 12px;font-weight:800}
+button.no{background:#fff;color:#b42318;border:1.5px solid #b42318;border-radius:10px;padding:8px 12px;font-weight:800}
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.co h3{margin:0 0 4px;font-size:1.05rem}.co small{color:#5b6270;display:block;margin:2px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.st{display:inline-block;font-size:.72rem;font-weight:800;border-radius:99px;padding:2px 9px;background:#eee}
+.st.active{background:#d3f9d8;color:#17673a}.st.pending{background:#fff3bf;color:#8a6100}.st.rejected{background:#ffe3e3;color:#b42318}
+.err{color:#b42318;font-weight:700}
+</style>
+</head>
+<body>
+<header><span>🐝 Hachi Find · Admin</span><button id="out" hidden>Sair</button></header>
+<main>
+  <div class="box" id="login">
+    <b>Entrar (somente administrador)</b>
+    <input id="em" type="email" autocomplete="email" placeholder="E-mail">
+    <input id="pw" type="password" autocomplete="current-password" placeholder="Senha">
+    <p class="err" id="le" hidden></p>
+    <button class="b" id="go" type="button">Entrar</button>
+  </div>
+  <div id="app" hidden>
+    <div class="tabs" id="tabs"></div>
+    <div id="list"></div>
+  </div>
+</main>
+<script>
+const URL_="https://fkbrpnekrbpfwfvbpjed.supabase.co",KEY="sb_publishable_6jdFpxc2orgI7lmoJvE90A_hJyREIzJ";
+const $=id=>document.getElementById(id);
+let tok=null,rows=[],tab="pending";
+const NAMES={pending:"Pendentes",active:"Ativas",rejected:"Recusadas"};
+function sess(){try{return JSON.parse(sessionStorage.getItem("hf-adm")||"null")}catch(e){return null}}
+async function api(path,opt){
+  opt=opt||{};
+  const r=await fetch(URL_+path,{method:opt.method||"GET",headers:Object.assign({apikey:KEY,"Content-Type":"application/json",Authorization:"Bearer "+(tok||KEY)},opt.headers||{}),body:opt.body===undefined?undefined:JSON.stringify(opt.body)});
+  const t=await r.text();let d=null;try{d=t?JSON.parse(t):null}catch(e){}
+  return {ok:r.ok,status:r.status,data:d};
+}
+async function login(){
+  const le=$("le");le.hidden=true;
+  const r=await api("/auth/v1/token?grant_type=password",{method:"POST",body:{email:$("em").value.trim(),password:$("pw").value}});
+  if(!r.ok){le.textContent="E-mail ou senha incorretos.";le.hidden=false;return}
+  tok=r.data.access_token;sessionStorage.setItem("hf-adm",JSON.stringify({t:tok,e:Date.now()+3000*1000}));
+  await start();
+}
+async function start(){
+  const a=await api("/rest/v1/rpc/is_admin",{method:"POST",body:{}});
+  if(!a.ok||a.data!==true){const le=$("le");le.textContent="Esta conta não é de administrador.";le.hidden=false;tok=null;sessionStorage.removeItem("hf-adm");return}
+  $("login").hidden=true;$("app").hidden=false;$("out").hidden=false;await load();
+}
+async function load(){
+  const r=await api("/rest/v1/companies?select=id,name,cat,pref,city_name,plan,status,descr,contacts,created_at,address&order=created_at.desc");
+  if(!r.ok){$("list").textContent="Erro ao carregar ("+r.status+"). Entre de novo.";return}
+  rows=r.data||[];draw();
+}
+function draw(){
+  const cnt=s=>rows.filter(x=>x.status===s).length;
+  $("tabs").innerHTML="";
+  Object.keys(NAMES).forEach(k=>{const b=document.createElement("button");b.className="g";b.type="button";b.setAttribute("aria-pressed",tab===k);b.textContent=NAMES[k]+" ("+cnt(k)+")";b.onclick=()=>{tab=k;draw()};$("tabs").appendChild(b)});
+  const L=$("list");L.innerHTML="";
+  const list=rows.filter(x=>x.status===tab);
+  if(!list.length){const p=document.createElement("p");p.textContent="Nenhuma empresa aqui.";L.appendChild(p);return}
+  list.forEach(c=>{
+    const d=document.createElement("div");d.className="box co";
+    const h=document.createElement("h3");h.textContent=c.name;d.appendChild(h);
+    const s=document.createElement("span");s.className="st "+c.status;s.textContent=NAMES[c.status]||c.status;d.appendChild(s);
+    [["Categoria",c.cat],["Local",(c.city_name?c.city_name+" · ":"")+(c.pref==="all"?"Todo o Japão":c.pref)],["Endereço",c.address],["Descrição",c.descr],["Contatos",c.contacts?JSON.stringify(c.contacts):""],["Criada",c.created_at&&c.created_at.slice(0,10)]].forEach(x=>{if(!x[1])return;const m=document.createElement("small");m.textContent=x[0]+": "+x[1];d.appendChild(m)});
+    const row=document.createElement("div");row.className="row";
+    [1,2,3].forEach(p=>{const b=document.createElement("button");b.className="g";b.type="button";b.setAttribute("aria-pressed",c.plan===p);b.textContent="Plano "+p;b.onclick=()=>upd(c,{plan:p});row.appendChild(b)});
+    d.appendChild(row);
+    const r2=document.createElement("div");r2.className="row";
+    if(c.status!=="active"){const b=document.createElement("button");b.className="ok";b.type="button";b.textContent="✓ Ativar";b.onclick=()=>upd(c,{status:"active"});r2.appendChild(b)}
+    if(c.status!=="rejected"){const b=document.createElement("button");b.className="no";b.type="button";b.textContent="Recusar";b.onclick=()=>{if(confirm("Recusar "+c.name+"?"))upd(c,{status:"rejected"})};r2.appendChild(b)}
+    d.appendChild(r2);L.appendChild(d);
+  });
+}
+async function upd(c,patch){
+  const r=await api("/rest/v1/companies?id=eq."+encodeURIComponent(c.id),{method:"PATCH",headers:{Prefer:"return=minimal"},body:patch});
+  if(!r.ok){alert("Não foi possível salvar ("+r.status+").");return}
+  Object.assign(c,patch);draw();
+}
+$("go").onclick=login;
+$("pw").addEventListener("keydown",e=>{if(e.key==="Enter")login()});
+$("out").onclick=()=>{sessionStorage.removeItem("hf-adm");location.reload()};
+(async()=>{const s=sess();if(s&&s.e>Date.now()){tok=s.t;await start()}})();
+</script>
+</body>
+</html>
