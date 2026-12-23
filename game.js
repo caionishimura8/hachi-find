@@ -228,7 +228,7 @@ function generateTrip(){
   const rset=new Set(B.regs);P.regs.forEach(r=>rset.add(r));favs.forEach(id=>rset.add(PL[id].r));
   const regs=Object.keys(RG).filter(r=>rset.has(r));
   if(!regs.length){toast(g().pick_region);return}
-  const per={relaxed:2,normal:3,intense:4}[B.pace]||3,D=Math.max(B.days,regs.length),base=Math.floor(D/regs.length),extra=D%regs.length;
+  const pace=P.pace||B.pace,nd=P.days||B.days,per={relaxed:2,normal:3,intense:4}[pace]||3,D=Math.max(nd,regs.length),base=Math.floor(D/regs.length),extra=D%regs.length;
   const days=[];let short=false;
   regs.forEach((r,ri)=>{
     const Dr=base+(ri<extra?1:0),picks=pickForRegion(r,Dr*per,favs,ints);
@@ -238,7 +238,7 @@ function generateTrip(){
     for(let i=0;i<dr;i++){const ch=ord.slice(i*n,(i+1)*n);if(!ch.length)continue;days.push({region:r,bonus:false,stops:ch.map((id,j)=>({id,time:TIMES[ch.length][j],done:false}))})}
   });
   const missing=addPartners(days,regs,B.ask);
-  const tr={id:"t"+Date.now(),regions:regs,region:regs[0],created:Date.now(),short,days,missing,who:B.who,ask:B.ask.trim().slice(0,300),got:[...P.favs].filter(id=>days.some(d=>d.stops.some(x=>x.id===id)))};
+  const tr={id:"t"+Date.now(),regions:regs,region:regs[0],created:Date.now(),short,days,missing,who:P.who||B.who,ask:B.ask.trim().slice(0,300),got:[...P.favs].filter(id=>days.some(d=>d.stops.some(x=>x.id===id)))};
   user.trips.unshift(tr);user.trips=user.trips.slice(0,10);gOpen=tr.id;
   const m=missions();m.gen++;bumpStreak();
   giveBadge("first");if(user.trips.length>=3)giveBadge("three");if(regs.length>=2)giveBadge("multi");
@@ -428,8 +428,15 @@ const INT_KW={
  onsen:["onsen","banho","termal","hot spring","温泉","泡温泉","aguas termales"]};
 const REG_KW={tokyo:["tokyo","toquio","tóquio","tokio","東京","东京","shibuya","shinjuku","asakusa","akihabara","harajuku"],kansai:["kansai","osaka","kyoto","quioto","kioto","大阪","京都","nara","kobe","uji","fushimi","dotonbori"],hokkaido:["hokkaido","sapporo","otaru","北海道","札幌","niseko"],chubu:["nagoya","名古屋","ghibli","ジブリ","shirakawa","白川","nabana"],fuji:["fuji","富士","kawaguchi","河口湖","chureito"],yokohama:["yokohama","横浜","kamakura","鎌倉","enoshima","江の島","slam dunk"],hiroshima:["hiroshima","広島","広岛","miyajima","宮島","宫岛"],fukuoka:["fukuoka","福岡","福冈","hakata","博多","dazaifu"],okinawa:["okinawa","沖縄","冲绳","naha","那覇","churaumi"]};
 function parseAsk(txt){
-  const out={favs:new Set(),ints:new Set(),regs:new Set()},q=" "+nrm(txt)+" ";
+  const out={favs:new Set(),ints:new Set(),regs:new Set(),days:0,pace:"",who:""},q=" "+nrm(txt)+" ";
   if(q.trim().length<2)return out;
+  const dm=String(txt).match(/(\d{1,2})\s*(dias?|days?|noches|d[ií]as|日|天|nights?|noites?)/i)||String(txt).match(/(\d{1,2})\s*泊/);
+  if(dm){out.days=Math.min(7,Math.max(1,+dm[1]))}
+  else if(/fim de semana|weekend|fin de semana|週末|周末/i.test(txt))out.days=2;
+  if(/sem pressa|calm|tranquil|relax|descans|crian[cç]a|kids|children|ni[nñ]os|beb[eê]|idos|senior|elderly|sem andar|pouco andar|のんびり|ゆっくり|子供|子連れ|轻松|慢|孩子|despacio|poco caminar/i.test(txt))out.pace="relaxed";
+  else if(/intens|muito|tudo|aproveitar ao m[aá]ximo|packed|as much|busy|fast|詰め込|たくさん|充实|多玩|mucho|todo lo posible/i.test(txt))out.pace="intense";
+  if(/moro no jap|vivo no jap|resident|i live in japan|在住|住んでいます|住在日本|vivo en jap/i.test(txt))out.who="res";
+  else if(/turista|tourist|visitante|first time|primeira vez|旅行|观光|游客|turismo/i.test(txt))out.who="tour";
   Object.keys(INT_KW).forEach(k=>{if(INT_KW[k].some(w=>q.includes(nrm(w))))out.ints.add(k)});
   Object.keys(REG_KW).forEach(r=>{if(REG_KW[r].some(w=>q.includes(nrm(w))))out.regs.add(r)});
   PL_IDS.forEach(id=>{
