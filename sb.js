@@ -23,7 +23,7 @@ function fromRow(r){
   const t=String(r.descr||"");
   const ct=r.contacts&&typeof r.contacts==="object"?r.contacts:{};
   return {
-    id:"r"+r.id,rid:String(r.id),photos:(Array.isArray(r.photos)?r.photos.filter(okImg).slice(0,4):[]),address:String(r.address||"").slice(0,160),name:String(r.name||""),cat:r.cat,pref:r.pref,cityName:String(r.city_name||""),
+    id:"r"+r.id,rid:String(r.id),photos:(Array.isArray(r.photos)?r.photos.filter(okImg).slice(0,4):[]),address:String(r.address||"").slice(0,160),name:String(r.name||""),cat:r.cat,pref:r.pref,mode:["in","online","both"].includes(r.mode)?r.mode:"in",cityName:String(r.city_name||""),
     plan:[1,2,3].includes(r.plan)?r.plan:1,langs:Array.isArray(r.langs)?r.langs.filter(x=>["PT","EN","JA","ZH","ES"].includes(x)):["PT"],
     d:{pt:t,en:t,ja:t,zh:t,es:t},logo:okImg(r.logo)?r.logo:"",
     links:(Array.isArray(r.links)?r.links:[]).filter(l=>l&&okUrl(l.url)).map(l=>({label:String(l.label||"Link").slice(0,20),url:l.url})),
@@ -43,7 +43,7 @@ async function sbRegisterCompany(co){
   if(!SB_ON)return false;
   try{
     await sbFetch("companies",{method:"POST",headers:{Prefer:"return=minimal"},body:{
-      name:co.name,cat:co.cat,pref:co.pref,city_name:co.cityName||null,plan:co.plan,langs:co.langs,
+      name:co.name,cat:co.cat,pref:co.pref,mode:["in","online","both"].includes(co.mode)?co.mode:"in",city_name:co.cityName||null,plan:co.plan,langs:co.langs,
       descr:(co.d&&co.d.pt)||"",logo:co.logo||null,photos:co.photos||[],address:co.address||null,links:co.links||[],contacts:co.contacts||{},status:"pending"}});
     return true;
   }catch(e){return false}

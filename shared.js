@@ -208,6 +208,13 @@ const PLAN_TXT={
   feat:[["Empresa en la lista y en las búsquedas","Perfil completo con logo, redes y contactos","Pedidos de clientes ya traducidos"],["Todo lo del plan Anunciar","Hasta 4 fotos extra del negocio o producto","Dirección con mapa de ubicación","Me gusta, comentarios y contador de visitas","Preferencia en las recomendaciones de la IA en itinerarios y chats"],["Todo lo del plan Anunciar + IA","Destaque en la parte superior de la categoría","Espacio en el banner de la página principal"]],
   badge:["","🐝 Preferida por la IA","⭐ Destacada"],ad:"Anuncio"}
 };
+const MODE_TXT={
+ pt:{f:"Tipo de atendimento",in:"Presencial",online:"Online",both:"Presencial e online",all:"Online · todo o Japão",pill:"💻 Online",hint:"Online: atende por internet em todo o Japão e não aparece nos filtros de cada província."},
+ en:{f:"Type of service",in:"In person",online:"Online",both:"In person and online",all:"Online · all of Japan",pill:"💻 Online",hint:"Online: serves customers over the internet across Japan and is not listed under each prefecture."},
+ ja:{f:"対応方法",in:"対面",online:"オンライン",both:"対面とオンライン",all:"オンライン・日本全国",pill:"💻 オンライン",hint:"オンライン：日本全国にネットで対応し、各都道府県の絞り込みには表示されません。"},
+ zh:{f:"服务方式",in:"线下",online:"线上",both:"线下和线上",all:"线上 · 全日本",pill:"💻 线上",hint:"线上：通过网络服务全日本，不会出现在各都道府县的筛选中。"},
+ es:{f:"Tipo de atención",in:"Presencial",online:"Online",both:"Presencial y online",all:"Online · todo Japón",pill:"💻 Online",hint:"Online: atiende por internet en todo Japón y no aparece en el filtro de cada prefectura."}};
+const modeT=lang=>MODE_TXT[lang]||MODE_TXT.en;
 function planBadge(plan,lang){return plan>=2?(PLAN_TXT[lang]||PLAN_TXT.en).badge[plan-1]:""}
 function setupTxt(p,lang){if(p===1)return (PLAN_TXT[lang]||PLAN_TXT.en).zero;return (PLAN_TXT[lang]||PLAN_TXT.en).setup+" ¥"+SETUP_FEE[p].toLocaleString("en-US")}
 function freeTxt(p,lang){return PLAN_FREE[p]?(PLAN_TXT[lang]||PLAN_TXT.en).free:""}

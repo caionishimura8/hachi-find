@@ -55,6 +55,8 @@
       <label><span data-i18n="f_company">…</span><input id="b-name" type="text" maxlength="80"></label>
       <label><span data-i18n="f_cat">…</span><select id="b-cat"></select></label>
       <div class="two">
+        <label style="grid-column:1/-1"><span id="modeLbl"></span><select id="b-mode"></select></label>
+        <p class="hint" id="modeHint" style="grid-column:1/-1" hidden></p>
         <label class="allj"><input id="b-all" type="checkbox"> <span data-i18n="f_all">…</span></label>
         <label><span data-i18n="f_pref">…</span><select id="b-pref"></select></label>
         <label><span data-i18n="f_cityname">…</span><input id="b-cityname" type="text" maxlength="40" data-i18n-ph="ph_city" autocomplete="off"></label>
@@ -157,6 +159,7 @@ function fill(){
   $("b-pref").innerHTML=REGIONS.map(r=>'<optgroup label="'+esc(r.n[lang])+'">'+r.prefs.map(p=>'<option value="'+p+'">'+esc(prefName(p,lang))+'</option>').join("")+'</optgroup>').join("");
   $("b-cat").innerHTML=Object.keys(CATS).sort((a,b)=>CATS[a][lang].localeCompare(CATS[b][lang],HTML_LANG[lang])).map(k=>'<option value="'+k+'">'+CATS[k].ic+' '+esc(CATS[k][lang])+'</option>').join("");
   $("b-pref").value=bp;if(bk)$("b-cat").value=bk;
+  {const M=modeT(lang),bm=$("b-mode").value||"in";$("modeLbl").textContent=M.f;$("b-mode").innerHTML=["in","online","both"].map(k=>'<option value="'+k+'">'+esc(M[k])+'</option>').join("");$("b-mode").value=bm;$("modeHint").textContent=M.hint;syncAll()}
   renderPlanPick();
 }
 function renderPlanPick(){
@@ -212,8 +215,8 @@ function renderSell(){
   $("cmp").innerHTML='<thead><tr><th></th>'+P.name.map((n,i)=>'<th class="c'+(i+1)+'">'+esc(n)+'</th>').join("")+'</tr></thead><tbody>'+S.rows.map((r,ri)=>'<tr class="'+(ri===8?'ban':'')+'"><td>'+esc(r)+'</td>'+CMP[ri].map(v=>'<td class="'+(v?'y':'n')+'" aria-label="'+(v?'✓':'–')+'">'+(v?'✓':'–')+'</td>').join("")+'</tr>').join("")+'</tbody>';
 }
 $("sellSec").addEventListener("click",ev=>{const b=ev.target.closest("[data-pickplan]");if(!b)return;plan=+b.dataset.pickplan;renderPlanPick();$("planBlock").scrollIntoView({behavior:"smooth",block:"start"})});
-function syncAll(){const on=$("b-all").checked;$("b-pref").disabled=on;$("b-cityname").disabled=on;$("b-pref").closest("label").style.opacity=on?.45:1;$("b-cityname").closest("label").style.opacity=on?.45:1}
-$("b-all").addEventListener("change",syncAll);
+let autoAll=false;function syncAll(){const onl=$("b-mode").value==="online";if(onl){$("b-all").checked=true;autoAll=true}else if(autoAll){$("b-all").checked=false;autoAll=false}$("b-all").disabled=onl;$("modeHint").hidden=!onl;const on=$("b-all").checked;$("b-pref").disabled=on;$("b-cityname").disabled=on;$("b-pref").closest("label").style.opacity=on?.45:1;$("b-cityname").closest("label").style.opacity=on?.45:1}
+$("b-all").addEventListener("change",syncAll);$("b-mode").addEventListener("change",syncAll);
 function applyLang(){
   markLang(lang);
   document.querySelectorAll("[data-i18n]").forEach(e=>{const v=T[lang][e.dataset.i18n];if(typeof v==="string")e.textContent=v});
@@ -273,7 +276,7 @@ $("bizForm").addEventListener("submit",async e=>{
   const links=[ig&&{label:"Instagram",url:ig},fb&&{label:"Facebook",url:fb},web&&{label:"Site",url:web}].filter(Boolean);
   const langs=[$("b-pt").checked&&"PT",$("b-en").checked&&"EN",$("b-ja").checked&&"JA",$("b-zh").checked&&"ZH",$("b-es").checked&&"ES"].filter(Boolean);
   const text=$("b-desc").value.trim();
-  const co={id:"c"+Date.now(),name,cat:$("b-cat").value,pref:$("b-all").checked?"all":$("b-pref").value,cityName:$("b-all").checked?"":$("b-cityname").value.trim(),plan,langs:langs.length?langs:["PT"],d:{pt:text,en:text,ja:text,zh:text,es:text},logo:pendingLogo,photos:plan>=2?pendingPhotos.slice(0,4):[],address:plan>=2?$("b-address").value.trim().slice(0,160):"",links,contacts:{line:lineId,wa:wa,email:mail},mine:true};
+  const co={id:"c"+Date.now(),name,cat:$("b-cat").value,pref:$("b-all").checked?"all":$("b-pref").value,mode:$("b-mode").value,cityName:$("b-all").checked?"":$("b-cityname").value.trim(),plan,langs:langs.length?langs:["PT"],d:{pt:text,en:text,ja:text,zh:text,es:text},logo:pendingLogo,photos:plan>=2?pendingPhotos.slice(0,4):[],address:plan>=2?$("b-address").value.trim().slice(0,160):"",links,contacts:{line:lineId,wa:wa,email:mail},mine:true};
   const sent=await sbRegisterCompany(co);
   if(!sent){const list=lsGet("hf-companies",[])||[];list.push(co);lsSet("hf-companies",list.slice(-20))}
   $("bizForm").hidden=true;$("doneMsg").textContent=sent?T[lang].registered_ok:T[lang].registered;$("done").hidden=false;$("payBox").hidden=false;window.scrollTo({top:0,behavior:"smooth"});

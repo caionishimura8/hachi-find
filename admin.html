@@ -76,7 +76,7 @@ async function start(){
   $("login").hidden=true;$("app").hidden=false;$("out").hidden=false;await load();
 }
 async function load(){
-  const r=await api("/rest/v1/companies?select=id,name,cat,pref,city_name,plan,status,descr,contacts,created_at,address,logo,photos&order=created_at.desc");
+  const r=await api("/rest/v1/companies?select=id,name,cat,pref,mode,city_name,plan,status,descr,contacts,created_at,address,logo,photos&order=created_at.desc");
   if(!r.ok){$("list").textContent="Erro ao carregar ("+r.status+"). Entre de novo.";return}
   rows=r.data||[];const st=await api("/rest/v1/rpc/admin_stats",{method:"POST",body:{}});stats=st.ok?st.data:null;draw();
 }
@@ -94,7 +94,7 @@ function draw(){
     const d=document.createElement("div");d.className="box co";
     const h=document.createElement("h3");h.textContent=c.name;d.appendChild(h);
     const s=document.createElement("span");s.className="st "+c.status;s.textContent=NAMES[c.status]||c.status;d.appendChild(s);
-    [["Categoria",c.cat],["Local",(c.city_name?c.city_name+" · ":"")+(c.pref==="all"?"Todo o Japão":c.pref)],["Endereço",c.address],["Descrição",c.descr],["Contatos",c.contacts?JSON.stringify(c.contacts):""],["Criada",c.created_at&&c.created_at.slice(0,10)]].forEach(x=>{if(!x[1])return;const m=document.createElement("small");m.textContent=x[0]+": "+x[1];d.appendChild(m)});
+    [["Categoria",c.cat],["Atendimento",({in:"Presencial",online:"Online",both:"Presencial e online"})[c.mode]||"Presencial"],["Local",(c.city_name?c.city_name+" · ":"")+(c.pref==="all"?"Todo o Japão":c.pref)],["Endereço",c.address],["Descrição",c.descr],["Contatos",c.contacts?JSON.stringify(c.contacts):""],["Criada",c.created_at&&c.created_at.slice(0,10)]].forEach(x=>{if(!x[1])return;const m=document.createElement("small");m.textContent=x[0]+": "+x[1];d.appendChild(m)});
     const okI=u=>typeof u==="string"&&((/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/=]+$/.test(u)&&u.length<400000)||/^photos\/co\/[a-z0-9-]{1,40}\.(jpg|png|webp)$/.test(u));
     const ims=document.createElement("div");ims.className="imgs";
     if(okI(c.logo)){const i=document.createElement("img");i.src=c.logo;i.className="lg";i.alt="logo";ims.appendChild(i)}
