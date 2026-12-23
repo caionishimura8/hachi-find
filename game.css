@@ -112,3 +112,5 @@
 .trrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.trsw{width:100%}
 .trbox .gen{width:100%;margin-top:12px}
 .hop{display:block;margin:6px 0 6px 18px;padding:8px 12px;border-left:3px dashed #F4B400;background:#fffaf0;border-radius:0 10px 10px 0;font-size:.82rem;font-weight:700;color:#0D1426;text-decoration:none}
+
+.aibox .airow{display:flex;gap:8px}.aibox input{flex:1;min-width:0;padding:12px;border:1.5px solid #d9dce5;border-radius:12px;font-size:1rem;box-sizing:border-box}

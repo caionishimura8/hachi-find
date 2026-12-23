@@ -289,6 +289,7 @@ function tripHtml(tr){
   h+='<div class="tprog"><i style="width:'+Math.round(dn/Math.max(1,total)*100)+'%"></i></div>';
   if(tr.short)h+='<p class="demo">'+t().few+'</p>';
   if(tr.ask)h+='<div class="gbox askbox"><h4>💬 '+L.ask_t+'</h4><p class="askq">“'+esc(tr.ask)+'”</p><p class="hint">'+((tr.got&&tr.got.length)?L.ask_got+' <b>'+tr.got.map(id=>esc(PL[id].n)).join(", ")+'</b>':L.ask_none)+'</p></div>';
+  h+=aiBoxHtml(tr);
   h+=tipsHtml(tr);
   tr.days.forEach((d,di)=>{
     const placeIds=d.stops.filter(s=>s.id&&PL[s.id]).map(s=>s.id),doneArr=d.stops.filter(s=>s.id&&PL[s.id]).map(s=>s.done);
@@ -337,6 +338,7 @@ document.addEventListener("click",e=>{
   else if(act==="gen")generateTrip();
   else if(act==="who"){B.who=v;renderDash();window.scrollTo(0,y)}
   else if(act==="open"){gOpen=v;renderDash()}
+  else if(act==="ai-send"){aiSend()}
   else if(act==="train-go"){trainGo(a.dataset.v)}
   else if(act==="tab-new"){GT="new";renderDash();window.scrollTo({top:0,behavior:"smooth"})}
   else if(act==="cl"){const id=v;toast(PL[id].ic+" "+PL[id].n+" — "+plDesc(id,lang))}
@@ -548,4 +550,44 @@ function trainGo(v){
   const mm=+tv[1]||0;
   const u="https://www.jorudan.co.jp/norikae/cgi/nori.cgi?eki1="+encodeURIComponent(a)+"&eki2="+encodeURIComponent(b)+"&eki3=&Dym="+dv[0]+dv[1]+"&Ddd="+(+dv[2])+"&Dhh="+(+tv[0])+"&Dmn="+Math.floor(mm/10)+"&Dmn2="+(mm%10)+"&Cway="+(arr?1:0)+"&Cfp=1&Czu=2&C7=1&rf=nr";
   window.open(u,"_blank","noopener");
+}
+
+/* ===== Chat com a IA (Claude via função do Supabase) ===== */
+const AID={
+pt:{t:"🐝 Peça ajustes à IA",ph:"Ex.: troque o dia 2 por algo ao ar livre",send:"Enviar",busy:"Pensando…",off:"A IA ainda está sendo ativada. Tente mais tarde.",lim:"Você usou o limite de hoje. Volte amanhã!",err:"Não consegui agora. Tente de novo.",done:"Roteiro atualizado ✓",login:"Entre na sua conta para usar a IA."},
+en:{t:"🐝 Ask the AI to adjust",ph:"e.g. swap day 2 for something outdoors",send:"Send",busy:"Thinking…",off:"The AI is still being activated. Try again later.",lim:"You reached today's limit. Come back tomorrow!",err:"Couldn't do it now. Try again.",done:"Itinerary updated ✓",login:"Log in to use the AI."},
+ja:{t:"🐝 AIに調整をお願い",ph:"例：2日目を屋外の予定に変えて",send:"送信",busy:"考え中…",off:"AIは準備中です。後でもう一度お試しください。",lim:"本日の上限に達しました。明日また！",err:"今はできませんでした。もう一度お試しください。",done:"旅程を更新しました ✓",login:"AIを使うにはログインしてください。"},
+zh:{t:"🐝 让AI调整行程",ph:"例如：把第2天换成户外活动",send:"发送",busy:"思考中…",off:"AI尚在开通中，请稍后再试。",lim:"今日次数已用完，明天再来！",err:"暂时无法完成，请重试。",done:"行程已更新 ✓",login:"请登录后使用AI。"},
+es:{t:"🐝 Pide ajustes a la IA",ph:"Ej.: cambia el día 2 por algo al aire libre",send:"Enviar",busy:"Pensando…",off:"La IA aún se está activando. Inténtalo más tarde.",lim:"Llegaste al límite de hoy. ¡Vuelve mañana!",err:"No pude ahora. Inténtalo de nuevo.",done:"Itinerario actualizado ✓",login:"Inicia sesión para usar la IA."}
+};
+const AIN=()=>AID[lang]||AID.en;
+let aiState={busy:false,msg:""};
+function aiBoxHtml(tr){
+  const A=AIN();
+  return '<div class="gbox aibox"><h4>'+A.t+'</h4><div class="airow"><input id="ai-in" type="text" maxlength="300" placeholder="'+esc(A.ph)+'" autocomplete="off"><button type="button" class="btn" data-act="ai-send">'+A.send+'</button></div><p class="hint" id="ai-out" aria-live="polite">'+esc(aiState.msg)+'</p></div>';
+}
+function aiOut(m){aiState.msg=m;const o=$("ai-out");if(o)o.textContent=m}
+async function aiSend(){
+  const A=AIN(),inp=$("ai-in");if(!inp||aiState.busy)return;
+  const msg=inp.value.trim();if(!msg)return;
+  const tr=user.trips.find(x=>x.id===gOpen);if(!tr)return;
+  if(typeof sbToken!=="function")return aiOut(A.err);
+  const tok=await sbToken();if(!tok)return aiOut(A.login);
+  const regs=tr.regions||[tr.region];
+  const catalog=PL_IDS.filter(id=>regs.includes(PL[id].r)).map(id=>({id,n:PL[id].n,t:PL[id].i,m:PL[id].m,lat:PL[id].ll[0],lon:PL[id].ll[1],r:PL[id].r}));
+  const days=tr.days.map(d=>d.stops.filter(s=>s.id&&PL[s.id]).map(s=>s.id));
+  aiState.busy=true;aiOut(A.busy);
+  try{
+    const r=await fetch(SB_URL+"/functions/v1/roteiro-ai",{method:"POST",headers:{"Content-Type":"application/json",apikey:SB_KEY,Authorization:"Bearer "+tok},body:JSON.stringify({message:msg,lang,days,catalog})});
+    if(r.status===503||r.status===404)return aiOut(A.off);
+    if(r.status===429)return aiOut(A.lim);
+    if(!r.ok)return aiOut(A.err);
+    const j=await r.json();let note=String(j.reply||"");
+    if(Array.isArray(j.days)&&j.days.length){
+      const done=new Set();tr.days.forEach(d=>d.stops.forEach(s=>{if(s.done&&s.id)done.add(s.id)}));
+      const nd=j.days.map(ids=>ids.filter(id=>PL[id]).slice(0,5)).filter(a=>a.length).map(ids=>({region:PL[ids[0]].r,bonus:false,stops:ids.map((id,k)=>({id,time:TIMES[ids.length][k],done:done.has(id)}))}));
+      if(nd.length){tr.days=nd;tr.short=false;save();aiState.msg=(note+" "+A.done).trim();renderDash();return}
+    }
+    aiOut(note||A.err);
+  }catch(e){aiOut(A.err)}finally{aiState.busy=false}
 }
