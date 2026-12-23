@@ -176,9 +176,9 @@ function renderDash(){
   $("hello").textContent=t().hello+user.name.split(" ")[0]+" 👋";
   $("lvCard").innerHTML=heroHtml();
   const L=g();
-  $("gtabs").innerHTML=[["new","🧭",L.tb_new],["trips","🎒",L.tb_trips],["pass","🛂",L.tb_pass],["mis","🎯",L.tb_mis],["ev","📅",L.tb_ev]].map(x=>'<button type="button" role="tab" data-tab="'+x[0]+'" aria-selected="'+(GT===x[0])+'"><i>'+x[1]+'</i><span>'+x[2]+'</span></button>').join("");
+  $("gtabs").innerHTML=[["new","🧭",L.tb_new],["trips","🎒",L.tb_trips],["pass","🛂",L.tb_pass],["mis","🎯",L.tb_mis],["ev","📅",L.tb_ev],["tr","🚆",TRN().tab]].map(x=>'<button type="button" role="tab" data-tab="'+x[0]+'" aria-selected="'+(GT===x[0])+'"><i>'+x[1]+'</i><span>'+x[2]+'</span></button>').join("");
   const pn=$("gpanel");
-  pn.innerHTML=GT==="new"?newHtml():GT==="trips"?tripsHtml():GT==="pass"?passHtml():GT==="ev"?evPanel():misHtml();
+  pn.innerHTML=GT==="new"?newHtml():GT==="trips"?tripsHtml():GT==="pass"?passHtml():GT==="ev"?evPanel():GT==="tr"?trainHtml():misHtml();
   if(GT==="ev"&&window.evRender)evRender();
   mountMaps(pn);
 }
@@ -292,7 +292,7 @@ function tripHtml(tr){
   h+=tipsHtml(tr);
   tr.days.forEach((d,di)=>{
     const placeIds=d.stops.filter(s=>s.id&&PL[s.id]).map(s=>s.id),doneArr=d.stops.filter(s=>s.id&&PL[s.id]).map(s=>s.done);
-    h+='<div class="gday"><h4>'+t().dayn(di+1)+(d.region?' · '+RG[d.region].ic+' '+esc(regName(d.region)):'')+(d.bonus?' 🏅':'')+'</h4>'+(placeIds.length>1?pinMap(placeIds,{route:true,done:doneArr,h:200}):"")+d.stops.map((s,si)=>stopHtml(tr,di,si,s,d.region)).join("")+'</div>';
+    h+='<div class="gday"><h4>'+t().dayn(di+1)+(d.region?' · '+RG[d.region].ic+' '+esc(regName(d.region)):'')+(d.bonus?' 🏅':'')+'</h4>'+(placeIds.length>1?pinMap(placeIds,{route:true,done:doneArr,h:200}):"")+d.stops.map((s,si)=>(si>0?hopHtml(d.stops[si-1],s):"")+stopHtml(tr,di,si,s,d.region)).join("")+'</div>';
   });
   (tr.missing||[]).forEach(m=>{const k=typeof m==="string"?m:m.k,r=typeof m==="string"?tr.region:m.r;if(CATS[k])h+='<p class="miss">'+t().no_partner(CATS[k][lang],regName(r))+'<a href="empresa.html">'+t().invite+'</a></p>'});
   return h+evNear(tr)+'<p class="demo">'+L.checkin_note+'</p>';
@@ -337,6 +337,7 @@ document.addEventListener("click",e=>{
   else if(act==="gen")generateTrip();
   else if(act==="who"){B.who=v;renderDash();window.scrollTo(0,y)}
   else if(act==="open"){gOpen=v;renderDash()}
+  else if(act==="train-go"){trainGo(a.dataset.v)}
   else if(act==="tab-new"){GT="new";renderDash();window.scrollTo({top:0,behavior:"smooth"})}
   else if(act==="cl"){const id=v;toast(PL[id].ic+" "+PL[id].n+" — "+plDesc(id,lang))}
   else if(act==="share-trip")shareTrip();
@@ -500,3 +501,44 @@ Object.assign(G.en,{tb_ev:"Events",who_t:"1 · You are…",who_tour:"🧳 A visi
 Object.assign(G.ja,{tb_ev:"イベント",who_t:"1 · あなたは…",who_tour:"🧳 旅行者（海外から）",who_res:"🏠 日本在住",who_tour_h:"到着したばかりの方へ：交通・現金・マナーのヒント。",who_res_h:"車や電車で行く週末おでかけ。観光客向けの落とし穴を避けて。",s5:"6 · プランに入れたいことは？",s5h:"行きたい場所・食べたいもの・やりたいことを書いてください。AIがカタログから探して日程に組み込みます。",ph_want:"例：伏見稲荷に行きたい、ラーメンを食べたい、温泉と秋葉原にも寄りたい",ask_t:"あなたのリクエスト",ask_got:"プランに入れたもの：",ask_none:"具体的な場所が見つからなかったので、興味に合わせて作成しました。",tips_t:"専門家のヒント",ev_near:"今月のルート周辺のイベント"});
 Object.assign(G.zh,{tb_ev:"活动",who_t:"1 · 您是…",who_tour:"🧳 游客（来自国外）",who_res:"🏠 住在日本",who_tour_h:"给新到者的提示：交通、现金和礼仪。",who_res_h:"自驾或坐电车的周末出游，避开游客陷阱。",s5:"6 · 想在行程里加入什么？",s5h:"写下想去的地方、想吃的或想做的事，AI 会在我们的目录里查找并安排进行程。",ph_want:"例如：想去伏见稻荷、吃拉面、泡温泉、逛秋叶原",ask_t:"您的需求",ask_got:"已加入行程：",ask_none:"没有找到具体地点，已根据您的兴趣生成行程。",tips_t:"专家提示",ev_near:"本月路线附近的活动"});
 Object.assign(G.es,{tb_ev:"Eventos",who_t:"1 · Eres…",who_tour:"🧳 Turista (vengo de fuera)",who_res:"🏠 Vivo en Japón",who_tour_h:"Consejos para recién llegados: transporte, efectivo y etiqueta.",who_res_h:"Escapadas de fin de semana en coche o tren, sin trampas turísticas.",s5:"6 · ¿Qué quieres en tu itinerario?",s5h:"Escribe lugares, comidas o actividades. La IA busca en nuestro catálogo y los encaja en los días.",ph_want:"Ej.: quiero ver Fushimi Inari, comer ramen, ir a un onsen y pasar por Akihabara",ask_t:"Tu pedido",ask_got:"Incluido en el itinerario:",ask_none:"No encontré lugares concretos en tu pedido; lo armé según tus intereses.",tips_t:"Consejos del experto",ev_near:"Eventos de este mes cerca de tu ruta"});
+
+/* ===== Buscador de trens (abre Jorudan / Google Maps já preenchido) ===== */
+const TRD={
+pt:{tab:"Trens",t:"🚆 Buscar trem",h:"Digite a estação (ou lugar) de saída e de chegada. O resultado abre no Jorudan ou no Google Maps.",from:"Saída",to:"Chegada",ph1:"Ex.: Shinjuku",ph2:"Ex.: Asakusa",day:"Dia",time:"Hora",dep:"Partir às",arr:"Chegar às",jor:"Buscar no Jorudan",gm:"Buscar no Google Maps",swap:"Inverter",err:"Preencha saída e chegada.",hop:"🚆 Como ir",note:"Dica: no Jorudan, nomes em japonês (新宿) dão resultados mais exatos."},
+en:{tab:"Trains",t:"🚆 Train search",h:"Enter the departure and arrival station (or place). Results open in Jorudan or Google Maps.",from:"From",to:"To",ph1:"e.g. Shinjuku",ph2:"e.g. Asakusa",day:"Date",time:"Time",dep:"Depart at",arr:"Arrive by",jor:"Search on Jorudan",gm:"Search on Google Maps",swap:"Swap",err:"Fill in both stations.",hop:"🚆 How to get there",note:"Tip: Jorudan gives the most exact results with Japanese names (新宿)."},
+ja:{tab:"電車",t:"🚆 電車を検索",h:"出発駅と到着駅（または場所）を入力してください。結果はジョルダンまたはGoogleマップで開きます。",from:"出発",to:"到着",ph1:"例：新宿",ph2:"例：浅草",day:"日付",time:"時刻",dep:"出発",arr:"到着",jor:"ジョルダンで検索",gm:"Googleマップで検索",swap:"入れ替え",err:"出発と到着を入力してください。",hop:"🚆 行き方",note:"ヒント：ジョルダンは日本語の駅名（新宿）だと正確です。"},
+zh:{tab:"电车",t:"🚆 查询电车",h:"输入出发站和到达站（或地点），结果将在Jorudan或谷歌地图中打开。",from:"出发",to:"到达",ph1:"例如：新宿",ph2:"例如：浅草",day:"日期",time:"时间",dep:"出发时间",arr:"到达时间",jor:"在Jorudan搜索",gm:"在谷歌地图搜索",swap:"互换",err:"请填写出发站和到达站。",hop:"🚆 怎么去",note:"提示：Jorudan使用日文站名（新宿）结果更准确。"},
+es:{tab:"Trenes",t:"🚆 Buscar tren",h:"Escribe la estación (o lugar) de salida y llegada. El resultado se abre en Jorudan o Google Maps.",from:"Salida",to:"Llegada",ph1:"Ej.: Shinjuku",ph2:"Ej.: Asakusa",day:"Día",time:"Hora",dep:"Salir a las",arr:"Llegar a las",jor:"Buscar en Jorudan",gm:"Buscar en Google Maps",swap:"Invertir",err:"Completa salida y llegada.",hop:"🚆 Cómo llegar",note:"Consejo: en Jorudan los nombres en japonés (新宿) dan resultados más exactos."}
+};
+function TRN(){return TRD[lang]||TRD.en}
+function gmTransit(a,b,when){return "https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(a)+"&destination="+encodeURIComponent(b)+"&travelmode=transit"}
+function hopHtml(a,b){
+  const pa=a.id&&PL[a.id],pb=b.id&&PL[b.id];if(!pa||!pb)return "";
+  return '<a class="hop" target="_blank" rel="noopener" href="'+gmTransit(pa.ja||pa.n,pb.ja||pb.n)+'">'+TRN().hop+' · '+esc(pa.n)+' → '+esc(pb.n)+'</a>';
+}
+function trainHtml(){
+  const T=TRN(),d=new Date(),p=n=>String(n).padStart(2,"0");
+  const day=d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate()),tm=p(d.getHours())+":"+p(d.getMinutes());
+  return '<div class="gbox trbox"><h3>'+T.t+'</h3><p class="hint">'+T.h+'</p>'+
+   '<label class="trl"><span>'+T.from+'</span><input id="tr-a" type="text" maxlength="60" placeholder="'+esc(T.ph1)+'" autocomplete="off"></label>'+
+   '<button type="button" class="btn ghost trsw" data-act="train-go" data-v="swap">⇅ '+T.swap+'</button>'+
+   '<label class="trl"><span>'+T.to+'</span><input id="tr-b" type="text" maxlength="60" placeholder="'+esc(T.ph2)+'" autocomplete="off"></label>'+
+   '<div class="trrow"><label class="trl"><span>'+T.day+'</span><input id="tr-d" type="date" value="'+day+'"></label><label class="trl"><span>'+T.time+'</span><input id="tr-t" type="time" value="'+tm+'"></label></div>'+
+   '<div class="chips"><button type="button" class="chip" data-act="train-go" data-v="dep" id="tr-dep" aria-pressed="true">'+T.dep+'</button><button type="button" class="chip" data-act="train-go" data-v="arr" id="tr-arr" aria-pressed="false">'+T.arr+'</button></div>'+
+   '<p class="err" id="tr-err" hidden>'+T.err+'</p>'+
+   '<button type="button" class="btn gen" data-act="train-go" data-v="jor">'+T.jor+'</button>'+
+   '<button type="button" class="btn ghost" style="margin-top:8px;width:100%" data-act="train-go" data-v="gm">'+T.gm+'</button>'+
+   '<p class="demo" style="margin-top:10px">'+T.note+'</p></div>';
+}
+function trainGo(v){
+  const A=$("tr-a"),B=$("tr-b");if(!A||!B)return;
+  if(v==="swap"){const x=A.value;A.value=B.value;B.value=x;return}
+  if(v==="dep"||v==="arr"){$("tr-dep").setAttribute("aria-pressed",v==="dep");$("tr-arr").setAttribute("aria-pressed",v==="arr");return}
+  const a=A.value.trim(),b=B.value.trim(),er=$("tr-err");
+  if(!a||!b){er.hidden=false;return}er.hidden=true;
+  if(v==="gm"){window.open(gmTransit(a,b),"_blank","noopener");return}
+  const dv=($("tr-d").value||"").split("-"),tv=($("tr-t").value||"00:00").split(":"),arr=$("tr-arr").getAttribute("aria-pressed")==="true";
+  const mm=+tv[1]||0;
+  const u="https://www.jorudan.co.jp/norikae/cgi/nori.cgi?eki1="+encodeURIComponent(a)+"&eki2="+encodeURIComponent(b)+"&eki3=&Dym="+dv[0]+dv[1]+"&Ddd="+(+dv[2])+"&Dhh="+(+tv[0])+"&Dmn="+Math.floor(mm/10)+"&Dmn2="+(mm%10)+"&Cway="+(arr?1:0)+"&Cfp=1&Czu=2&C7=1&rf=nr";
+  window.open(u,"_blank","noopener");
+}
