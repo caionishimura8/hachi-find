@@ -472,7 +472,7 @@ function mapHtml(){
     return '<g class="rg'+(sel?' sel':'')+'" data-r="'+k+'" role="button" tabindex="0" aria-pressed="'+sel+'" aria-label="'+esc(name)+'">'+shape+'</g>';
   }).join("")+REGIONS.map(r=>'<text class="mlbl" x="'+LBL[r.k][0]+'" y="'+LBL[r.k][1]+'">'+esc(r.n[lang])+'</text>').join("");
 }
-function prefCount(slug){return COMP.filter(c=>c.pref===slug||(c.pref==="all"&&c.mode!=="online")).length}
+function prefCount(slug){return COMP.filter(c=>c.pref===slug||c.pref==="all").length}
 function panelHtml(){
   if(!region)return '<h3>'+T[lang].pick_region+'</h3><p class="hint">'+T[lang].map_hint+'</p>';
   const r=REGIONS.find(x=>x.k===region);
@@ -601,7 +601,7 @@ function linksHtml(c){
 }
 function desc(c){return (c.d&&(c.d[lang]||c.d.en||c.d.pt))||""}
 function locText(c){if(c.mode==="online")return modeT(lang).all;const base=c.pref==="all"?T[lang].all_japan:(c.cityName?c.cityName+", ":"")+prefName(c.pref,lang);return c.mode==="both"?base+" · "+modeT(lang).online:base}
-let onlineF=false;const physAll=c=>c.pref==="all"&&c.mode!=="online";
+let onlineF=false;const physAll=c=>c.pref==="all";
 function badgeHtml(c){return c.mine?'<span class="badge">'+T[lang].mine+'</span>':(c.remote?'':'<span class="badge">'+T[lang].sample+'</span>')}
 function pb(c){const b=planBadge(c.plan,lang);return b?'<span class="pbadge p'+c.plan+'">'+b+'</span>':""}
 function filtered(){

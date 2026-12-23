@@ -12,6 +12,13 @@ const CATS={
   investimento:{t:"s",ic:"📈",bg:"#2f9e44",pt:"Investimentos",en:"Investments",ja:"投資",zh:"投资",es:"Inversiones"},
   contabilidade:{t:"s",ic:"🧾",bg:"#12b886",pt:"Contabilidade e impostos",en:"Accounting & tax",ja:"会計・税務",zh:"会计与税务",es:"Contabilidad e impuestos"},
   beleza:{t:"s",ic:"💇",bg:"#ff7fa5",pt:"Beleza",en:"Beauty",ja:"美容",zh:"美容美发",es:"Belleza"},
+  barbeiro:{t:"s",ic:"💈",bg:"#1d3557",pt:"Barbeiro",en:"Barber",ja:"理容室・バーバー",zh:"理发店",es:"Barbero"},
+  dentista:{t:"s",ic:"🦷",bg:"#4cc9f0",pt:"Dentista",en:"Dentist",ja:"歯科",zh:"牙科",es:"Dentista"},
+  advogado:{t:"s",ic:"⚖️",bg:"#6c584c",pt:"Advogado e vistos",en:"Lawyer & visas",ja:"弁護士・ビザ",zh:"律师与签证",es:"Abogado y visas"},
+  seguros:{t:"s",ic:"🛡️",bg:"#0b7285",pt:"Seguros",en:"Insurance",ja:"保険",zh:"保险",es:"Seguros"},
+  jardinagem:{t:"s",ic:"🌿",bg:"#40916c",pt:"Jardinagem e paisagismo",en:"Gardening & landscaping",ja:"造園・庭仕事",zh:"园艺与绿化",es:"Jardinería"},
+  infantil:{t:"s",ic:"🧒",bg:"#f77f00",pt:"Escola e cuidado infantil",en:"Childcare & kids",ja:"保育・こども",zh:"托育与儿童",es:"Cuidado infantil"},
+  confeitaria:{t:"p",ic:"🎂",bg:"#e5989b",pt:"Doces e confeitaria",en:"Cakes & sweets",ja:"ケーキ・お菓子",zh:"蛋糕与甜点",es:"Pasteles y dulces"},
   tatuagem:{t:"s",ic:"🖋️",bg:"#343a40",pt:"Tatuagem e piercing",en:"Tattoo & piercing",ja:"タトゥー・ピアス",zh:"纹身与穿孔",es:"Tatuajes y piercing"},
   saude:{t:"s",ic:"🩺",bg:"#ef4f73",pt:"Saúde e clínicas",en:"Health & clinics",ja:"医療・クリニック",zh:"健康与诊所",es:"Salud y clínicas"},
   aulas:{t:"s",ic:"🎓",bg:"#9b5de5",pt:"Aulas e cursos",en:"Lessons & courses",ja:"教室・レッスン",zh:"课程与培训",es:"Clases y cursos"},
@@ -257,6 +264,13 @@ function planSort(a,b){return (b.plan||1)-(a.plan||1)}
 
 /* ===== Busca de categoria por texto livre (usada na busca e na IA do roteiro) ===== */
 const KW={
+ barbeiro:["barbeiro","barbearia","barber","barbershop","corte masculino","理容","床屋","バーバー","理发","barbería","barbero"],
+ dentista:["dentista","odontologia","dentist","dental","歯科","歯医者","牙科","牙医","dentista"],
+ advogado:["advogado","advogados","visto","vistos","lawyer","attorney","visa","弁護士","ビザ","律师","签证","abogado","visas"],
+ seguros:["seguro","seguros","insurance","保険","保险","seguro de carro"],
+ jardinagem:["jardinagem","jardineiro","paisagismo","gardening","gardener","landscaping","造園","庭","园艺","jardinería","jardinero"],
+ infantil:["creche","escola infantil","babá","baba","childcare","daycare","nursery","kids","保育","保育園","托儿所","托育","guardería","cuidado infantil"],
+ confeitaria:["bolo","bolos","doces","confeitaria","brigadeiro","cake","cakes","sweets","bakery","ケーキ","お菓子","蛋糕","甜点","pastel","pasteles","dulces"],
  tatuagem:["tatuagem","tatuagens","tatuador","tattoo","tattoos","tattooist","piercing","タトゥー","刺青","入れ墨","ピアス","纹身","刺青","穿孔","tatuaje","tatuajes","tatuador"],
  cafe:["cafe","café","cafeteria","coffee","coffee shop","kissaten","喫茶","咖啡"],
  investimento:["investimento","investimentos","consórcio","consorcio","investir","investment","invest","finanças","finanzas","投資","资产","投资","理财","inversión","inversiones","ademicon"],
