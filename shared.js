@@ -12,6 +12,7 @@ const CATS={
   investimento:{t:"s",ic:"📈",bg:"#2f9e44",pt:"Investimentos",en:"Investments",ja:"投資",zh:"投资",es:"Inversiones"},
   contabilidade:{t:"s",ic:"🧾",bg:"#12b886",pt:"Contabilidade e impostos",en:"Accounting & tax",ja:"会計・税務",zh:"会计与税务",es:"Contabilidad e impuestos"},
   beleza:{t:"s",ic:"💇",bg:"#ff7fa5",pt:"Beleza",en:"Beauty",ja:"美容",zh:"美容美发",es:"Belleza"},
+  tatuagem:{t:"s",ic:"🖋️",bg:"#343a40",pt:"Tatuagem e piercing",en:"Tattoo & piercing",ja:"タトゥー・ピアス",zh:"纹身与穿孔",es:"Tatuajes y piercing"},
   saude:{t:"s",ic:"🩺",bg:"#ef4f73",pt:"Saúde e clínicas",en:"Health & clinics",ja:"医療・クリニック",zh:"健康与诊所",es:"Salud y clínicas"},
   aulas:{t:"s",ic:"🎓",bg:"#9b5de5",pt:"Aulas e cursos",en:"Lessons & courses",ja:"教室・レッスン",zh:"课程与培训",es:"Clases y cursos"},
   ti:{t:"s",ic:"💻",bg:"#00a6e8",pt:"Informática e sites",en:"IT & websites",ja:"IT・ウェブ制作",zh:"电脑与网站",es:"Informática y webs"},
@@ -249,6 +250,7 @@ function planSort(a,b){return (b.plan||1)-(a.plan||1)}
 
 /* ===== Busca de categoria por texto livre (usada na busca e na IA do roteiro) ===== */
 const KW={
+ tatuagem:["tatuagem","tatuagens","tatuador","tattoo","tattoos","tattooist","piercing","タトゥー","刺青","入れ墨","ピアス","纹身","刺青","穿孔","tatuaje","tatuajes","tatuador"],
  cafe:["cafe","café","cafeteria","coffee","coffee shop","kissaten","喫茶","咖啡"],
  investimento:["investimento","investimentos","consórcio","consorcio","investir","investment","invest","finanças","finanzas","投資","资产","投资","理财","inversión","inversiones","ademicon"],
  restaurante:["restaurante","restaurant","comer","comida","jantar","almoço","almoco","lunch","dinner","ramen","sushi","ご飯","レストラン","餐厅","cenar","comer"],
