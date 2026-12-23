@@ -18,7 +18,7 @@ async function sbFetch(path,opt){
 
 /* dados vindos do banco não são confiáveis: só aceita links https e imagens de verdade */
 const okUrl=u=>typeof u==="string"&&/^https:\/\/[^\s"'<>]+$/i.test(u)&&u.length<300;
-const okImg=u=>typeof u==="string"&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/=]+$/.test(u)&&u.length<400000;
+const okImg=u=>typeof u==="string"&&((/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/=]+$/.test(u)&&u.length<400000)||/^photos\/co\/[a-z0-9-]{1,40}\.(jpg|png|webp)$/.test(u));
 function fromRow(r){
   const t=String(r.descr||"");
   const ct=r.contacts&&typeof r.contacts==="object"?r.contacts:{};
