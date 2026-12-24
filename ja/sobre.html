@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/">
+<title>Hachi Findについて</title>
+<meta name="description" content="Hachi Findの運営者とプラットフォームの仕組み。">
+<link rel="canonical" href="https://hachifind.com/ja/sobre.html">
+<link rel="alternate" hreflang="pt" href="https://hachifind.com/pt/sobre.html">
+<link rel="alternate" hreflang="en" href="https://hachifind.com/en/sobre.html">
+<link rel="alternate" hreflang="ja" href="https://hachifind.com/ja/sobre.html">
+<link rel="alternate" hreflang="zh" href="https://hachifind.com/zh/sobre.html">
+<link rel="alternate" hreflang="es" href="https://hachifind.com/es/sobre.html">
+<link rel="alternate" hreflang="x-default" href="https://hachifind.com/sobre.html">
+<meta property="og:site_name" content="Hachi Find"><meta property="og:type" content="website"><meta property="og:title" content="Hachi Findについて"><meta property="og:description" content="Hachi Findの運営者とプラットフォームの仕組み。"><meta property="og:url" content="https://hachifind.com/ja/sobre.html"><meta property="og:image" content="https://hachifind.com/og-image.png"><meta name="twitter:card" content="summary_large_image">
+
+
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="shared.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap mid">
+    <a class="logo" href="index.html"><span data-logomark></span><span>Hachi <small>Find</small></span></a>
+    <div class="hdr-r"><div data-langmenu></div><div data-menu></div></div>
+  </div>
+</header>
+<main class="page"><div class="wrap mid"><article class="doc" id="doc"></article></div></main>
+<script src="shared.js"></script>
+<script src="pages.js"></script>
+<script>
+window.__lang=pickLang(["pt","en","ja","zh","es"]);
+function draw(){markLang(window.__lang);renderDoc("about")}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-lang]");if(!b)return;window.__lang=b.dataset.lang;saveLang(window.__lang);draw()});
+initChrome();draw();
+</script>
+</body>
+</html>

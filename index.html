@@ -6,11 +6,11 @@
 <title>Hachi Find — Empresas e serviços no Japão no seu idioma</title>
 <meta name="description" content="Encontre empresas no Japão e envie mensagem no seu idioma. A IA traduz e faz a ponte com a empresa.">
 <link rel="canonical" href="https://hachifind.com/">
-<link rel="alternate" hreflang="pt" href="https://hachifind.com/?lang=pt">
-<link rel="alternate" hreflang="en" href="https://hachifind.com/?lang=en">
-<link rel="alternate" hreflang="ja" href="https://hachifind.com/?lang=ja">
-<link rel="alternate" hreflang="zh" href="https://hachifind.com/?lang=zh">
-<link rel="alternate" hreflang="es" href="https://hachifind.com/?lang=es">
+<link rel="alternate" hreflang="pt" href="https://hachifind.com/pt/">
+<link rel="alternate" hreflang="en" href="https://hachifind.com/en/">
+<link rel="alternate" hreflang="ja" href="https://hachifind.com/ja/">
+<link rel="alternate" hreflang="zh" href="https://hachifind.com/zh/">
+<link rel="alternate" hreflang="es" href="https://hachifind.com/es/">
 <link rel="alternate" hreflang="x-default" href="https://hachifind.com/">
 <meta property="og:site_name" content="Hachi Find"><meta property="og:url" content="https://hachifind.com/"><meta property="og:image" content="https://hachifind.com/og-image.png"><meta property="og:title" content="Hachi Find — Empresas e serviços no Japão no seu idioma"><meta property="og:description" content="Encontre empresas no Japão e envie mensagem no seu idioma. A IA traduz e faz a ponte com a empresa."><meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Hachi Find, plataforma de empresas e serviços no Japão em português, inglês, japonês, chinês e espanhol. Página inicial responsiva com busca, banner em carrossel de anúncios, categorias de serviços e produtos em ícones coloridos, mapa do Japão por regiões e províncias, lista de empresas com planos de anúncio, contador de visitas e link para roteiros com IA e cadastro de empresas. Visual branco com azul-marinho e amarelo.">
@@ -634,8 +634,10 @@ function renderList(){
   const rows=filtered();renderFilters();
   if(!COS_LOADED){$("count").textContent="";$("list").innerHTML='<div class="empty" aria-live="polite">'+T[lang].loading+'</div>';return}
   $("count").textContent=T[lang].found(rows.length);
+  trackSearch(rows.length);
   $("list").innerHTML=rows.length?rows.map(cardHtml).join(""):emptyHtml();
 }
+let _st=null;function trackSearch(n){const q=($("q").value||"").trim();if(!q&&!cat&&!pref&&!region&&!onlineF)return;clearTimeout(_st);_st=setTimeout(()=>hfTrack("search",{term:q.slice(0,60),category:cat,region:pref||region,results:n,no_results:n===0?1:0}),900)}
 function emptyHtml(){const X=T[lang];return '<div class="empty emp2"><p><b>'+X.empty_t+'</b></p><form id="demForm" class="demf" novalidate><input id="demC" type="text" maxlength="120" autocomplete="email" aria-label="'+esc(X.empty_ph)+'" placeholder="'+esc(X.empty_ph)+'"><label class="chk"><input id="demK" type="checkbox"> <span>'+X.empty_ck+' <a href="privacidade.html">'+X.empty_pv+'</a>.</span></label><button class="btn" type="submit">'+X.empty_btn+'</button><p class="err" id="demE" role="alert" hidden>'+X.empty_er+'</p></form><p class="hint"><a href="contato.html">'+X.empty_ref+'</a> · <a href="contato.html">'+X.empty_talk+'</a></p></div>'}
 $("list").addEventListener("submit",async e=>{
   const f=e.target.closest("#demForm");if(!f)return;e.preventDefault();
@@ -643,7 +645,7 @@ $("list").addEventListener("submit",async e=>{
   if(!ok||!$("demK").checked){$("demE").hidden=false;return}
   $("demE").hidden=true;f.querySelector("button").disabled=true;
   const done=await sbDemand({cat:cat||"",region:pref||region||"",term:($("q").value||"").trim().slice(0,80),lang,contact:v,consent:true});
-  if(done)f.outerHTML='<p role="status"><b>'+T[lang].empty_ok+'</b></p>';else{f.querySelector("button").disabled=false;$("demE").hidden=false}
+  if(done)hfTrack("empty_state_signup",{category:cat,region:pref||region});if(done)f.outerHTML='<p role="status"><b>'+T[lang].empty_ok+'</b></p>';else{f.querySelector("button").disabled=false;$("demE").hidden=false}
 });
 $("afil").addEventListener("click",e=>{
   const b=e.target.closest("[data-x]");if(!b)return;const x=b.dataset.x;
@@ -733,7 +735,7 @@ $("fBody").addEventListener("click",async e=>{
     if(await sbCoDelComment(dl.dataset.del)){const c=current,[s2,c2]=await Promise.all([sbCoStats(c.rid),sbCoComments(c.rid)]);if(current&&current.id===c.id)drawSocial(c,s2||{views:0,likes:0,comments:0,liked:false},c2)}
   }
 });
-function openFull(id){current=COMP.find(c=>String(c.id)===String(id));if(!current)return;renderFull();$("full").classList.add("on");$("full").scrollTop=0;document.body.style.overflow="hidden"}
+function openFull(id){current=COMP.find(c=>String(c.id)===String(id));if(!current)return;hfTrack("view_business",{business:current.name,category:current.cat,region:current.pref});renderFull();$("full").classList.add("on");$("full").scrollTop=0;document.body.style.overflow="hidden"}
 function closeFull(){$("full").classList.remove("on");document.body.style.overflow="";if(/^#c=/.test(location.hash))history.replaceState(null,"",location.pathname+location.search)}
 function openMsg(){$("mTo").textContent=toText();$("msgOk").hidden=true;$("pv").hidden=true;$("overlay").classList.add("on")}
 $("list").addEventListener("click",e=>{
@@ -743,7 +745,7 @@ $("list").addEventListener("click",e=>{
   const c=e.target.closest(".card");if(c)openFull(c.dataset.id);
 });
 $("fBack").addEventListener("click",closeFull);
-$("fSend").addEventListener("click",openMsg);
+$("fSend").addEventListener("click",()=>{hfTrack("click_message",{business:current&&current.name});openMsg()});
 $("mCancel").addEventListener("click",()=>$("overlay").classList.remove("on"));
 $("overlay").addEventListener("click",e=>{if(e.target.id==="overlay")$("overlay").classList.remove("on")});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){if($("overlay").classList.contains("on"))$("overlay").classList.remove("on");else closeFull()}});

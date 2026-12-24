@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/">
+<title>日本旅行のAIプランナー｜Hachi Find</title>
+<meta name="description" content="AIで日本の旅程を作成（無料・要登録）。自分好みに調整できます。">
+<link rel="canonical" href="https://hachifind.com/ja/roteiro.html">
+<link rel="alternate" hreflang="pt" href="https://hachifind.com/pt/roteiro.html">
+<link rel="alternate" hreflang="en" href="https://hachifind.com/en/roteiro.html">
+<link rel="alternate" hreflang="ja" href="https://hachifind.com/ja/roteiro.html">
+<link rel="alternate" hreflang="zh" href="https://hachifind.com/zh/roteiro.html">
+<link rel="alternate" hreflang="es" href="https://hachifind.com/es/roteiro.html">
+<link rel="alternate" hreflang="x-default" href="https://hachifind.com/roteiro.html">
+<meta property="og:site_name" content="Hachi Find"><meta property="og:type" content="website"><meta property="og:title" content="日本旅行のAIプランナー｜Hachi Find"><meta property="og:description" content="AIで日本の旅程を作成（無料・要登録）。自分好みに調整できます。"><meta property="og:url" content="https://hachifind.com/ja/roteiro.html"><meta property="og:image" content="https://hachifind.com/og-image.png"><meta name="twitter:card" content="summary_large_image">
+
+
+<meta name="claude:search" content="Página de roteiros de viagem pelo Japão do Hachi Find: a pessoa cria uma conta simples, escolhe região, dias, interesses e ritmo, recebe um roteiro dia a dia e faz check-in nos lugares para ganhar pontos de mel, níveis e conquistas. Em português, inglês, japonês e chinês, visual branco com azul-marinho e amarelo, para celular. Parecido com um planejador de viagem gamificado.">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="game.css">
+<style>
+.page{padding:20px 0 60px}
+.page h1{font-size:25px;font-weight:800}
+.page .intro{color:var(--muted);margin:8px 0 16px}
+.back{display:inline-block;margin:12px 0 0;font-weight:700;text-decoration:none;color:var(--ink)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.box h2,.box h3{font-size:18px;margin-bottom:12px}
+.linkbtn{background:none;border:0;padding:6px 0;color:var(--honey-d);font-weight:700;cursor:pointer;text-decoration:underline}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.topline strong{font-size:20px}
+.lvcard{background:var(--ink);color:#fff;border-radius:16px;padding:16px;margin-bottom:14px}
+.lvrow{display:flex;gap:12px;align-items:center}
+.lvrow .em{font-size:38px}
+.lvname{font-weight:800;font-size:19px;color:var(--honey)}
+.bar{height:10px;background:#2a3454;border-radius:999px;overflow:hidden;margin:12px 0 6px}
+.bar i{display:block;height:100%;background:var(--honey);border-radius:999px}
+.lvnote{font-size:13px;color:#d7dcea}
+.badges{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.bd{text-align:center;border:1px solid var(--line);border-radius:12px;padding:10px 4px;font-size:12px;font-weight:700}
+.bd .em{display:block;font-size:26px}
+.bd.off{opacity:.35;filter:grayscale(1)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--honey);border-color:var(--honey);color:#0d1426;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.day{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
+.day h4{margin:0 0 8px;font-size:15px}
+.stop{display:grid;grid-template-columns:52px 1fr;gap:4px 10px;align-items:center;margin-bottom:12px}
+.time{font-weight:800;color:var(--honey-d)}
+.sinfo{display:grid;gap:4px}
+.stop .btn{grid-column:2;min-height:38px;padding:6px 12px;justify-self:start}
+.stop .btn[disabled]{opacity:.7;cursor:default}
+.tlist{display:grid;gap:8px}
+.tlist button{display:flex;justify-content:space-between;gap:8px;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;cursor:pointer}
+.tlist button[aria-pressed="true"]{border-color:var(--honey);background:#fff8e0}
+.dash{display:grid;gap:0}
+.colR .box:first-child{margin-top:0}
+@media(min-width:900px){.dash{grid-template-columns:400px 1fr;gap:22px;align-items:start}.colL{position:sticky;top:78px}.page h1{font-size:32px}}
+@media(min-width:900px){#authView{max-width:560px}}
+.lvrow .av{flex:0 0 auto;background:#fff6d6;border-radius:50%;padding:6px 6px 0;overflow:hidden}
+.pbtns{grid-column:2;display:flex;gap:8px;flex-wrap:wrap}
+.pbtns .btn{min-height:38px;padding:6px 12px}
+.stop .tag.sp{background:#fff1bf;color:#6b4b00}
+.stop .tag.pt{background:var(--ink);color:#ffd54a}
+.miss{font-size:13px;color:var(--muted);margin:6px 0 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:999px;padding:10px 18px;font-weight:700;z-index:80;max-width:92vw;text-align:center}
+.toast[hidden]{display:none}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap wide">
+    <a class="logo" href="index.html"><span data-logomark></span><span>Hachi <small>Find</small></span></a>
+    <div class="hdr-r"><div data-langmenu></div><div data-menu></div></div>
+  </div>
+</header>
+
+<main class="page"><div class="wrap wide">
+  <a class="back" href="index.html" data-i18n="back">← ホーム</a>
+  <h1 data-i18n="h1" style="margin-top:12px">AIで作る日本旅行プラン</h1>
+  <p class="intro" data-i18n="sub">登録してプランを作り、ハチミツポイント🍯を貯めよう</p>
+
+  <section id="authView">
+    <div class="box" id="signupBox">
+      <h2 data-i18n="su_title">アカウント作成</h2>
+      <form class="form" id="signupForm" novalidate>
+        <label><span data-i18n="f_name">氏名</span><input id="s-name" type="text" autocomplete="name" maxlength="80"></label>
+        <label><span data-i18n="f_email">メールアドレス</span><input id="s-email" type="email" autocomplete="email" maxlength="120"></label>
+        <label><span data-i18n="f_pass">パスワード</span><input id="s-pass" type="password" autocomplete="new-password" maxlength="72"></label>
+        <div class="hint" data-i18n="pass_hint">8文字以上。</div>
+        <label><span data-i18n="f_phone">電話番号（任意）</span><input id="s-phone" type="tel" autocomplete="tel" maxlength="30"></label>
+        <label><span data-i18n="f_country">国</span><select id="s-country"></select></label>
+        <label><span data-i18n="f_birth">生年月日</span><input id="s-birth" type="date"></label>
+        <div class="hint" id="ageShow"></div>
+        <label class="checks"><input id="s-consent" type="checkbox"> <span data-i18n="consent">プライバシーポリシーと、プラン作成のためのデータ利用に同意します。</span></label>
+        <p class="err" id="suErr" hidden></p>
+        <button class="btn" type="submit" data-i18n="btn_signup">登録して50🍯をもらう</button>
+        <p class="demo" data-i18n="demo">データはHachi Findのアカウントで保護されます。</p>
+      </form>
+      <button class="linkbtn" type="button" id="toLogin" data-i18n="have_acc">アカウントをお持ちの方</button>
+    </div>
+    <div class="box" id="loginBox" hidden>
+      <h2 data-i18n="li_title">ログイン</h2>
+      <form class="form" id="loginForm" novalidate>
+        <label><span data-i18n="f_email">メールアドレス</span><input id="l-email" type="email" autocomplete="email"></label>
+        <label><span data-i18n="f_pass">パスワード</span><input id="l-pass" type="password" autocomplete="current-password" maxlength="72"></label>
+        <p class="ok" id="liOk" style="color:#17673a;font-weight:700" hidden></p>
+        <p class="err" id="liErr" hidden></p>
+        <button class="btn" type="submit" data-i18n="btn_login">ログイン</button>
+        <p class="demo" data-i18n="demo">データはHachi Findのアカウントで保護されます。</p>
+      </form>
+      <button class="linkbtn" type="button" id="toForgot" data-i18n="forgot">パスワードを忘れた</button>
+      <button class="linkbtn" type="button" id="toSignup" data-i18n="no_acc">アカウントを作成</button>
+    </div>
+    <div class="box" id="forgotBox" hidden>
+      <h2 data-i18n="forgot_title">パスワードの再設定</h2>
+      <form class="form" id="forgotForm" novalidate>
+        <label><span data-i18n="f_email">メールアドレス</span><input id="f-email" type="email" autocomplete="email"></label>
+        <p class="ok" id="fMsg" style="color:#17673a;font-weight:700" hidden></p>
+        <p class="err" id="fErr" hidden></p>
+        <button class="btn" type="submit" data-i18n="forgot_btn">リンクを送る</button>
+      </form>
+      <button class="linkbtn" type="button" id="fBack" data-i18n="back_login">← ログインに戻る</button>
+    </div>
+    <div class="box" id="rsBox" hidden>
+      <h2 data-i18n="rs_title">新しいパスワードを作成</h2>
+      <form class="form" id="resetForm" novalidate>
+        <label><span data-i18n="f_pass">パスワード</span><input id="r-pass" type="password" autocomplete="new-password" maxlength="72"></label>
+        <div class="hint" data-i18n="pass_hint">8文字以上。</div>
+        <p class="err" id="rsErr" hidden></p>
+        <button class="btn" type="submit" data-i18n="rs_btn">新しいパスワードを保存</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="dashView" hidden>
+    <div class="topline"><strong id="hello"></strong><button class="btn ghost" type="button" id="logout" data-i18n="logout" style="min-height:38px;padding:6px 12px">ログアウト</button></div>
+    <div class="lvcard hero" id="lvCard"></div>
+    <div class="gtabs" id="gtabs" role="tablist"></div>
+    <div id="gpanel"></div>
+  </section>
+</div></main>
+<div class="toast" id="toast" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="shared.js"></script>
+<script src="sb.js"></script>
+<script src="events.js"></script>
+<script src="places.js"></script>
+<script src="game.js"></script>
+<script>
+const T={
+pt:{back:"← Início",h1:"Roteiros com IA para o Japão",sub:"Crie sua conta, gere roteiros e ganhe pontos de mel 🍯",su_title:"Criar conta",li_title:"Entrar",f_name:"Nome completo",f_email:"E-mail",f_phone:"Telefone (opcional)",f_country:"País",pick:"Escolha…",f_birth:"Data de nascimento",age_lbl:"Idade: ",consent:"Concordo com a política de privacidade e com o uso dos meus dados para criar roteiros.",btn_signup:"Criar conta e ganhar 50 🍯",have_acc:"Já tenho conta",no_acc:"Criar uma conta",btn_login:"Entrar",login_err:"Não encontrei conta com esse e-mail neste aparelho.",e_name:"Informe seu nome completo.",e_email:"E-mail inválido.",e_country:"Escolha o país.",e_birth:"Informe a data de nascimento.",e_age:"O cadastro é para maiores de 18 anos.",e_consent:"É preciso aceitar para continuar.",demo:"Usamos seus dados só para criar a sua conta e o seu roteiro. Veja a Política de Privacidade no rodapé.",hello:"Olá, ",level:"Nível ",pts:"pontos",to_next:n=>"Faltam "+n+" pontos para o próximo nível",maxlvl:"Nível máximo!",lvup:"Subiu de nível! ",badges:"Conquistas",gen_title:"Criar novo roteiro",f_region:"Região",f_days:"Dias",f_interests:"Interesses",f_pace:"Ritmo",btn_gen:"Gerar roteiro com IA (+30 🍯)",ai_note:"O roteiro parte de uma lista curada de lugares. Depois de criado, você pode pedir ajustes à IA e editar, reordenar ou apagar. Se pedir algo (ex.: cafeteria), a IA escolhe empresas cadastradas, com os planos pagos primeiro e sinalizados como patrocinados. Confira os horários de funcionamento antes de ir.",few:"Esta região tem poucos lugares para esses interesses, então o roteiro ficou mais curto.",dayn:n=>"Dia "+n,checkin:"Check-in (+20 🍯)",visited:"✓ Visitado",my_trips:"Meus roteiros",no_trips:"Você ainda não criou roteiros.",logout:"Sair",find_biz:"Procurar empresas",days_n:n=>n+(n===1?" dia":" dias"),day_bonus:"Dia completo! +50 🍯",new_badge:"Nova conquista: ",trip_for:"Roteiro",lv:["Novato","Explorador","Viajante","Mestre do Japão"],bn:["Primeiro roteiro","3 roteiros","5 check-ins","Dia completo"],regions:{tokyo:"Tóquio",kansai:"Quioto e Osaka (Kansai)",hokkaido:"Hokkaido (Sapporo)",chubu:"Nagoya e Chubu",fuji:"Monte Fuji",yokohama:"Yokohama e Kamakura",hiroshima:"Hiroshima e Miyajima",fukuoka:"Fukuoka (Kyushu)",okinawa:"Okinawa"},ints:{food:"Gastronomia",culture:"Cultura e templos",nature:"Natureza",anime:"Anime e cultura pop",shopping:"Compras",onsen:"Onsen"},paces:{relaxed:"Tranquilo",normal:"Moderado",intense:"Intenso"},other:"Outro país"},
+en:{back:"← Home",h1:"AI trip planner for Japan",sub:"Sign up, build itineraries and earn honey points 🍯",su_title:"Create account",li_title:"Log in",f_name:"Full name",f_email:"Email",f_phone:"Phone (optional)",f_country:"Country",pick:"Choose…",f_birth:"Date of birth",age_lbl:"Age: ",consent:"I agree to the privacy policy and to the use of my data to create itineraries.",btn_signup:"Create account and earn 50 🍯",have_acc:"I already have an account",no_acc:"Create an account",btn_login:"Log in",login_err:"No account with this email on this device.",e_name:"Enter your full name.",e_email:"Invalid email.",e_country:"Choose your country.",e_birth:"Enter your date of birth.",e_age:"Sign-up is for people aged 18 or over.",e_consent:"You need to accept to continue.",demo:"We use your data only to create your account and itinerary. See the Privacy Policy in the footer.",hello:"Hello, ",level:"Level ",pts:"points",to_next:n=>n+" points to the next level",maxlvl:"Top level!",lvup:"Level up! ",badges:"Achievements",gen_title:"Create a new itinerary",f_region:"Region",f_days:"Days",f_interests:"Interests",f_pace:"Pace",btn_gen:"Generate itinerary with AI (+30 🍯)",ai_note:"Your itinerary starts from a curated list of places. Once created, you can ask the AI for changes and edit, reorder or delete it. If you ask for something (e.g. a café), the AI picks registered businesses, with paid plans first and marked as sponsored. Check opening hours before you go.",few:"This region has few places for these interests, so the itinerary is shorter.",dayn:n=>"Day "+n,checkin:"Check in (+20 🍯)",visited:"✓ Visited",my_trips:"My itineraries",no_trips:"You haven't created any itineraries yet.",logout:"Log out",find_biz:"Find businesses",days_n:n=>n+(n===1?" day":" days"),day_bonus:"Day complete! +50 🍯",new_badge:"New achievement: ",trip_for:"Itinerary",lv:["Rookie","Explorer","Traveler","Japan Master"],bn:["First itinerary","3 itineraries","5 check-ins","Full day"],regions:{tokyo:"Tokyo",kansai:"Kyoto & Osaka (Kansai)",hokkaido:"Hokkaido (Sapporo)",chubu:"Nagoya & Chubu",fuji:"Mount Fuji",yokohama:"Yokohama & Kamakura",hiroshima:"Hiroshima & Miyajima",fukuoka:"Fukuoka (Kyushu)",okinawa:"Okinawa"},ints:{food:"Food",culture:"Culture & temples",nature:"Nature",anime:"Anime & pop culture",shopping:"Shopping",onsen:"Onsen"},paces:{relaxed:"Relaxed",normal:"Moderate",intense:"Packed"},other:"Other country"},
+ja:{back:"← ホーム",h1:"AIで作る日本旅行プラン",sub:"登録してプランを作り、ハチミツポイント🍯を貯めよう",su_title:"アカウント作成",li_title:"ログイン",f_name:"氏名",f_email:"メールアドレス",f_phone:"電話番号（任意）",f_country:"国",pick:"選択してください…",f_birth:"生年月日",age_lbl:"年齢：",consent:"プライバシーポリシーと、プラン作成のためのデータ利用に同意します。",btn_signup:"登録して50🍯をもらう",have_acc:"アカウントをお持ちの方",no_acc:"アカウントを作成",btn_login:"ログイン",login_err:"この端末には、そのメールアドレスのアカウントがありません。",e_name:"氏名を入力してください。",e_email:"メールアドレスが無効です。",e_country:"国を選択してください。",e_birth:"生年月日を入力してください。",e_age:"ご登録は18歳以上の方に限ります。",e_consent:"続けるには同意が必要です。",demo:"データはアカウントとプランの作成にのみ使用します。フッターのプライバシーポリシーをご確認ください。",hello:"こんにちは、",level:"レベル ",pts:"ポイント",to_next:n=>"次のレベルまであと"+n+"ポイント",maxlvl:"最高レベル！",lvup:"レベルアップ！",badges:"実績",gen_title:"新しいプランを作る",f_region:"地域",f_days:"日数",f_interests:"興味",f_pace:"ペース",btn_gen:"AIでプランを作る（+30🍯）",ai_note:"プランは厳選した場所リストから作成されます。作成後はAIに修正を頼んだり、編集・並べ替え・削除ができます。カフェなどをリクエストすると、登録企業から選ばれ、有料プランが優先され広告と表示されます。訪問前に営業時間をご確認ください。",few:"この地域には、選んだ興味に合う場所が少ないため、プランが短くなりました。",dayn:n=>n+"日目",checkin:"チェックイン（+20🍯）",visited:"✓ 訪問済み",my_trips:"マイプラン",no_trips:"まだプランがありません。",logout:"ログアウト",find_biz:"企業を探す",days_n:n=>n+"日間",day_bonus:"1日達成！ +50🍯",new_badge:"新しい実績：",trip_for:"プラン",lv:["ビギナー","エクスプローラー","トラベラー","日本マスター"],bn:["初めてのプラン","3つのプラン","5回チェックイン","1日完了"],regions:{tokyo:"東京",kansai:"京都・大阪（関西）",hokkaido:"北海道（札幌）",chubu:"名古屋・中部",fuji:"富士山",yokohama:"横浜・鎌倉",hiroshima:"広島・宮島",fukuoka:"福岡（九州）",okinawa:"沖縄"},ints:{food:"グルメ",culture:"文化・寺社",nature:"自然",anime:"アニメ・ポップカルチャー",shopping:"ショッピング",onsen:"温泉"},paces:{relaxed:"ゆったり",normal:"ふつう",intense:"ぎっしり"},other:"その他の国"},
+zh:{back:"← 首页",h1:"AI 日本行程规划",sub:"注册、生成行程并赚取蜂蜜积分 🍯",su_title:"创建账户",li_title:"登录",f_name:"姓名",f_email:"邮箱",f_phone:"电话（选填）",f_country:"国家/地区",pick:"请选择…",f_birth:"出生日期",age_lbl:"年龄：",consent:"我同意隐私政策，并同意使用我的数据来生成行程。",btn_signup:"创建账户并获得 50 🍯",have_acc:"我已有账户",no_acc:"创建账户",btn_login:"登录",login_err:"此设备上没有该邮箱对应的账户。",e_name:"请填写姓名。",e_email:"邮箱无效。",e_country:"请选择国家/地区。",e_birth:"请填写出生日期。",e_age:"仅限 18 岁及以上人士注册。",e_consent:"需要同意才能继续。",demo:"我们仅将您的数据用于创建账户和行程。请查看页脚中的隐私政策。",hello:"你好，",level:"等级 ",pts:"积分",to_next:n=>"距离下一等级还差 "+n+" 积分",maxlvl:"已达最高等级！",lvup:"升级了！",badges:"成就",gen_title:"创建新行程",f_region:"地区",f_days:"天数",f_interests:"兴趣",f_pace:"节奏",btn_gen:"用 AI 生成行程（+30 🍯）",ai_note:"行程基于精选地点列表生成。创建后，您可以请 AI 调整，也可以编辑、重新排序或删除。如果您提出需求（例如咖啡馆），AI 会从已登记商家中挑选，付费套餐优先并标注为广告。出发前请确认营业时间。",few:"该地区符合这些兴趣的地点较少，所以行程较短。",dayn:n=>"第"+n+"天",checkin:"打卡（+20 🍯）",visited:"✓ 已到访",my_trips:"我的行程",no_trips:"您还没有创建行程。",logout:"退出",find_biz:"查找商家",days_n:n=>n+" 天",day_bonus:"完成一天！+50 🍯",new_badge:"新成就：",trip_for:"行程",lv:["新手","探索者","旅行者","日本达人"],bn:["第一个行程","3 个行程","5 次打卡","完整一天"],regions:{tokyo:"东京",kansai:"京都与大阪（关西）",hokkaido:"北海道（札幌）",chubu:"名古屋与中部",fuji:"富士山",yokohama:"横滨与镰仓",hiroshima:"广岛与宫岛",fukuoka:"福冈（九州）",okinawa:"冲绳"},ints:{food:"美食",culture:"文化与寺庙",nature:"自然",anime:"动漫与流行文化",shopping:"购物",onsen:"温泉"},paces:{relaxed:"轻松",normal:"适中",intense:"紧凑"},other:"其他国家/地区"}
+};
+
+Object.assign(T.pt,{f_ask:"Peça algo à IA (opcional)",ph_ask:"Ex.: uma cafeteria, restaurante brasileiro",partner:"🐝 Parceiro Hachi Find",sponsored:"Patrocinado",view_co:"Ver empresa",no_partner:(c,r)=>"Ainda não há "+c.toLowerCase()+" cadastrado(a) em "+r+". ",invite:"Indique uma empresa",ai_note:"O roteiro parte de uma lista curada de lugares. Depois de criado, você pode pedir ajustes à IA e editar, reordenar ou apagar. Se pedir algo (ex.: cafeteria), a IA escolhe empresas cadastradas, com os planos pagos primeiro e sinalizados como patrocinados. Confira os horários de funcionamento antes de ir."});
+Object.assign(T.en,{f_ask:"Ask the AI for something (optional)",ph_ask:"E.g. a café, a Brazilian restaurant",partner:"🐝 Hachi Find partner",sponsored:"Sponsored",view_co:"View business",no_partner:(c,r)=>"No "+c.toLowerCase()+" is registered in "+r+" yet. ",invite:"Suggest a business",ai_note:"Your itinerary starts from a curated list of places. Once created, you can ask the AI for changes and edit, reorder or delete it. If you ask for something (e.g. a café), the AI picks registered businesses, with paid plans first and marked as sponsored. Check opening hours before you go."});
+Object.assign(T.ja,{f_ask:"AIにリクエスト（任意）",ph_ask:"例：カフェ、ブラジル料理のレストラン",partner:"🐝 Hachi Findパートナー",sponsored:"広告",view_co:"企業を見る",no_partner:(c,r)=>r+"には、まだ"+c+"の登録がありません。",invite:"企業を紹介する",ai_note:"プランは厳選した場所リストから作成されます。作成後はAIに修正を頼んだり、編集・並べ替え・削除ができます。カフェなどをリクエストすると、登録企業から選ばれ、有料プランが優先され広告と表示されます。訪問前に営業時間をご確認ください。"});
+Object.assign(T.zh,{f_ask:"向 AI 提出需求（选填）",ph_ask:"例如：一家咖啡馆、巴西餐厅",partner:"🐝 Hachi Find 合作商家",sponsored:"广告",view_co:"查看商家",no_partner:(c,r)=>r+"目前还没有登记的"+c+"。",invite:"推荐商家",ai_note:"行程基于精选地点列表生成。创建后，您可以请 AI 调整，也可以编辑、重新排序或删除。如果您提出需求（例如咖啡馆），AI 会从已登记商家中挑选，付费套餐优先并标注为广告。出发前请确认营业时间。"});
+T.es=Object.assign({},T.en,{back:"← Inicio",h1:"Itinerarios con IA para Japón",sub:"Crea tu cuenta, genera itinerarios y gana puntos de miel 🍯",su_title:"Crear cuenta",li_title:"Iniciar sesión",f_name:"Nombre completo",f_email:"Correo electrónico",f_phone:"Teléfono (opcional)",f_country:"País",pick:"Elige…",f_birth:"Fecha de nacimiento",age_lbl:"Edad: ",consent:"Acepto la política de privacidad y el uso de mis datos para crear itinerarios.",btn_signup:"Crear cuenta y ganar 50 🍯",have_acc:"Ya tengo cuenta",no_acc:"Crear una cuenta",btn_login:"Entrar",login_err:"No encontré una cuenta con ese correo en este dispositivo.",e_name:"Escribe tu nombre completo.",e_email:"Correo no válido.",e_country:"Elige el país.",e_birth:"Indica la fecha de nacimiento.",e_age:"El registro es para mayores de 18 años.",e_consent:"Debes aceptar para continuar.",demo:"Usamos tus datos solo para crear tu cuenta y tu itinerario. Consulta la Política de Privacidad en el pie de página.",hello:"Hola, ",level:"Nivel ",pts:"puntos",to_next:n=>"Faltan "+n+" puntos para el siguiente nivel",maxlvl:"¡Nivel máximo!",lvup:"¡Subiste de nivel! ",badges:"Logros",gen_title:"Crear un nuevo itinerario",f_region:"Región",f_days:"Días",f_interests:"Intereses",f_pace:"Ritmo",btn_gen:"Generar itinerario con IA (+30 🍯)",few:"Esta región tiene pocos lugares para esos intereses, así que el itinerario quedó más corto.",dayn:n=>"Día "+n,checkin:"Check-in (+20 🍯)",visited:"✓ Visitado",my_trips:"Mis itinerarios",no_trips:"Aún no has creado itinerarios.",logout:"Salir",find_biz:"Buscar empresas",days_n:n=>n+(n===1?" día":" días"),day_bonus:"¡Día completo! +50 🍯",new_badge:"Nuevo logro: ",trip_for:"Itinerario",lv:["Novato","Explorador","Viajero","Maestro de Japón"],bn:["Primer itinerario","3 itinerarios","5 check-ins","Día completo"],regions:{tokyo:"Tokio",kansai:"Kioto y Osaka (Kansai)",hokkaido:"Hokkaido (Sapporo)",chubu:"Nagoya y Chubu",fuji:"Monte Fuji",yokohama:"Yokohama y Kamakura",hiroshima:"Hiroshima y Miyajima",fukuoka:"Fukuoka (Kyushu)",okinawa:"Okinawa"},ints:{food:"Gastronomía",culture:"Cultura y templos",nature:"Naturaleza",anime:"Anime y cultura pop",shopping:"Compras",onsen:"Onsen"},paces:{relaxed:"Tranquilo",normal:"Moderado",intense:"Intenso"},other:"Otro país",f_ask:"Pídele algo a la IA (opcional)",ph_ask:"Ej.: una cafetería, restaurante brasileño",partner:"🐝 Socio de Hachi Find",sponsored:"Patrocinado",view_co:"Ver empresa",no_partner:(c,r)=>"Aún no hay "+c.toLowerCase()+" registrada en "+r+". ",invite:"Recomienda una empresa",ai_note:"El itinerario parte de una lista curada de lugares. Una vez creado, puedes pedir cambios a la IA y editarlo, reordenarlo o borrarlo. Si pides algo (ej.: una cafetería), la IA elige empresas registradas, con los planes de pago primero y marcados como patrocinados. Revisa los horarios antes de ir."});
+Object.assign(T.pt,{"f_pass": "Senha", "pass_hint": "Mínimo de 8 caracteres.", "e_pass": "A senha precisa ter pelo menos 8 caracteres.", "e_exists": "Este e-mail já tem conta. Toque em “Já tenho conta” para entrar.", "e_net": "Sem conexão com o servidor. Tente de novo em instantes.", "e_rate": "Muitas tentativas. Espere alguns minutos e tente de novo.", "e_confirm": "Enviamos um e-mail para confirmar a sua conta. Abra o link e depois entre.", "forgot": "Esqueci a senha", "forgot_title": "Recuperar senha", "forgot_btn": "Enviar link", "forgot_sent": "Se este e-mail tiver uma conta, enviamos um link para criar uma nova senha.", "rs_title": "Criar nova senha", "rs_btn": "Salvar nova senha", "rs_ok": "Senha alterada! Entre com a nova senha.", "back_login": "← Voltar para entrar", "login_err": "E-mail ou senha incorretos.", "demo": "Seus dados ficam protegidos na sua conta Hachi Find."});
+Object.assign(T.en,{"f_pass": "Password", "pass_hint": "At least 8 characters.", "e_pass": "The password needs at least 8 characters.", "e_exists": "This email already has an account. Tap “I already have an account” to log in.", "e_net": "Could not reach the server. Try again in a moment.", "e_rate": "Too many attempts. Wait a few minutes and try again.", "e_confirm": "We sent you an email to confirm your account. Open the link, then log in.", "forgot": "Forgot password", "forgot_title": "Reset password", "forgot_btn": "Send link", "forgot_sent": "If this email has an account, we sent a link to create a new password.", "rs_title": "Create a new password", "rs_btn": "Save new password", "rs_ok": "Password changed! Log in with your new password.", "back_login": "← Back to log in", "login_err": "Wrong email or password.", "demo": "Your data is protected in your Hachi Find account."});
+Object.assign(T.ja,{"f_pass": "パスワード", "pass_hint": "8文字以上。", "e_pass": "パスワードは8文字以上にしてください。", "e_exists": "このメールアドレスは登録済みです。「アカウントをお持ちの方」からログインしてください。", "e_net": "サーバーに接続できません。しばらくしてからもう一度お試しください。", "e_rate": "試行回数が多すぎます。数分待ってからお試しください。", "e_confirm": "アカウント確認のメールを送りました。リンクを開いてからログインしてください。", "forgot": "パスワードを忘れた", "forgot_title": "パスワードの再設定", "forgot_btn": "リンクを送る", "forgot_sent": "このメールアドレスのアカウントがある場合、新しいパスワードを作成するリンクを送りました。", "rs_title": "新しいパスワードを作成", "rs_btn": "新しいパスワードを保存", "rs_ok": "パスワードを変更しました。新しいパスワードでログインしてください。", "back_login": "← ログインに戻る", "login_err": "メールアドレスまたはパスワードが違います。", "demo": "データはHachi Findのアカウントで保護されます。"});
+Object.assign(T.zh,{"f_pass": "密码", "pass_hint": "至少 8 个字符。", "e_pass": "密码至少需要 8 个字符。", "e_exists": "该邮箱已有账号，请点击“已有账号”登录。", "e_net": "无法连接服务器，请稍后再试。", "e_rate": "尝试次数过多，请等几分钟再试。", "e_confirm": "我们已发送确认邮件，请打开链接后再登录。", "forgot": "忘记密码", "forgot_title": "重置密码", "forgot_btn": "发送链接", "forgot_sent": "如果该邮箱已有账号，我们已发送创建新密码的链接。", "rs_title": "创建新密码", "rs_btn": "保存新密码", "rs_ok": "密码已修改！请用新密码登录。", "back_login": "← 返回登录", "login_err": "邮箱或密码错误。", "demo": "您的数据受 Hachi Find 账号保护。"});
+Object.assign(T.es,{"f_pass": "Contraseña", "pass_hint": "Mínimo 8 caracteres.", "e_pass": "La contraseña necesita al menos 8 caracteres.", "e_exists": "Este correo ya tiene cuenta. Toca “Ya tengo cuenta” para entrar.", "e_net": "No se pudo conectar con el servidor. Inténtalo de nuevo en un momento.", "e_rate": "Demasiados intentos. Espera unos minutos e inténtalo de nuevo.", "e_confirm": "Te enviamos un correo para confirmar tu cuenta. Abre el enlace y luego entra.", "forgot": "Olvidé mi contraseña", "forgot_title": "Recuperar contraseña", "forgot_btn": "Enviar enlace", "forgot_sent": "Si este correo tiene cuenta, enviamos un enlace para crear una nueva contraseña.", "rs_title": "Crear nueva contraseña", "rs_btn": "Guardar nueva contraseña", "rs_ok": "¡Contraseña cambiada! Entra con la nueva contraseña.", "back_login": "← Volver a entrar", "login_err": "Correo o contraseña incorrectos.", "demo": "Tus datos están protegidos en tu cuenta Hachi Find."});
+const COUNTRIES=["BR","JP","US","PT","CN","TW","HK","KR","GB","CA","AU","ES","DE","FR","IT","AR","MX","PE","PH","VN","TH","SG","IN","ID"];
+const $=id=>document.getElementById(id);
+let lang=pickLang(Object.keys(T)),user=lsGet("hf-user",null),sel=new Set(),current=null,rsToken=null;
+const t=()=>T[lang];
+const logged=()=>{const s=sbSess();return !!(user&&s&&s.email===user.email)};
+let svT;
+const save=()=>{lsSet("hf-user",user);clearTimeout(svT);svT=setTimeout(()=>{if(user&&sbSess())sbSaveProfile(user)},400)};
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&user&&sbSess()){clearTimeout(svT);sbSaveProfile(user)}});
+function userFromProfile(p,email,local){
+  const g=p.game||{},lg=local&&local.email===email?local:null;
+  let game={points:+g.points||0,badges:Array.isArray(g.badges)?g.badges:[],trips:Array.isArray(g.trips)?g.trips:[],checkins:+g.checkins||0,streak:+g.streak||0,last:typeof g.last==="string"?g.last:"",mis:g.mis&&typeof g.mis==="object"?g.mis:null,visited:g.visited&&typeof g.visited==="object"?g.visited:{},stamps:Array.isArray(g.stamps)?g.stamps:[]},mig=false;
+  if(!game.points&&!game.trips.length&&lg&&(lg.points||(lg.trips&&lg.trips.length))){game={points:lg.points||0,badges:lg.badges||[],trips:lg.trips||[],checkins:lg.checkins||0,streak:lg.streak||0,last:lg.last||"",mis:lg.mis||null,visited:lg.visited||{},stamps:lg.stamps||[]};mig=true}
+  return {u:Object.assign({name:p.name||email.split("@")[0],email,phone:p.phone||"",country:p.country||"",birth:p.birth||""},game),mig};
+}
+async function hydrate(){
+  const s=sbSess();
+  if(!s){return}
+  const local=lsGet("hf-user",null),p=await sbGetProfile();
+  if(p){const r=userFromProfile(p,s.email,local);user=r.u;lsSet("hf-user",user);if(r.mig)save()}
+  else if(local&&local.email===s.email){user=local}
+  else{user={name:s.email.split("@")[0],email:s.email,phone:"",country:"",birth:"",points:0,badges:[],trips:[],checkins:0,streak:0,last:"",visited:{},stamps:[]};lsSet("hf-user",user);sbCreateProfile(user)}
+}
+function showBox(id){["signupBox","loginBox","forgotBox","rsBox"].forEach(b=>$(b).hidden=b!==id)}
+function ageOf(b){if(!b)return null;const d=new Date(b+"T00:00:00");if(isNaN(d))return null;const n=new Date();let a=n.getFullYear()-d.getFullYear();const m=n.getMonth()-d.getMonth();if(m<0||(m===0&&n.getDate()<d.getDate()))a--;return a}
+/* ---------- preencher selects e textos ---------- */
+function fillSelects(){
+  const cs=$("s-country").value||"";
+  const names=(()=>{try{return new Intl.DisplayNames([HTML_LANG[lang]],{type:"region"})}catch(e){return null}})();
+  const opts=COUNTRIES.map(c=>[c,names?names.of(c):c]).sort((a,b)=>a[1].localeCompare(b[1],HTML_LANG[lang]));
+  $("s-country").innerHTML='<option value="">'+t().pick+'</option>'+opts.map(o=>'<option value="'+o[0]+'">'+esc(o[1])+'</option>').join("")+'<option value="OTHER">'+t().other+'</option>';
+  $("s-country").value=cs;
+}
+function showAge(){const a=ageOf($("s-birth").value);$("ageShow").textContent=a===null||a<0||a>120?"":t().age_lbl+a}
+
+function render(){
+  const on=logged();
+  $("authView").hidden=on;$("dashView").hidden=!on;
+  if(on)renderDash();
+}
+function applyLang(){
+  markLang(lang);
+  document.querySelectorAll("[data-i18n]").forEach(e=>{const v=t()[e.dataset.i18n];if(typeof v==="string")e.textContent=v});
+  document.title="Hachi Find · "+t().h1;
+  fillSelects();showAge();render();
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-lang]");if(!b)return;lang=b.dataset.lang;saveLang(lang);applyLang()});
+
+/* ---------- cadastro e login ---------- */
+$("s-birth").max=new Date().toISOString().slice(0,10);
+$("s-birth").addEventListener("input",showAge);
+$("toLogin").addEventListener("click",()=>showBox("loginBox"));
+$("toSignup").addEventListener("click",()=>showBox("signupBox"));
+$("toForgot").addEventListener("click",()=>{$("fMsg").hidden=true;$("fErr").hidden=true;$("f-email").value=$("l-email").value;showBox("forgotBox")});
+$("fBack").addEventListener("click",()=>showBox("loginBox"));
+const errKey=c=>c==="exists"?"e_exists":c==="weak"?"e_pass":c==="rate"?"e_rate":c==="invalid"?"login_err":c==="confirm"?"e_confirm":"e_net";
+$("forgotForm").addEventListener("submit",async e=>{
+  e.preventDefault();$("fMsg").hidden=true;$("fErr").hidden=true;
+  const em=$("f-email").value.trim().toLowerCase();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){$("fErr").textContent=t().e_email;$("fErr").hidden=false;return}
+  const ok=await sbRecover(em);
+  if(ok){$("fMsg").textContent=t().forgot_sent;$("fMsg").hidden=false}else{$("fErr").textContent=t().e_net;$("fErr").hidden=false}
+});
+$("resetForm").addEventListener("submit",async e=>{
+  e.preventDefault();$("rsErr").hidden=true;
+  const pw=$("r-pass").value;
+  if(pw.length<8){$("rsErr").textContent=t().e_pass;$("rsErr").hidden=false;return}
+  const r=await sbSetPassword(rsToken,pw);
+  if(!r.ok){$("rsErr").textContent=t()[errKey(r.err)];$("rsErr").hidden=false;return}
+  rsToken=null;$("r-pass").value="";showBox("loginBox");$("liOk").textContent=t().rs_ok;$("liOk").hidden=false;
+});
+$("signupForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const name=$("s-name").value.trim(),email=$("s-email").value.trim().toLowerCase(),pass=$("s-pass").value,phone=$("s-phone").value.trim(),country=$("s-country").value,birth=$("s-birth").value;
+  const fail=m=>{$("suErr").textContent=t()[m];$("suErr").hidden=false};
+  $("suErr").hidden=true;
+  if(name.length<2)return fail("e_name");
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return fail("e_email");
+  if(pass.length<8)return fail("e_pass");
+  if(!country)return fail("e_country");
+  const a=ageOf(birth);
+  if(a===null||a<0||a>120)return fail("e_birth");
+  if(a<18)return fail("e_age");
+  if(!$("s-consent").checked)return fail("e_consent");
+  const btn=$("signupForm").querySelector("button[type=submit]");btn.disabled=true;
+  const r=await sbSignUp(email,pass,{name,phone,country,birth});
+  btn.disabled=false;
+  if(!r.ok)return fail(errKey(r.err));
+  $("s-pass").value="";
+  if(!r.session){showBox("loginBox");$("l-email").value=email;$("liOk").textContent=t().e_confirm;$("liOk").hidden=false;return}
+  user={name,email,phone,country,birth,points:0,badges:[],trips:[],checkins:0,streak:0,last:"",visited:{},stamps:[]};
+  save();
+  render();award(50);
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+$("loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();$("liErr").hidden=true;$("liOk").hidden=true;
+  const email=$("l-email").value.trim().toLowerCase(),pass=$("l-pass").value;
+  const fail=k=>{$("liErr").textContent=t()[k];$("liErr").hidden=false};
+  if(!email||!pass)return fail("login_err");
+  const btn=$("loginForm").querySelector("button[type=submit]");btn.disabled=true;
+  const r=await sbSignIn(email,pass);
+  if(!r.ok){btn.disabled=false;return fail(errKey(r.err))}
+  await hydrate();btn.disabled=false;$("l-pass").value="";
+  render();
+});
+$("logout").addEventListener("click",async()=>{if(user&&sbSess())await sbSaveProfile(user);await sbSignOut();current=null;render();window.scrollTo({top:0})});
+
+initChrome();sbLoadCompanies();
+{const h=location.hash;if(/type=recovery/.test(h)){const m=/access_token=([^&]+)/.exec(h);if(m){rsToken=decodeURIComponent(m[1]);try{history.replaceState(null,"",location.pathname)}catch(e){}}}}
+{const h2=location.hash,mi=/i=(\w+)/.exec(h2),mr=/r=(\w+)/.exec(h2);if(mi&&T.en.ints[mi[1]])B.ints.add(mi[1]);if(mr&&RG[mr[1]])B.regs.add(mr[1])}
+applyLang();
+if(rsToken){$("authView").hidden=false;$("dashView").hidden=true;showBox("rsBox")}else if(sbSess())hydrate().then(()=>render());
+else if(location.hash==="#login")showBox("loginBox");
+
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

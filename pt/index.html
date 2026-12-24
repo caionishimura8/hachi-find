@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/">
+<title>Hachi Find — Empresas e serviços no Japão no seu idioma</title>
+<meta name="description" content="Encontre empresas no Japão e envie mensagem no seu idioma. A IA traduz e faz a ponte com a empresa.">
+<link rel="canonical" href="https://hachifind.com/pt/">
+<link rel="alternate" hreflang="pt" href="https://hachifind.com/pt/">
+<link rel="alternate" hreflang="en" href="https://hachifind.com/en/">
+<link rel="alternate" hreflang="ja" href="https://hachifind.com/ja/">
+<link rel="alternate" hreflang="zh" href="https://hachifind.com/zh/">
+<link rel="alternate" hreflang="es" href="https://hachifind.com/es/">
+<link rel="alternate" hreflang="x-default" href="https://hachifind.com/">
+<meta property="og:site_name" content="Hachi Find"><meta property="og:type" content="website"><meta property="og:title" content="Hachi Find — Empresas e serviços no Japão no seu idioma"><meta property="og:description" content="Encontre empresas no Japão e envie mensagem no seu idioma. A IA traduz e faz a ponte com a empresa."><meta property="og:url" content="https://hachifind.com/pt/"><meta property="og:image" content="https://hachifind.com/og-image.png"><meta name="twitter:card" content="summary_large_image">
+
+
+
+<meta name="claude:search" content="Hachi Find, plataforma de empresas e serviços no Japão em português, inglês, japonês, chinês e espanhol. Página inicial responsiva com busca, banner em carrossel de anúncios, categorias de serviços e produtos em ícones coloridos, mapa do Japão por regiões e províncias, lista de empresas com planos de anúncio, contador de visitas e link para roteiros com IA e cadastro de empresas. Visual branco com azul-marinho e amarelo.">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="shared.css">
+<style>
+.hero{position:relative;overflow:hidden;padding:26px 0 14px;background:radial-gradient(circle at 88% 8%,#ffe68a 0,rgba(255,230,138,0) 42%),linear-gradient(180deg,#fff3c4 0,#fffaf0 70%,#fff 100%)}
+.hero::before{content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98' viewBox='0 0 56 98'%3E%3Cpath d='M28 2l26 15v30L28 62 2 47V17zM28 64l26 15v30' fill='none' stroke='%23f4b400' stroke-opacity='.25' stroke-width='1.5'/%3E%3C/svg%3E");-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);mask-image:linear-gradient(180deg,#000,transparent 85%)}
+.herogrid{position:relative}
+.htext{position:relative}
+.mascot{position:absolute;right:-4px;top:-6px;width:92px;filter:drop-shadow(0 8px 10px rgba(13,20,38,.18));animation:floaty 3.4s ease-in-out infinite;pointer-events:none}
+@keyframes floaty{50%{transform:translateY(-7px) rotate(2deg)}}
+.hero h1{padding-right:92px}
+.hero p.sub{padding-right:20px}
+.chipsrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chipsrow span{background:#fff;border:1px solid #f0dca0;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:700;box-shadow:0 2px 6px rgba(244,180,0,.15)}
+.herogrid{display:grid;gap:20px}
+.hero h1{font-size:27px;font-weight:800}
+.hero p.sub{color:var(--muted);margin:8px 0 16px}
+.search{display:grid;gap:10px;background:#fff;border:1px solid #f0dca0;border-radius:20px;padding:10px;box-shadow:0 12px 28px rgba(13,20,38,.10)}
+.search input{width:100%;border:0;background:#f6f7fb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%235d6578' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") no-repeat 14px center;border-radius:14px;padding:12px 12px 12px 44px;min-height:50px}
+.search .btn{border-radius:14px;box-shadow:0 6px 14px rgba(244,180,0,.4)}
+
+/* carrossel de anúncios */
+.car{position:relative;border-radius:18px;overflow:hidden;background:var(--ink);touch-action:pan-y}
+.track{display:flex;transition:transform .45s ease}
+.sl{flex:0 0 100%;min-height:172px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 18px 34px;color:#fff;cursor:pointer;background:linear-gradient(110deg,#0d1426 42%,var(--c) 150%)}
+.sl .st{min-width:0;display:grid;gap:5px;justify-items:start}
+.sl.sbn{position:relative;padding:0;display:block;min-height:0;aspect-ratio:16/9;background:#0d1426;overflow:hidden}
+.sl.sbn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sl.sbn .adtag{position:absolute;left:10px;top:10px;z-index:1}
+.sl.sbn .btn{position:absolute;right:8px;top:8px;bottom:auto;z-index:1;margin:0;min-height:32px;padding:5px 11px;font-size:13px;box-shadow:0 2px 8px #0006}
+.sl h3{font-size:20px;color:#fff}
+.sl p{margin:0;color:#d7dcea;font-size:14px}
+.sl .btn{min-height:38px;padding:7px 14px;margin-top:4px}
+.sl .sem{font-size:68px;line-height:1;flex:0 0 auto;filter:drop-shadow(0 4px 8px rgba(0,0,0,.3))}
+.adtag{font-size:11px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;background:rgba(255,255,255,.16);border-radius:6px;padding:2px 8px;color:#ffd54a}
+.dots{position:absolute;left:0;right:0;bottom:10px;display:flex;gap:7px;justify-content:center}
+.dots button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.4);cursor:pointer}
+.dots button[aria-current="true"]{background:#ffd54a;width:22px;border-radius:6px}
+.arr{display:none;position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#0d1426;font-size:20px;font-weight:800;cursor:pointer}
+.arr.l{left:10px}.arr.r{right:10px}
+
+/* categorias em ícones */
+.sec{padding:18px 0 6px}
+.sec h2{font-size:21px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.sec h2::before,.res-head h2::before,.how h2::before{content:"";width:6px;height:22px;border-radius:4px;background:linear-gradient(180deg,#f4b400,#ff7b54);display:block}
+.res-head h2,.how h2{display:flex;align-items:center;gap:10px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 8px;margin-bottom:14px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:7px;border:1px solid #eef0f5;background:#fff;border-radius:18px;cursor:pointer;padding:10px 4px 8px;min-width:0;box-shadow:0 3px 10px rgba(13,20,38,.05);transition:transform .15s,box-shadow .15s}
+.tile:hover{transform:translateY(-3px);box-shadow:0 10px 20px rgba(13,20,38,.12)}
+.ti{width:100%;max-width:64px;aspect-ratio:1;border-radius:20px;display:grid;place-items:center;font-size:30px;background:var(--c);background:linear-gradient(145deg,var(--c),color-mix(in srgb,var(--c) 72%,#000));box-shadow:0 5px 12px color-mix(in srgb,var(--c) 40%,transparent);transition:transform .15s}
+.tile:active .ti{transform:scale(.93)}
+.tile span.lb{font-size:11.5px;font-weight:700;line-height:1.2;text-align:center;overflow-wrap:break-word;hyphens:auto;max-width:100%}
+.tile[aria-pressed="true"]{border-color:var(--ink);background:#fff8e0}
+.tile[aria-pressed="true"] .lb{text-decoration:underline;text-decoration-color:var(--honey);text-decoration-thickness:3px}
+
+/* mapa */
+.mapbox{display:grid;gap:14px}
+.mapwrap{background:linear-gradient(180deg,#dff2ff,#eef8ff);box-shadow:inset 0 0 0 1px #cfe6f6;border-radius:24px;padding:10px;max-width:440px;width:100%;margin:0 auto}
+.mapwrap svg{display:block;width:100%;height:auto}
+.rg{cursor:pointer;outline:none}
+.rg path,.rg rect{stroke:#fff;stroke-width:1.6;stroke-linejoin:round;transition:filter .15s,opacity .15s}
+.rg:hover path,.rg:focus-visible path{filter:brightness(1.08)}
+.rg.sel path,.rg.sel rect{stroke:#0d1426;stroke-width:2.6}
+.rg:focus-visible path{stroke:#0d1426;stroke-width:2.6}
+.has-sel .rg:not(.sel){opacity:.55}
+.mlbl{font-size:10.5px;font-weight:800;fill:#0d1426;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:#fff;stroke-width:2.6px;stroke-linejoin:round}
+.rlist{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.rpill{display:flex;gap:7px;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px;font-weight:700;font-size:14px;cursor:pointer}
+.rpill i{width:12px;height:12px;border-radius:50%;background:var(--c);display:block}
+.rpill[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.panel h3{font-size:18px;display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.panel h3 i{width:14px;height:14px;border-radius:50%;background:var(--c);display:block}
+.panel .hint{margin:0 0 10px;font-size:14px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pf{display:flex;gap:7px;align-items:center;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 12px;font-weight:700;cursor:pointer;min-height:42px}
+.pf b{font-size:12px;background:var(--line);border-radius:999px;padding:1px 8px;min-width:22px;text-align:center}
+.pf b.has{background:var(--honey)}
+.pf[aria-pressed="true"]{background:#fff1bf;border-color:var(--honey);box-shadow:inset 0 0 0 1px var(--honey)}
+.pf.all{background:transparent}
+.mapnote{font-size:12px;color:var(--muted);margin-top:10px}
+
+/* resultados */
+.res{padding:20px 0;scroll-margin-top:68px}
+.catban{display:flex;align-items:center;gap:12px;border-radius:16px;padding:12px 16px;margin-bottom:14px;color:#fff;background:linear-gradient(110deg,#0d1426 40%,var(--c) 160%)}
+.catban .ti{width:48px;height:48px;border-radius:14px;font-size:26px;flex:0 0 auto}
+.catban h2{font-size:21px;color:#fff}
+.catban small{color:#d7dcea;display:block}
+.res-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px}
+.res-head h2{font-size:21px}
+.count{color:var(--muted);font-size:14px}
+.afil{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.afil button{display:flex;gap:6px;align-items:center;border:0;background:var(--ink);color:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer}
+.afil button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.list{display:grid;gap:12px}
+.card{cursor:pointer;margin:0;border-radius:18px;box-shadow:0 4px 14px rgba(13,20,38,.05);transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(13,20,38,.12)}
+.card h3{font-size:17px}
+.meta{color:var(--muted);font-size:14px;margin:4px 0 8px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}
+.tag.ch{background:#fff1bf;color:#0d1426}
+.empty{color:var(--muted);padding:20px 0;text-align:center}
+.ch{display:flex;gap:12px;align-items:center;margin-bottom:6px}
+.ch .meta{margin:2px 0 0}
+.logoimg{width:52px;height:52px;border-radius:12px;object-fit:cover;flex:0 0 auto;background:var(--line)}
+.ini{display:grid;place-items:center;font-weight:800;font-size:22px;background:var(--honey);color:#0d1426}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.links a{font-size:13px;font-weight:700;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.cover{width:100%;height:150px;object-fit:cover;border-radius:12px;margin-bottom:10px;display:block}
+.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px 16px;padding:0 16px;-webkit-overflow-scrolling:touch}
+.gal img{flex:0 0 82%;max-width:520px;height:230px;object-fit:cover;border-radius:16px;scroll-snap-align:center;background:var(--line)}
+.gal img:only-child{flex-basis:100%}
+.addr{font-weight:700;margin-bottom:10px}
+.gmap{width:100%;height:240px;border:0;border-radius:12px;background:var(--line);display:block}
+.stats{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.stv{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:14px}
+.likebtn{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 15px;font-size:15px;font-weight:700;cursor:pointer;min-height:38px}
+.likebtn.on{background:#ffe3ea;border-color:#ff8fa8}
+.cform{display:grid;gap:8px;margin-bottom:12px}
+.cform textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px;font:inherit;resize:vertical;min-height:64px;background:var(--card);color:var(--ink)}
+.cmt{border-top:1px solid var(--line);padding:10px 0}
+.cmt p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.ch1{display:flex;gap:8px;align-items:center}
+.ch1 small{color:var(--muted)}
+.cdel{margin-left:auto;border:0;background:none;color:var(--muted);cursor:pointer;font-size:16px;padding:4px 8px}
+.nocmt{color:var(--muted);margin:6px 0 0}
+.skel{height:44px;border-radius:12px;background:linear-gradient(90deg,var(--line),#fff,var(--line));background-size:200% 100%;animation:skl 1.2s infinite}
+@keyframes skl{to{background-position:-200% 0}}
+.fsec .flags{margin:0}
+.galrow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;-webkit-overflow-scrolling:touch}
+.galrow img{flex:0 0 62%;max-width:300px;aspect-ratio:3/4;object-fit:cover;border-radius:18px;scroll-snap-align:start;background:var(--line);box-shadow:0 8px 20px rgba(13,20,38,.16)}
+@media(min-width:760px){.galrow img{flex-basis:230px}}
+.chx{display:inline-block;font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.card.top3{border-color:var(--honey);box-shadow:0 0 0 2px #fff1bf}
+
+.trip{display:flex;gap:16px;align-items:center;background:radial-gradient(circle at 90% 0,#33406b 0,#0d1426 60%);box-shadow:0 14px 28px rgba(13,20,38,.25);color:#fff;border-radius:18px;padding:16px 18px;margin:6px 0 10px}
+.trip .av{flex:0 0 auto;background:#fff6d6;border-radius:50%;padding:6px 6px 0;overflow:hidden}
+.trip h3{font-size:18px;color:var(--honey)}
+.trip p{margin:4px 0 10px;color:#d7dcea;font-size:14px}
+.trip .btn{min-height:40px;padding:8px 14px}
+
+.how{padding:18px 0 24px}
+.how h2{font-size:21px;margin-bottom:12px}
+.steps{display:grid;gap:10px}
+.step{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.num{flex:0 0 32px;height:32px;border-radius:50%;background:var(--honey);color:#0d1426;font-weight:800;display:grid;place-items:center}
+.step b{display:block}
+.step span{color:var(--muted);font-size:14px}
+
+/* planos */
+.biz{background:#fff8e0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:28px 0}
+.biz h2{font-size:22px}
+.biz p.sub{color:var(--muted);margin:8px 0 18px}
+.plans{display:grid;gap:14px}
+.plan{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.plan.p3{border:2px solid var(--ink);box-shadow:0 10px 24px rgba(13,20,38,.14)}
+.plan h3{font-size:19px}
+.price{font-size:24px;font-weight:800;color:var(--ink)}
+.free{background:#e7f7ec;color:#17673a;font-weight:800;font-size:13px;border-radius:8px;padding:4px 10px;align-self:flex-start}
+.setup{font-size:13px;color:var(--muted);margin-top:-4px}
+.price.tbd{font-size:16px;color:var(--muted)}
+.plan ul{margin:0;padding:0;list-style:none;display:grid;align-content:start;gap:7px;font-size:14px;flex:1}
+.plan li{display:flex;gap:8px}
+.plan li::before{content:"✓";font-weight:800;color:var(--ok)}
+.ribbon{position:absolute;top:-11px;right:14px;background:var(--honey);color:#0d1426;font-size:12px;font-weight:800;border-radius:999px;padding:3px 12px}
+
+.foot{padding:22px 0 40px;color:var(--muted);font-size:13px;text-align:center}
+.demf{display:grid;gap:10px;max-width:420px;margin:12px auto 0;text-align:left}.demf input[type=text]{min-height:46px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font-size:16px;width:100%;box-sizing:border-box}.demf .chk{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--muted)}.demf .chk input{margin-top:2px}.emp2 p.hint{margin-top:12px;font-size:14px}.emp2 a{color:inherit;font-weight:700}
+.visits{display:inline-flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;color:var(--ink);font-weight:700;margin-bottom:10px;font-size:15px}
+.visits small{font-weight:400;color:var(--muted);font-size:12px}
+
+/* tela cheia e mensagem */
+.full{position:fixed;inset:0;background:var(--bg);z-index:30;overflow:auto;display:none}
+.full.on{display:block}
+.fbar{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
+.fbar .wrap{display:flex;align-items:center;gap:10px;height:56px}
+.fbar #fBack{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-weight:700;cursor:pointer}
+.fbody{padding:22px 16px 110px}
+.fhead{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+.fhead .logoimg{width:96px;height:96px;border-radius:20px;font-size:40px}
+.fhead h2{font-size:24px}
+.fsec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.fsec h4{margin:0 0 8px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.fsec .tags,.fsec .links{margin:0}
+.fcta{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.fcta .btn{width:100%;max-width:688px;display:block;margin:0 auto}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center;z-index:40}
+.overlay.on{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:18px 16px 22px;max-height:92vh;overflow:auto}
+.sheet h3{font-size:19px;margin-bottom:4px}
+.sheet .row{display:flex;gap:10px;margin-top:6px}
+.sheet .row .btn{flex:1}
+.preview{border:1px solid var(--line);border-left:4px solid var(--honey);border-radius:12px;padding:12px;background:var(--card)}
+.preview h4{margin:0 0 8px;font-size:13px;color:var(--muted)}
+.preview pre{margin:0;white-space:pre-wrap;word-break:break-word;font:inherit;font-size:14px}
+
+.sub2{color:var(--muted);margin:-6px 0 14px}
+.sl.rt{min-height:250px;align-items:flex-start}
+.sl.rt .stl{margin:2px 0 4px;padding:0;list-style:none;display:grid;gap:4px;font-size:14px;color:#e6eaf5}
+.sl.rt .stl li::before{content:"📍 "}
+.rtcar .sl{background:linear-gradient(110deg,#0d1426 45%,var(--c) 190%);cursor:default}
+.sl.rt{position:relative;overflow:hidden}
+.sl.rt .rtph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.sl.rt.hasph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,20,38,.92) 25%,rgba(13,20,38,.35));z-index:0}
+.sl.rt .st,.sl.rt .sem{position:relative;z-index:1}
+.sl.rt.hasph .sem{display:none}
+.rtcr{display:none;font-size:11px;color:#c9cfdf}.sl.rt.hasph .rtcr{display:block}
+.rt-works{font-weight:700;color:#ffd54a;font-size:14px;margin:0 0 4px}
+.clcar .sl{background:linear-gradient(110deg,#0d1426 45%,var(--c) 190%);cursor:default}
+.qa{padding:22px 0 4px}
+.qa h2{font-size:21px;margin-bottom:12px}
+.qagrid{display:grid;grid-template-columns:1fr;gap:10px}
+.qc{display:grid;gap:4px;align-content:start;text-decoration:none;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:20px;padding:14px;position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s,border-color .15s}
+.qc:hover,.qc:focus-visible{transform:translateY(-3px);box-shadow:0 12px 24px rgba(13,20,38,.12);border-color:var(--c)}
+.qc i{font-style:normal;font-size:30px;width:52px;height:52px;border-radius:16px;background:var(--c);display:grid;place-items:center;margin-bottom:4px}
+.qc b{font-size:16px;line-height:1.2}
+.qc span{font-size:13px;color:var(--muted);line-height:1.35}
+@media(min-width:900px){.qagrid{grid-template-columns:repeat(3,1fr);gap:14px}.qc{padding:18px}.qc b{font-size:18px}.qc span{font-size:14px}}
+.bizban{padding:26px 0}
+.bz{display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:24px;padding:24px 22px;background:linear-gradient(120deg,#f4b400,#ffd54a 70%,#ffe68a);box-shadow:0 16px 32px rgba(244,180,0,.35);position:relative;overflow:hidden}
+.bz-tag{display:inline-block;background:#0d1426;color:#ffd54a;font-size:12px;font-weight:800;border-radius:999px;padding:3px 12px;margin-bottom:8px}
+.bz h2{font-size:23px;color:#0d1426}
+.bz p{margin:8px 0 16px;color:#3b3200;max-width:520px}
+.btn.dark{background:#0d1426;color:#fff;box-shadow:0 8px 16px rgba(13,20,38,.3)}
+.bz-i{position:relative;flex:0 0 auto;display:grid;place-items:center}
+.bz-i img{width:104px;display:block;filter:drop-shadow(0 8px 10px rgba(13,20,38,.25))}
+.bz-i span{position:absolute;right:-6px;bottom:-4px;font-size:34px}
+section[id]{scroll-margin-top:68px}
+/* ===== tablet e computador ===== */
+@media (min-width:600px){
+  .tiles{grid-template-columns:repeat(5,1fr);gap:18px 10px}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .list{grid-template-columns:repeat(2,1fr)}
+  .plans{grid-template-columns:repeat(3,1fr)}
+  .overlay{align-items:center}
+  .sheet{border-radius:20px}
+}
+@media (min-width:900px){
+  .mascot{width:120px;right:10px;top:-14px}
+  .hero h1{padding-right:130px}
+  .hero{padding:40px 0 28px}
+  .herogrid{grid-template-columns:1fr 1.05fr;align-items:center;gap:36px}
+  .hero h1{font-size:40px}
+  .hero p.sub{font-size:18px}
+  .search{grid-template-columns:1fr auto}
+  .sl{min-height:232px;padding:26px 26px 40px}
+  .sl h3{font-size:26px}
+  .sl p{font-size:16px}
+  .sl .sem{font-size:96px}
+  .sl{padding-left:60px;padding-right:60px}
+  .arr{display:block}
+  .sl.rt{min-height:270px}
+  .bz{padding:34px 44px}
+  .bz h2{font-size:30px}
+  .bz-i img{width:170px}
+  .tiles{grid-template-columns:repeat(10,1fr);gap:20px 10px}
+  .ti{max-width:70px;font-size:33px}
+  .mapbox{grid-template-columns:minmax(0,440px) 1fr;align-items:start;gap:28px}
+  .mapwrap{margin:0}
+  .rlist{display:none}
+  .list{grid-template-columns:repeat(3,1fr)}
+  .fbody{max-width:760px;margin:0 auto}
+}
+@media (min-width:1200px){
+  .list{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap wide">
+    <a class="logo" href="index.html"><span data-logomark></span><span>Hachi <small>Find</small></span></a>
+    <div class="hdr-r"><div data-langmenu></div><div data-menu></div></div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap wide herogrid">
+    <div class="htext">
+      <img class="mascot" src="avatar.png" alt="" width="92" onerror="this.remove()">
+      <h1 data-i18n="h1">Encontre serviços e empresas no Japão, no seu idioma.</h1>
+      <p class="sub" data-i18n="sub">Busque, mande uma mensagem e a IA faz a ponte com a empresa.</p>
+      <form class="search" id="searchForm">
+        <input id="q" type="search" data-i18n-ph="ph_q" autocomplete="off">
+        <button class="btn" type="submit" data-i18n="btn_search">Buscar</button>
+      </form>
+      <div class="chipsrow"><span data-i18n="chip1">🌐 5 idiomas</span><span data-i18n="chip2">🤖 IA faz a ponte</span><span data-i18n="chip3">📍 47 províncias</span></div>
+    </div>
+    <div class="car" id="car" aria-roledescription="carousel">
+      <div class="track"></div>
+      <button class="arr l" type="button" aria-label="‹">‹</button>
+      <button class="arr r" type="button" aria-label="›">›</button>
+      <div class="dots"></div>
+    </div>
+  </div>
+</section>
+
+<section class="qa" id="start">
+  <div class="wrap wide">
+    <h2 data-i18n="qa_title">O que você quer fazer?</h2>
+    <div class="qagrid">
+      <a class="qc" href="/pt/#cats" style="--c:#ffd54a"><i>🔎</i><b data-i18n="qa1t">Procurar empresa</b><span data-i18n="qa1d">Escolha o serviço e a região.</span></a>
+      <a class="qc" href="roteiro.html" style="--c:#8fd8f7"><i>✨</i><b data-i18n="qa3t">Montar um roteiro</b><span data-i18n="qa3d">A IA cria a sua viagem.</span></a>
+      <a class="qc" href="empresa.html" style="--c:#ffb199"><i>🏢</i><b data-i18n="qa4t">Divulgar minha empresa</b><span data-i18n="qa4d">Cadastre e apareça nas buscas.</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="how">
+  <div class="wrap wide">
+    <h2 data-i18n="how_title">Como funciona</h2>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><div><b data-i18n="s1t">Busque</b><span data-i18n="s1d">Escolha o serviço e a região.</span></div></div>
+      <div class="step"><div class="num">2</div><div><b data-i18n="s2t">Envie uma mensagem</b><span data-i18n="s2d">Escreva no seu idioma, sem se preocupar com o japonês.</span></div></div>
+      <div class="step"><div class="num">3</div><div><b data-i18n="s3t">A IA faz a ponte</b><span data-i18n="s3d">Ela resume, traduz e avisa a empresa, que responde para você.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="cats">
+  <div class="wrap wide">
+    <h2 data-i18n="svc_title">Serviços</h2>
+    <div class="tiles" id="tilesS"></div>
+    <h2 data-i18n="prod_title" style="margin-top:8px">Produtos e lojas</h2>
+    <div class="tiles" id="tilesP"></div>
+  </div>
+</section>
+
+<section class="sec" id="map">
+  <div class="wrap wide">
+    <h2 data-i18n="map_title">Procure por região</h2>
+    <div class="mapbox" id="mapbox">
+      <div>
+        <div class="mapwrap"><svg id="jmap" viewBox="0 0 270 332" role="group" aria-label="Map of Japan"></svg></div>
+      </div>
+      <div>
+        <div class="rlist" id="rlist"></div>
+        <div class="panel" id="panel"></div>
+        <p class="mapnote" data-i18n="map_note">Mapa esquemático, só para navegar. As divisões seguem as regiões tradicionais do Japão.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="res" id="results">
+  <div class="wrap wide">
+    <div class="res-head"><h2 data-i18n="res_title">Empresas</h2><span class="count" id="count"></span></div>
+    <div id="catban"></div>
+    <div class="afil" id="afil"></div>
+    <div class="list" id="list"></div>
+  </div>
+</section>
+
+<section class="sec" id="trips">
+  <div class="wrap wide">
+    <h2 data-i18n="rt_title">Personalize seu roteiro gratuito</h2>
+    <p class="sub2" data-i18n="rt_sub">Escolha as cidades, os dias e o que você curte, e escreva o que quer conhecer. A nossa IA monta os dias para você, sem custo.</p>
+    <div class="car rtcar" id="car2" aria-roledescription="carousel">
+      <div class="track"></div>
+      <button class="arr l" type="button" aria-label="‹">‹</button>
+      <button class="arr r" type="button" aria-label="›">›</button>
+      <div class="dots"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="gallery">
+  <div class="wrap">
+    <h2 id="galTitle"></h2>
+    <p class="sub" id="galSub"></p>
+    <div class="galrow" id="galRow" aria-label="gallery"></div>
+  </div>
+</section>
+
+<section class="sec" id="events">
+  <div class="wrap">
+    <h2 id="evTitle">📅</h2>
+    <p class="sub" id="evSub"></p>
+    <div id="evBox"></div>
+  </div>
+</section>
+
+<section class="bizban" id="biz">
+  <div class="wrap wide">
+    <div class="bz">
+      <div class="bz-t">
+        <span class="bz-tag" data-i18n="bz_tag">Para empresas</span>
+        <h2 data-i18n="bz_title">Sua empresa na frente de quem procura</h2>
+        <p data-i18n="bz_p">Cadastre-se, apareça nas buscas e receba pedidos já traduzidos. plano básico sem mensalidade, com taxa de cadastro única de ¥11.000.</p>
+        <a class="btn dark" href="empresa.html" data-i18n="bz_btn">Cadastrar minha empresa →</a>
+      </div>
+      <div class="bz-i" aria-hidden="true"><img src="avatar3.png" alt="" onerror="this.remove()"><span>🏢</span></div>
+    </div>
+  </div>
+</section>
+
+<button type="button" class="totop" id="toTop" aria-label="↑">↑</button>
+<footer class="foot"><div class="wrap wide">
+  <div data-i18n="footer">A Hachi Find está em fase de lançamento, com parceiros fundadores entrando por categoria e região.</div>
+</div></footer>
+
+<div class="full" id="full" role="dialog" aria-modal="true" aria-label="Business">
+  <div class="fbar"><div class="wrap"><button type="button" id="fBack" data-i18n="back">← Voltar</button><strong id="fBarName" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></strong><div data-langmenu></div></div></div>
+  <div class="wrap fbody" id="fBody"></div>
+  <div class="fcta"><button class="btn" type="button" id="fSend" data-i18n="send">Enviar mensagem</button></div>
+</div>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="sheet">
+    <h3 id="mTitle" data-i18n="m_title">Enviar mensagem</h3>
+    <p class="meta" id="mTo"></p>
+    <form class="form" id="msgForm">
+      <label><span data-i18n="f_name">Seu nome</span><input id="m-name" type="text" required></label>
+      <label><span data-i18n="prefer">Como você prefere ser contatado?</span><select id="m-via"><option value="whatsapp">WhatsApp</option><option value="line">LINE</option><option value="email">E-mail</option></select></label>
+      <label><span data-i18n="f_reach">Seu contato (LINE, WhatsApp ou e-mail)</span><input id="m-contact" type="text" required></label>
+      <label><span data-i18n="f_msg">O que você precisa?</span><textarea id="m-msg" required></textarea></label>
+      <div class="row">
+        <button class="btn ghost" type="button" id="mCancel" data-i18n="btn_cancel">Cancelar</button>
+        <button class="btn" type="submit" data-i18n="btn_send">Enviar</button>
+      </div>
+      <p class="ok" id="msgOk" hidden></p>
+      <div class="preview" id="pv" hidden><h4 id="pvT"></h4><pre id="pvB"></pre></div>
+      <p class="demo" data-i18n="demo_note">Versão de demonstração: os dados não são enviados nem salvos.</p>
+    </form>
+  </div>
+</div>
+
+<script>if(/type=recovery/.test(location.hash))location.replace("roteiro.html"+location.hash)</script>
+<script src="shared.js"></script>
+<script src="sb.js"></script>
+<script src="events.js"></script>
+<script>
+const T={
+pt:{gal_t:"Descubra o Japão",gal_s:"Lugares para colocar no seu próximo roteiro.",photos_t:"Fotos",addr_t:"Endereço",open_map:"Abrir no Google Maps",engage_t:"Visitas e comentários",views_l:"visitas",cmt_ph:"Escreva um comentário sobre a empresa…",cmt_send:"Comentar",cmt_none:"Ainda não há comentários. Seja o primeiro!",cmt_del:"Apagar",cmt_err:"Não foi possível enviar. Tente de novo.",login_to:"Entre para curtir e comentar",guest:"Visitante",qa_title:"O que você quer fazer?",qa1t:"Procurar empresa",qa1d:"Escolha o serviço e a região.",qa2t:"Comprar ou vender usados",qa2d:"Classificados grátis.",qa3t:"Montar um roteiro",qa3d:"A IA cria a sua viagem.",qa4t:"Divulgar minha empresa",qa4d:"Cadastre e apareça nas buscas.",rt_title:"Personalize seu roteiro gratuito",rt_sub:"Escolha as cidades, os dias e o que você curte, e escreva o que quer conhecer. A nossa IA monta os dias para você, sem custo.",rt_tag:"Sugestão",rt_ep:"Episódio {n}",cl_title:"Classificados grátis",cl_sub:"Venda ou doe o que você não usa mais. Sem custo e sem comissão.",cl1t:"Venda ou doe, de graça",cl1d:"Itens pessoais usados: bicicleta, eletrodomésticos, roupas, brinquedos e mais.",cl2t:"Anunciar leva 1 minuto",cl2d:"Tire fotos, ponha o preço e escolha como falar: WhatsApp, LINE ou e-mail.",cl3t:"Vale só durante o mês",cl3d:"O anúncio sai do ar no fim do mês, automaticamente. Quer continuar? Publique de novo.",cl4t:"Negocie com segurança",cl4d:"Encontre em local público, confira antes de pagar e nunca envie dinheiro adiantado.",cl_btn:"Ver classificados",cl_btn2:"Anunciar grátis",rt_days:n=>n+" dias",rt_cta:"Criar roteiro com IA — grátis, com cadastro rápido",bz_tag:"Para empresas",bz_title:"Sua empresa na frente de quem procura",bz_p:"Cadastre-se, apareça nas buscas e receba pedidos já traduzidos. plano básico sem mensalidade, com taxa de cadastro única de ¥11.000.",bz_btn:"Cadastrar minha empresa →",chip1:"🌐 5 idiomas",chip2:"🤖 IA faz a ponte",chip3:"📍 47 províncias",h1:"Encontre serviços e empresas no Japão, no seu idioma.",sub:"Busque, mande uma mensagem e a IA faz a ponte com a empresa.",ph_q:"O que você precisa? Ex.: eletricista, cafeteria",btn_search:"Buscar",svc_title:"Serviços",prod_title:"Produtos e lojas",map_title:"Procure por região",map_hint:"Toque numa região do mapa para ver as províncias.",pick_region:"Escolha uma região",all_japan:"Todo o Japão",clear:"Limpar filtros",map_note:"Mapa esquemático, só para navegar. As divisões seguem as regiões tradicionais do Japão.",res_title:"Empresas",found:n=>n+" encontrada"+(n===1?"":"s"),none:"Nenhuma empresa encontrada. Tente outra busca ou limpe os filtros.",send:"Enviar mensagem",sample:"Exemplo",how_title:"Como funciona",s1t:"Busque",s1d:"Escolha o serviço e a região.",s2t:"Envie uma mensagem",s2d:"Escreva no seu idioma, sem se preocupar com o japonês.",s3t:"A IA faz a ponte",s3d:"Ela resume, traduz e avisa a empresa, que responde para você.",trip_title:"Roteiros com IA para o Japão",trip_p:"Crie sua conta, monte um roteiro com a Hachi-chan e ganhe pontos de mel 🍯",trip_btn:"Criar meu roteiro",back:"← Voltar",about:"Sobre a empresa",no_desc:"Esta empresa ainda não adicionou uma descrição.",links_lbl:"Redes sociais e site",f_langs:"Idiomas atendidos",ch_title:"Canais de contato",mine:"Seu cadastro (demo)",to:"Para: ",via:"Atende por: ",m_title:"Enviar mensagem",f_name:"Seu nome",prefer:"Como você prefere ser contatado?",f_reach:"Seu contato (LINE, WhatsApp ou e-mail)",f_msg:"O que você precisa?",btn_cancel:"Cancelar",btn_send:"Enviar",demo_note:"Versão de demonstração: os dados não são enviados nem salvos.",sent:"Pronto! Na versão final, a IA resumiria e traduziria o pedido para a empresa. Aqui nada foi enviado.",pv_title:"Prévia: assim a empresa recebe o seu pedido",wa_text:"Olá! Vi a sua empresa no Hachi Find e gostaria de pedir informações.",footer:"A Hachi Find está em fase de lançamento, com parceiros fundadores entrando por categoria e região.",car_view:"Ver empresa",car_cta_t:"Sua empresa aqui",car_cta_p:"Apareça no banner da página principal para todos os visitantes.",car_cta_b:"Ver planos",visits:"Visitantes",visits_demo:"contagem de teste, só neste aparelho"},
+en:{gal_t:"Discover Japan",gal_s:"Places to add to your next itinerary.",photos_t:"Photos",addr_t:"Address",open_map:"Open in Google Maps",engage_t:"Visits and comments",views_l:"visits",cmt_ph:"Write a comment about this business…",cmt_send:"Comment",cmt_none:"No comments yet. Be the first!",cmt_del:"Delete",cmt_err:"Could not send. Please try again.",login_to:"Log in to like and comment",guest:"Guest",qa_title:"What do you want to do?",qa1t:"Find a business",qa1d:"Pick the service and region.",qa2t:"Buy or sell used items",qa2d:"Free classifieds.",qa3t:"Plan a trip",qa3d:"AI builds your itinerary.",qa4t:"Promote my business",qa4d:"Sign up and show up in searches.",rt_title:"Customize your free itinerary",rt_sub:"Pick the cities, the days and what you enjoy, and tell us what you want to see. Our AI builds your days for free.",rt_tag:"Idea",rt_ep:"Episode {n}",cl_title:"Free classifieds",cl_sub:"Sell or give away what you no longer use. No cost, no commission.",cl1t:"Sell or give away, free",cl1d:"Used personal items: bikes, appliances, clothes, toys and more.",cl2t:"Posting takes 1 minute",cl2d:"Add photos, set the price and choose how to talk: WhatsApp, LINE or email.",cl3t:"Valid for the month only",cl3d:"The listing goes offline automatically at month end. Want to continue? Post it again.",cl4t:"Deal safely",cl4d:"Meet in a public place, check the item before paying and never send money in advance.",cl_btn:"See classifieds",cl_btn2:"Post for free",rt_days:n=>n+" days",rt_cta:"Create an AI itinerary — free, quick sign-up",bz_tag:"For businesses",bz_title:"Put your business in front of people searching",bz_p:"Sign up, show up in searches and receive requests already translated. basic plan with no monthly fee, plus a one-time ¥11,000 sign-up fee.",bz_btn:"Register my business →",chip1:"🌐 5 languages",chip2:"🤖 AI bridges the gap",chip3:"📍 47 prefectures",h1:"Find services and businesses in Japan, in your language.",sub:"Search, send a message, and AI bridges the gap with the business.",ph_q:"What do you need? E.g. electrician, café",btn_search:"Search",svc_title:"Services",prod_title:"Products & shops",map_title:"Browse by region",map_hint:"Tap a region on the map to see its prefectures.",pick_region:"Pick a region",all_japan:"All Japan",clear:"Clear filters",map_note:"Schematic map, for navigation only. Divisions follow Japan's traditional regions.",res_title:"Businesses",found:n=>n+" found",none:"No businesses found. Try another search or clear the filters.",send:"Send message",sample:"Sample",how_title:"How it works",s1t:"Search",s1d:"Pick the service and the region.",s2t:"Send a message",s2d:"Write in your language, no Japanese needed.",s3t:"AI bridges the gap",s3d:"It summarizes, translates and notifies the business, which replies to you.",trip_title:"AI trip planner for Japan",trip_p:"Sign up, build an itinerary with Hachi-chan and earn honey points 🍯",trip_btn:"Plan my trip",back:"← Back",about:"About the business",no_desc:"This business has not added a description yet.",links_lbl:"Social media and website",f_langs:"Languages served",ch_title:"Contact channels",mine:"Your sign-up (demo)",to:"To: ",via:"Available on: ",m_title:"Send a message",f_name:"Your name",prefer:"How would you like to be contacted?",f_reach:"Your contact (LINE, WhatsApp or email)",f_msg:"What do you need?",btn_cancel:"Cancel",btn_send:"Send",demo_note:"Demo version: data is neither sent nor saved.",sent:"Done! In the final version, AI would summarize and translate your request for the business. Nothing was sent here.",pv_title:"Preview: this is how the business receives your request",wa_text:"Hello! I found your business on Hachi Find and would like some information.",footer:"Hachi Find is launching now, onboarding founding partners by category and region.",car_view:"View business",car_cta_t:"Your business here",car_cta_p:"Show up in the home page banner for every visitor.",car_cta_b:"See plans",visits:"Visitors",visits_demo:"test count, this device only"},
+ja:{gal_t:"日本を発見",gal_s:"次のプランに入れたい場所。",photos_t:"写真",addr_t:"住所",open_map:"Googleマップで開く",engage_t:"訪問数とコメント",views_l:"訪問",cmt_ph:"この企業へのコメントを書く…",cmt_send:"コメントする",cmt_none:"まだコメントはありません。最初のコメントをどうぞ！",cmt_del:"削除",cmt_err:"送信できませんでした。もう一度お試しください。",login_to:"ログインしていいね・コメント",guest:"ゲスト",qa_title:"何をしたいですか？",qa1t:"企業を探す",qa1d:"サービスと地域を選びます。",qa2t:"中古品を売買",qa2d:"無料の掲示板です。",qa3t:"旅程を作る",qa3d:"AIが旅行プランを作成。",qa4t:"自社をPRする",qa4d:"登録して検索に表示。",rt_title:"無料でプランをカスタマイズ",rt_sub:"都市・日数・好みを選び、行きたい場所を書くだけ。AIが日程を無料で作ります。",rt_tag:"おすすめ",rt_ep:"第{n}話",cl_title:"無料の中古品掲示板",cl_sub:"使わなくなった物を売る・譲る。無料で手数料なし。",cl1t:"無料で売る・譲る",cl1d:"自転車、家電、服、おもちゃなど、使った私物が対象です。",cl2t:"投稿は1分",cl2d:"写真と価格を入れ、WhatsApp・LINE・メールから連絡方法を選びます。",cl3t:"有効期間は月末まで",cl3d:"投稿は月末に自動で終了します。続ける場合は再投稿してください。",cl4t:"安全に取引",cl4d:"人の多い場所で会い、支払い前に確認し、先払いは絶対にしないでください。",cl_btn:"掲示板を見る",cl_btn2:"無料で投稿",rt_days:n=>n+"日間",rt_cta:"AIで旅程を作成（無料・要登録）",bz_tag:"企業の方へ",bz_title:"探している人に、あなたの企業を届けよう",bz_p:"登録して検索に表示され、翻訳済みの依頼を受け取れます。基本プランは月額無料（登録料は一回のみ11,000円）です。",bz_btn:"企業を登録する →",chip1:"🌐 5言語対応",chip2:"🤖 AIが橋渡し",chip3:"📍 47都道府県",h1:"日本のサービスや企業を、あなたの言語で。",sub:"検索してメッセージを送るだけ。AIが企業との橋渡しをします。",ph_q:"何をお探しですか？ 例：電気工事、カフェ",btn_search:"探す",svc_title:"サービス",prod_title:"商品・お店",map_title:"地域から探す",map_hint:"地図の地域をタップすると、都道府県が表示されます。",pick_region:"地域を選んでください",all_japan:"日本全国",clear:"絞り込みを解除",map_note:"ナビゲーション用の簡易地図です。区分は日本の伝統的な地方区分に沿っています。",res_title:"企業",found:n=>n+"件",none:"企業が見つかりません。条件を変えるか、絞り込みを解除してください。",send:"メッセージを送る",sample:"例",how_title:"ご利用の流れ",s1t:"探す",s1d:"サービスと地域を選びます。",s2t:"メッセージを送る",s2d:"日本語が分からなくても、ご自分の言語で書けます。",s3t:"AIが橋渡し",s3d:"AIが要約・翻訳して企業に連絡し、企業があなたに返信します。",trip_title:"AIで作る日本旅行プラン",trip_p:"登録して、ハチちゃんと一緒にプランを作り、ハチミツポイント🍯を貯めよう",trip_btn:"プランを作る",back:"← 戻る",about:"企業について",no_desc:"この企業はまだ説明を追加していません。",links_lbl:"SNS・ウェブサイト",f_langs:"対応言語",ch_title:"連絡手段",mine:"あなたの登録（デモ）",to:"宛先：",via:"対応：",m_title:"メッセージを送る",f_name:"お名前",prefer:"ご希望の連絡方法",f_reach:"連絡先（LINE・WhatsApp・メール）",f_msg:"ご依頼内容",btn_cancel:"キャンセル",btn_send:"送信",demo_note:"デモ版：入力内容は送信も保存もされません。",sent:"完了です。正式版では、AIが依頼を要約・翻訳して企業に届けます。ここでは何も送信されていません。",pv_title:"プレビュー：企業にはこのように届きます",wa_text:"こんにちは！Hachi Findであなたの会社を見つけました。詳しく教えていただけますか？",footer:"Hachi Findは現在、カテゴリ・地域ごとに創設パートナー企業様を迎えながらサービスを開始しております。",car_view:"企業を見る",car_cta_t:"ここにあなたの企業を",car_cta_p:"ホームのバナーに、すべての訪問者へ表示されます。",car_cta_b:"プランを見る",visits:"訪問者数",visits_demo:"テスト用カウント（この端末のみ）"},
+zh:{gal_t:"发现日本",gal_s:"可以加入下次行程的地方。",photos_t:"照片",addr_t:"地址",open_map:"在 Google 地图中打开",engage_t:"访问量和评论",views_l:"次访问",cmt_ph:"写下对这家公司的评论…",cmt_send:"发表评论",cmt_none:"还没有评论，来写第一条吧！",cmt_del:"删除",cmt_err:"发送失败，请重试。",login_to:"登录后可点赞和评论",guest:"访客",qa_title:"您想做什么？",qa1t:"查找商家",qa1d:"选择服务和地区。",qa2t:"买卖二手物品",qa2d:"免费信息发布。",qa3t:"规划行程",qa3d:"AI 帮您生成行程。",qa4t:"推广我的公司",qa4d:"登记后出现在搜索中。",rt_title:"免费定制你的行程",rt_sub:"选择城市、天数和兴趣，写下想去的地方，AI 免费为你安排每一天。",rt_tag:"推荐",rt_ep:"第{n}集",cl_title:"免费二手闲置",cl_sub:"出售或赠送不再使用的物品。免费，无佣金。",cl1t:"免费出售或赠送",cl1d:"二手个人物品：自行车、家电、衣服、玩具等。",cl2t:"发布只需 1 分钟",cl2d:"上传照片、定好价格，并选择联系方式：WhatsApp、LINE 或邮箱。",cl3t:"仅当月有效",cl3d:"信息会在月底自动下线。想继续？重新发布即可。",cl4t:"安全交易",cl4d:"在公共场所见面，付款前先验货，切勿提前汇款。",cl_btn:"查看二手信息",cl_btn2:"免费发布",rt_days:n=>n+" 天",rt_cta:"用 AI 创建行程——免费，需快速注册",bz_tag:"面向商家",bz_title:"让正在寻找的人看到您的公司",bz_p:"登记后出现在搜索中，接收已翻译的需求。基础套餐无月费，仅需一次性注册费 ¥11,000。",bz_btn:"登记我的公司 →",chip1:"🌐 5 种语言",chip2:"🤖 AI 搭桥",chip3:"📍 47 个都道府县",h1:"用您的语言，在日本找到服务和商家。",sub:"搜索、发送消息，AI 帮您与商家沟通。",ph_q:"您需要什么？例如：电工、咖啡馆",btn_search:"搜索",svc_title:"服务",prod_title:"商品与店铺",map_title:"按地区查找",map_hint:"点击地图上的地区，查看该地区的都道府县。",pick_region:"请选择地区",all_japan:"全日本",clear:"清除筛选",map_note:"示意地图，仅用于导航。划分依照日本传统的地方区域。",res_title:"商家",found:n=>"找到 "+n+" 家",none:"没有找到商家，请换个关键词或清除筛选。",send:"发送消息",sample:"示例",how_title:"使用方法",s1t:"搜索",s1d:"选择服务和地区。",s2t:"发送消息",s2d:"用您自己的语言书写，不需要懂日语。",s3t:"AI 搭桥",s3d:"AI 会总结、翻译并通知商家，商家会直接回复您。",trip_title:"AI 日本行程规划",trip_p:"注册，和小八一起生成行程并赚取蜂蜜积分 🍯",trip_btn:"创建我的行程",back:"← 返回",about:"商家介绍",no_desc:"该商家尚未添加介绍。",links_lbl:"社交媒体和网站",f_langs:"服务语言",ch_title:"联系方式",mine:"您的登记（演示）",to:"发送给：",via:"支持：",m_title:"发送消息",f_name:"您的姓名",prefer:"您希望如何被联系？",f_reach:"您的联系方式（LINE、WhatsApp 或邮箱）",f_msg:"您需要什么？",btn_cancel:"取消",btn_send:"发送",demo_note:"演示版：数据不会被发送或保存。",sent:"完成！正式版中，AI 会为商家总结并翻译您的需求。此处未发送任何内容。",pv_title:"预览：商家将这样收到您的需求",wa_text:"您好！我在 Hachi Find 上看到了贵公司，想咨询一下。",footer:"Hachi Find 正在启动中，按类别和地区迎接创始合作伙伴加入。",car_view:"查看商家",car_cta_t:"您的公司可以在这里",car_cta_p:"出现在首页横幅，每位访客都能看到。",car_cta_b:"查看套餐",visits:"访客数",visits_demo:"测试计数，仅限此设备"},
+es:{gal_t:"Descubre Japón",gal_s:"Lugares para sumar a tu próximo itinerario.",photos_t:"Fotos",addr_t:"Dirección",open_map:"Abrir en Google Maps",engage_t:"Visitas y comentarios",views_l:"visitas",cmt_ph:"Escribe un comentario sobre la empresa…",cmt_send:"Comentar",cmt_none:"Aún no hay comentarios. ¡Sé el primero!",cmt_del:"Borrar",cmt_err:"No se pudo enviar. Inténtalo de nuevo.",login_to:"Entra para dar me gusta y comentar",guest:"Visitante",qa_title:"¿Qué quieres hacer?",qa1t:"Buscar una empresa",qa1d:"Elige el servicio y la región.",qa2t:"Comprar o vender usados",qa2d:"Clasificados gratis.",qa3t:"Armar un itinerario",qa3d:"La IA crea tu viaje.",qa4t:"Promocionar mi empresa",qa4d:"Regístrate y aparece en las búsquedas.",rt_title:"Personaliza tu itinerario gratis",rt_sub:"Elige las ciudades, los días y lo que te gusta, y cuéntanos qué quieres conocer. Nuestra IA arma tus días sin costo.",rt_tag:"Idea",rt_ep:"Episodio {n}",cl_title:"Clasificados gratis",cl_sub:"Vende o regala lo que ya no usas. Sin costo y sin comisión.",cl1t:"Vende o regala, gratis",cl1d:"Objetos personales usados: bicicletas, electrodomésticos, ropa, juguetes y más.",cl2t:"Publicar toma 1 minuto",cl2d:"Sube fotos, pon el precio y elige cómo hablar: WhatsApp, LINE o correo.",cl3t:"Vale solo durante el mes",cl3d:"El anuncio sale del aire al fin de mes, automáticamente. ¿Quieres seguir? Publícalo de nuevo.",cl4t:"Negocia con seguridad",cl4d:"Queda en un lugar público, revisa antes de pagar y nunca envíes dinero por adelantado.",cl_btn:"Ver clasificados",cl_btn2:"Publicar gratis",rt_days:n=>n+" días",rt_cta:"Crear itinerario con IA: gratis, con registro rápido",bz_tag:"Para empresas",bz_title:"Pon tu empresa delante de quien busca",bz_p:"Regístrate, aparece en las búsquedas y recibe pedidos ya traducidos. plan básico sin mensualidad, con una tarifa de registro única de ¥11.000.",bz_btn:"Registrar mi empresa →",chip1:"🌐 5 idiomas",chip2:"🤖 La IA hace de puente",chip3:"📍 47 prefecturas",h1:"Encuentra servicios y empresas en Japón, en tu idioma.",sub:"Busca, envía un mensaje y la IA hace de puente con la empresa.",ph_q:"¿Qué necesitas? Ej.: electricista, cafetería",btn_search:"Buscar",svc_title:"Servicios",prod_title:"Productos y tiendas",map_title:"Busca por región",map_hint:"Toca una región del mapa para ver sus prefecturas.",pick_region:"Elige una región",all_japan:"Todo Japón",clear:"Quitar filtros",map_note:"Mapa esquemático, solo para navegar. Las divisiones siguen las regiones tradicionales de Japón.",res_title:"Empresas",found:n=>n+" encontrada"+(n===1?"":"s"),none:"No se encontraron empresas. Prueba otra búsqueda o quita los filtros.",send:"Enviar mensaje",sample:"Ejemplo",how_title:"Cómo funciona",s1t:"Busca",s1d:"Elige el servicio y la región.",s2t:"Envía un mensaje",s2d:"Escribe en tu idioma, sin preocuparte por el japonés.",s3t:"La IA hace de puente",s3d:"Resume, traduce y avisa a la empresa, que te responde a ti.",trip_title:"Itinerarios con IA para Japón",trip_p:"Crea tu cuenta, arma un itinerario con Hachi-chan y gana puntos de miel 🍯",trip_btn:"Crear mi itinerario",back:"← Volver",about:"Sobre la empresa",no_desc:"Esta empresa aún no ha añadido una descripción.",links_lbl:"Redes sociales y sitio web",f_langs:"Idiomas que atiende",ch_title:"Canales de contacto",mine:"Tu registro (demo)",to:"Para: ",via:"Atiende por: ",m_title:"Enviar mensaje",f_name:"Tu nombre",prefer:"¿Cómo prefieres que te contacten?",f_reach:"Tu contacto (LINE, WhatsApp o correo)",f_msg:"¿Qué necesitas?",btn_cancel:"Cancelar",btn_send:"Enviar",demo_note:"Versión de demostración: los datos no se envían ni se guardan.",sent:"¡Listo! En la versión final, la IA resumiría y traduciría el pedido para la empresa. Aquí no se envió nada.",pv_title:"Vista previa: así recibe la empresa tu pedido",wa_text:"¡Hola! Vi su empresa en Hachi Find y quisiera pedir información.",footer:"Hachi Find está en fase de lanzamiento, con socios fundadores que se suman por categoría y región.",car_view:"Ver empresa",car_cta_t:"Tu empresa aquí",car_cta_p:"Aparece en el banner de la página principal para todos los visitantes.",car_cta_b:"Ver planes",visits:"Visitantes",visits_demo:"conteo de prueba, solo en este dispositivo"}
+};
+const $=id=>document.getElementById(id);
+let COMP=allCompanies();
+Object.assign(T,{pt:Object.assign(T.pt,{"loading": "Carregando empresas…", "empty_t": "Ainda estamos abrindo esta categoria na sua região. Quer ser avisado quando as primeiras empresas entrarem?", "empty_ph": "Seu e-mail ou WhatsApp (+81…)", "empty_ck": "Aceito receber um aviso da Hachi Find sobre isto. Veja a", "empty_pv": "Política de Privacidade", "empty_btn": "Quero ser avisado", "empty_ok": "Pronto! Avisaremos você quando as primeiras empresas entrarem.", "empty_er": "Informe um e-mail ou WhatsApp válido e marque a caixa.", "empty_ref": "Indicar uma empresa", "empty_talk": "Falar com a Hachi Find"}),en:Object.assign(T.en,{"loading": "Loading businesses…", "empty_t": "We're still opening this category in your area. Want us to let you know when the first businesses join?", "empty_ph": "Your email or WhatsApp (+81…)", "empty_ck": "I agree to receive a notice from Hachi Find about this. See the", "empty_pv": "Privacy Policy", "empty_btn": "Notify me", "empty_ok": "Done! We'll let you know when the first businesses join.", "empty_er": "Enter a valid email or WhatsApp number and tick the box.", "empty_ref": "Suggest a business", "empty_talk": "Talk to Hachi Find"}),ja:Object.assign(T.ja,{"loading": "企業を読み込み中…", "empty_t": "このカテゴリは現在、順次掲載を開始しております。掲載開始時にご案内いたしましょうか。", "empty_ph": "メールアドレスまたはWhatsApp（+81…）", "empty_ck": "この件についてHachi Findからの通知を受け取ることに同意します。", "empty_pv": "プライバシーポリシー", "empty_btn": "通知を受け取る", "empty_ok": "登録しました。掲載が始まりましたらご案内します。", "empty_er": "有効なメールアドレスまたはWhatsApp番号を入力し、チェックを入れてください。", "empty_ref": "企業を推薦する", "empty_talk": "Hachi Findに問い合わせる"}),zh:Object.assign(T.zh,{"loading": "正在加载商家…", "empty_t": "我们正在您所在的地区陆续开通这个类别。商家入驻后，需要通知您吗？", "empty_ph": "您的邮箱或 WhatsApp（+81…）", "empty_ck": "我同意接收 Hachi Find 关于此事的通知。请查看", "empty_pv": "隐私政策", "empty_btn": "通知我", "empty_ok": "已登记！首批商家入驻后我们会通知您。", "empty_er": "请输入有效的邮箱或 WhatsApp 号码并勾选同意。", "empty_ref": "推荐一家商家", "empty_talk": "联系 Hachi Find"}),es:Object.assign(T.es,{"loading": "Cargando empresas…", "empty_t": "Todavía estamos abriendo esta categoría en tu zona. ¿Quieres que te avisemos cuando entren las primeras empresas?", "empty_ph": "Tu correo o WhatsApp (+81…)", "empty_ck": "Acepto recibir un aviso de Hachi Find sobre esto. Consulta la", "empty_pv": "Política de Privacidad", "empty_btn": "Avísame", "empty_ok": "¡Listo! Te avisaremos cuando entren las primeras empresas.", "empty_er": "Ingresa un correo o WhatsApp válido y marca la casilla.", "empty_ref": "Recomendar una empresa", "empty_talk": "Hablar con Hachi Find"})});
+let lang=pickLang(Object.keys(T)),cat="",region="",pref="",current=null;
+
+/* ---------- mapa do Japão (esquemático) ---------- */
+const GEO={
+hokkaido:[[140.1,41.4],[140.0,42.3],[140.4,43.3],[141.3,43.9],[141.7,45.0],[142.0,45.5],[143.6,44.6],[145.1,44.4],[145.6,43.4],[144.5,43.0],[143.3,42.0],[142.2,42.5],[141.0,42.3],[140.5,41.8]],
+tohoku:[[140.3,41.2],[140.9,41.5],[141.4,41.4],[141.5,40.5],[142.0,39.6],[141.9,39.1],[141.6,38.3],[141.0,38.3],[141.0,37.4],[140.9,36.9],[140.1,37.0],[139.3,37.0],[139.4,37.7],[139.5,38.3],[139.8,38.8],[139.8,39.7],[140.0,40.5]],
+kanto:[[140.9,36.9],[140.1,37.0],[139.3,37.0],[138.6,36.8],[138.5,36.0],[138.9,35.7],[139.0,35.25],[139.15,35.15],[139.65,35.2],[139.85,34.9],[140.3,35.15],[140.85,35.7],[140.65,36.4]],
+chubu:[[139.5,38.3],[138.9,37.6],[138.2,37.2],[137.4,36.9],[137.3,37.5],[136.8,37.0],[136.2,36.2],[135.9,35.8],[135.5,35.5],[136.0,35.6],[136.3,35.3],[136.6,35.1],[136.9,34.7],[137.5,34.65],[138.2,34.6],[138.8,34.65],[139.1,34.95],[139.15,35.15],[139.0,35.25],[138.9,35.7],[138.5,36.0],[138.6,36.8],[139.3,37.0],[139.4,37.7]],
+kansai:[[135.5,35.5],[134.95,35.65],[134.4,35.6],[134.35,34.8],[135.2,34.65],[135.4,34.6],[135.1,34.2],[135.2,33.95],[135.8,33.45],[136.2,33.9],[136.8,34.3],[136.9,34.7],[136.6,35.1],[136.3,35.3],[136.0,35.6]],
+chugoku:[[134.4,35.6],[133.8,35.55],[133.0,35.55],[132.6,35.4],[131.9,35.0],[131.4,34.45],[130.95,34.35],[130.9,33.95],[131.3,33.9],[132.0,33.95],[132.5,34.25],[133.0,34.3],[133.5,34.4],[133.95,34.6],[134.35,34.8]],
+shikoku:[[132.7,33.95],[133.0,34.1],[133.6,34.3],[134.0,34.35],[134.6,34.2],[134.65,33.8],[134.2,33.25],[133.7,33.4],[133.2,33.1],[133.0,32.75],[132.5,33.2],[132.0,33.4],[132.5,33.75]],
+kyushu:[[130.9,33.95],[131.7,33.65],[131.95,33.2],[131.9,32.6],[131.5,31.8],[131.3,31.4],[130.7,31.0],[130.2,31.3],[130.2,32.1],[129.9,32.6],[129.65,33.1],[129.9,33.5],[130.35,33.65]]
+};
+const LBL={hokkaido:[214,50],tohoku:[193,118],kanto:[173,186],chubu:[141,172],kansai:[116,203],chugoku:[66,197],shikoku:[87,226],kyushu:[44,240],okinawa:[54,288]};
+const px=p=>[(p[0]-128.5)*15+10,(45.8-p[1])*18];
+function mapHtml(){
+  const order=REGIONS.map(r=>r.k).filter(k=>k!==region);if(region)order.push(region);
+  return order.map(k=>{
+    const r=REGIONS.find(x=>x.k===k),sel=region===k,l=LBL[k],name=r.n[lang];
+    let shape;
+    if(k==="okinawa"){
+      shape='<rect x="6" y="272" width="100" height="54" rx="12" fill="'+r.c+'" fill-opacity=".28" stroke-dasharray="4 3"/><ellipse cx="62" cy="311" rx="17" ry="4.6" transform="rotate(-38 62 311)" fill="'+r.c+'"/><ellipse cx="38" cy="318" rx="4.5" ry="3" fill="'+r.c+'"/><ellipse cx="24" cy="320" rx="3.5" ry="2.4" fill="'+r.c+'"/><ellipse cx="84" cy="294" rx="3.2" ry="2.2" fill="'+r.c+'"/>';
+    }else shape='<path d="M'+GEO[k].map(p=>px(p).map(v=>v.toFixed(1)).join(" ")).join("L")+'Z" fill="'+r.c+'"/>';
+    return '<g class="rg'+(sel?' sel':'')+'" data-r="'+k+'" role="button" tabindex="0" aria-pressed="'+sel+'" aria-label="'+esc(name)+'">'+shape+'</g>';
+  }).join("")+REGIONS.map(r=>'<text class="mlbl" x="'+LBL[r.k][0]+'" y="'+LBL[r.k][1]+'">'+esc(r.n[lang])+'</text>').join("");
+}
+function prefCount(slug){return COMP.filter(c=>c.pref===slug||c.pref==="all").length}
+function panelHtml(){
+  if(!region)return '<h3>'+T[lang].pick_region+'</h3><p class="hint">'+T[lang].map_hint+'</p>';
+  const r=REGIONS.find(x=>x.k===region);
+  return '<h3 style="--c:'+r.c+'"><i></i>'+esc(r.n[lang])+'</h3><div class="pills"><button type="button" class="pf all" data-pref="" aria-pressed="'+(!pref)+'">'+esc(r.n[lang])+'</button>'+
+    r.prefs.map(p=>{const n=prefCount(p);return '<button type="button" class="pf" data-pref="'+p+'" aria-pressed="'+(pref===p)+'">'+esc(prefName(p,lang))+(n?'<b class="has">'+n+'</b>':'')+'</button>'}).join("")+'</div>';
+}
+function renderMap(){
+  $("jmap").setAttribute("class",region?"has-sel":"");$("jmap").innerHTML=mapHtml();
+  $("rlist").innerHTML=REGIONS.map(r=>'<button type="button" class="rpill" style="--c:'+r.c+'" data-r="'+r.k+'" aria-pressed="'+(region===r.k)+'"><i></i>'+esc(r.n[lang])+'</button>').join("");
+  $("panel").innerHTML=panelHtml();
+}
+function setRegion(k){region=(region===k)?"":k;pref="";renderMap();renderList()}
+$("jmap").addEventListener("click",e=>{const g=e.target.closest("[data-r]");if(g)setRegion(g.dataset.r)});
+$("jmap").addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;const g=e.target.closest("[data-r]");if(g){e.preventDefault();setRegion(g.dataset.r)}});
+$("rlist").addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(b)setRegion(b.dataset.r)});
+$("panel").addEventListener("click",e=>{
+  const b=e.target.closest("[data-pref]");if(!b)return;
+  pref=(pref===b.dataset.pref)?"":b.dataset.pref;renderMap();renderList();
+  if(pref)goResults();
+});
+
+/* ---------- categorias em ícones ---------- */
+function goResults(){
+  const go=b=>{const y=$("results").getBoundingClientRect().top+window.pageYOffset-68;window.scrollTo({top:Math.max(0,y),behavior:b})};
+  requestAnimationFrame(()=>{go("smooth");setTimeout(()=>{if(Math.abs($("results").getBoundingClientRect().top-68)>24)go("auto")},700);setTimeout(()=>{if(Math.abs($("results").getBoundingClientRect().top-68)>24)go("auto")},1500)});
+}
+function tilesHtml(type){
+  return Object.keys(CATS).filter(k=>CATS[k].t===type).sort((a,b)=>CATS[a][lang].localeCompare(CATS[b][lang],HTML_LANG[lang])).map(k=>'<button type="button" class="tile" data-cat="'+k+'" aria-pressed="'+(cat===k)+'"><span class="ti" style="--c:'+CATS[k].bg+'" aria-hidden="true">'+CATS[k].ic+'</span><span class="lb">'+esc(CATS[k][lang])+'</span></button>').join("");
+}
+function renderTiles(){$("tilesS").innerHTML=tilesHtml("s");$("tilesP").innerHTML=tilesHtml("p")}
+document.getElementById("cats").addEventListener("click",e=>{
+  const b=e.target.closest(".tile");if(!b)return;
+  cat=(cat===b.dataset.cat)?"":b.dataset.cat;renderTiles();renderList();
+  if(cat)goResults();
+});
+
+/* ---------- carrosséis ---------- */
+const REDUCED=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+function makeCar(id,ms){
+  const root=$(id),track=root.querySelector(".track"),dots=root.querySelector(".dots");
+  let i=0,n=0,paused=false,timer=null,sx=null;
+  const go=k=>{i=(k+n)%n;track.style.transform="translateX(-"+i*100+"%)";dots.querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-current",String(j===i)))};
+  const auto=()=>{clearInterval(timer);if(REDUCED)return;timer=setInterval(()=>{if(!paused&&!document.hidden)go(i+1)},ms)};
+  root.querySelector(".arr.l").addEventListener("click",()=>{go(i-1);auto()});
+  root.querySelector(".arr.r").addEventListener("click",()=>{go(i+1);auto()});
+  dots.addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b){go(+b.dataset.i);auto()}});
+  root.addEventListener("mouseenter",()=>paused=true);root.addEventListener("mouseleave",()=>paused=false);
+  root.addEventListener("focusin",()=>paused=true);root.addEventListener("focusout",()=>paused=false);
+  root.addEventListener("pointerdown",e=>{sx=e.clientX});
+  root.addEventListener("pointerup",e=>{if(sx===null)return;const d=e.clientX-sx;sx=null;if(Math.abs(d)>45){go(i+(d<0?1:-1));auto()}});
+  return {root,fill(list){n=list.length;if(i>=n)i=0;track.innerHTML=list.join("");dots.innerHTML=list.map((_,k)=>'<button type="button" data-i="'+k+'" aria-label="'+(k+1)+'" aria-current="'+(k===i)+'"></button>').join("");track.style.transform="translateX(-"+i*100+"%)"},auto};
+}
+const carAds=makeCar("car",5500),carRt=makeCar("car2",7000);
+function ads(){return COMP.filter(c=>c.plan===3&&(c.langs||[]).includes(lang.toUpperCase())).concat([{cta:true}])}
+function renderCar(){
+  const L=ads();
+  carAds.fill(L.map((c,i)=>(!c.cta&&c.photos&&c.photos[0])?
+   '<div class="sl sbn" data-id="'+esc(c.id)+'" role="group" aria-label="'+(i+1)+'/'+L.length+'"><img src="'+esc(c.photos[0])+'" alt="'+esc(c.name)+'" loading="eager"><span class="adtag">'+PLAN_TXT[lang].ad+'</span><button class="btn" type="button">'+T[lang].car_view+'</button></div>':
+   c.cta?
+   '<div class="sl" style="--c:#f4b400" role="group" aria-label="'+(i+1)+'/'+L.length+'"><div class="st"><span class="adtag">'+PLAN_TXT[lang].ad+'</span><h3>'+T[lang].car_cta_t+'</h3><p>'+T[lang].car_cta_p+'</p><a class="btn" href="empresa.html">'+T[lang].car_cta_b+'</a></div><div class="sem" aria-hidden="true">🐝</div></div>':
+   '<div class="sl" style="--c:'+CATS[c.cat].bg+'" data-id="'+esc(c.id)+'" role="group" aria-label="'+(i+1)+'/'+L.length+'"><div class="st"><span class="adtag">'+PLAN_TXT[lang].ad+'</span><h3>'+esc(c.name)+'</h3><p>'+esc(CATS[c.cat][lang])+' · '+esc(locText(c))+'</p><p>'+esc(desc(c))+'</p><button class="btn" type="button">'+T[lang].car_view+'</button></div><div class="sem" aria-hidden="true">'+CATS[c.cat].ic+'</div></div>'));
+}
+$("car").addEventListener("click",e=>{
+  if(e.target.closest("a,.arr,.dots"))return;
+  const s=e.target.closest(".sl");if(s&&s.dataset.id)openFull(s.dataset.id);
+});
+/* roteiros de exemplo feitos pela IA */
+const RT=[
+ {k:"tokyo",days:2,ic:"🗼",c:"#ff5d8f",photo:"photos/tokyo.jpg",stops:["Senso-ji","Shibuya Crossing","Tokyo Skytree","Meiji Jingu"]},
+ {k:"kansai",days:3,ic:"🏯",c:"#ff7b54",photo:"photos/kansai.jpg",stops:["Fushimi Inari Taisha","Kinkaku-ji","Nara Park","Dotonbori, Osaka"]},
+ {k:"hokkaido",days:3,ic:"❄️",c:"#35c1f1",photo:"photos/hokkaido.jpg",stops:["Odori Park, Sapporo","Nijo Market","Otaru Canal"]},
+ {k:"fuji",days:2,ic:"🗻",c:"#4cc9f0",photo:"photos/jp/fuji.jpg",stops:["Chureito Pagoda","Lake Kawaguchi","Oshino Hakkai"]},
+ {k:"yokohama",days:2,ic:"🌉",c:"#f72585",photo:"photos/jp/kamakura.jpg",stops:["Kamakura Great Buddha","Enoshima Island","Yokohama Chinatown"]},
+ {k:"chubu",days:2,ic:"🏯",c:"#ffb703",photo:"photos/jp/shirakawago.jpg",stops:["Nagoya Castle","Ghibli Park","Shirakawa-go"]},
+ {k:"hiroshima",days:2,ic:"🕊️",c:"#80ed99",photo:"photos/jp/miyajima.jpg",stops:["Peace Memorial Park","Itsukushima Shrine, Miyajima","Okonomimura"]},
+ {k:"fukuoka",days:2,ic:"🍜",c:"#ff9f1c",stops:["Dazaifu Tenmangu","Nakasu Yatai","Ohori Park"],photo:""},
+ {k:"okinawa",days:3,ic:"🏝️",c:"#2ec4b6",photo:"photos/jp/okinawa.jpg",stops:["Churaumi Aquarium","Cape Manza","Kokusai-dori"]}
+];
+const RTN={chubu:{pt:"Nagoya e Chubu",en:"Nagoya & Chubu",ja:"名古屋・中部",zh:"名古屋与中部",es:"Nagoya y Chubu"},fuji:{pt:"Monte Fuji",en:"Mount Fuji",ja:"富士山",zh:"富士山",es:"Monte Fuji"},yokohama:{pt:"Yokohama e Kamakura",en:"Yokohama & Kamakura",ja:"横浜・鎌倉",zh:"横滨与镰仓",es:"Yokohama y Kamakura"},hiroshima:{pt:"Hiroshima e Miyajima",en:"Hiroshima & Miyajima",ja:"広島・宮島",zh:"广岛与宫岛",es:"Hiroshima y Miyajima"},fukuoka:{pt:"Fukuoka (Kyushu)",en:"Fukuoka (Kyushu)",ja:"福岡（九州）",zh:"福冈（九州）",es:"Fukuoka (Kyushu)"},okinawa:{pt:"Okinawa",en:"Okinawa",ja:"沖縄",zh:"冲绳",es:"Okinawa"}};
+function rtName(k){return RTN[k]?RTN[k][lang]:(k==="tokyo"?prefName(k,lang):REGIONS.find(r=>r.k===k).n[lang])}
+const GAL=[["fuji","Mount Fuji"],["kinkaku","Kinkaku-ji"],["tokyotower","Tokyo Tower"],["dotonbori","Dotonbori"],["miyajima","Miyajima"],["sensoji","Senso-ji"],["shirakawago","Shirakawa-go"],["odori","Odori Park"],["arashiyama","Arashiyama"],["nara","Nara Park"],["himeji","Himeji Castle"],["shibuya","Shibuya Crossing"],["kamakura","Kamakura Buddha"],["nabana","Nabana no Sato"],["okinawa","Okinawa Coast"]];
+function renderGal(){
+  const X=T[lang];$("galTitle").textContent=X.gal_t;$("galSub").textContent=X.gal_s;
+  $("galRow").innerHTML=GAL.map(g=>'<img src="photos/jp/'+g[0]+'.jpg" alt="'+g[1]+'" loading="lazy" onerror="this.remove()">').join("");
+}
+function renderRt(){
+  carRt.fill(RT.map((r,i)=>'<div class="sl rt" style="--c:'+r.c+'" role="group" aria-label="'+(i+1)+'/'+RT.length+'"><img class="rtph" src="'+r.photo+'" alt="" loading="lazy" onerror="this.remove()" onload="this.parentNode.classList.add(\'hasph\')"><div class="st"><span class="adtag">🗺️ '+T[lang].rt_tag+'</span><h3>'+esc(rtName(r.k))+' · '+T[lang].rt_days(r.days)+'</h3><ul class="stl">'+r.stops.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>'+(r.credit?'<small class="rtcr">📷 '+esc(r.credit)+'</small>':'')+'<a class="btn" href="roteiro.html#r='+r.k+'">'+T[lang].rt_cta+'</a></div><div class="sem" aria-hidden="true">'+r.ic+'</div></div>'));
+}
+
+/* ---------- empresas ---------- */
+const CH=[["wa","WhatsApp"],["line","LINE"],["email","E-mail"]];
+function chNames(c){return CH.filter(([k])=>c.contacts&&c.contacts[k]).map(([,n])=>n)}
+function chHtml(c){
+  const out=CH.filter(([k])=>c.contacts&&c.contacts[k]).map(([k,n])=>{
+    const v=c.contacts[k];
+    if(typeof v==="string"&&k==="wa")return '<a href="https://wa.me/'+esc(v)+'?text='+encodeURIComponent(T[lang].wa_text)+'" target="_blank" rel="noopener noreferrer nofollow">WhatsApp</a>';
+    if(typeof v==="string"&&k==="line")return '<a href="https://line.me/ti/p/~'+encodeURIComponent(v)+'" target="_blank" rel="noopener noreferrer nofollow">LINE</a>';
+    if(typeof v==="string"&&k==="email")return '<span class="chx">'+esc(v)+'</span>';
+    return '<span class="chx">'+n+'</span>';
+  });
+  return out.length?'<div class="links">'+out.join("")+'</div>':"";
+}
+function chPills(c){
+  const o=[];
+  if(c.contacts&&c.contacts.wa){const v=c.contacts.wa;o.push(typeof v==="string"?'<a class="chp wa" href="https://wa.me/'+esc(v)+'?text='+encodeURIComponent(T[lang].wa_text)+'" target="_blank" rel="noopener noreferrer nofollow">'+SOC_ICON.wa+'WhatsApp</a>':'<span class="chp wa">'+SOC_ICON.wa+'WhatsApp</span>')}
+  if(c.contacts&&c.contacts.line){const v=c.contacts.line;o.push(typeof v==="string"?'<a class="chp line" href="https://line.me/ti/p/~'+encodeURIComponent(v)+'" target="_blank" rel="noopener noreferrer nofollow">'+SOC_ICON.line+'LINE</a>':'<span class="chp line">'+SOC_ICON.line+'LINE</span>')}
+  if(c.contacts&&c.contacts.email)o.push('<span class="chp email">'+SOC_ICON.mail+'E-mail</span>');
+  return o.join("");
+}
+function cardHtml(c){
+  const cat=CATS[c.cat],d=desc(c),ch=chPills(c),soc=socHtml((c.links||[]).filter(l=>socKind(l)!=="wa"));
+  const cover=(c.plan>=2&&c.photos&&c.photos[0])?'<img class="cover" src="'+esc(c.photos[0])+'" alt="">':'';
+  return '<div class="card cd'+(c.plan===3?' top3':'')+'" data-id="'+esc(c.id)+'" style="--c:'+cat.bg+'">'+cover+
+   '<div class="cd-top">'+logoHtml(c)+'<div class="cd-t"><h3>'+esc(c.name)+'</h3><div class="cd-bd">'+badgeHtml(c)+pb(c)+'</div><span class="cd-cat">'+cat.ic+' '+esc(cat[lang])+'</span></div></div>'+
+   '<div class="cd-body"><div class="cd-loc">📍 '+esc(locText(c))+'</div>'+
+   (d?'<div class="cd-d">'+esc(d)+'</div>':'')+
+   ((c.langs&&c.langs.length)?'<div class="cd-row"><span class="ic" aria-hidden="true">🌐</span>'+flagsHtml(c.langs)+'</div>':'')+
+   ((ch||soc)?'<div class="cd-contact">'+ch+soc+'</div>':'')+
+   '<button class="btn cd-cta" type="button" data-send="'+esc(c.id)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.7 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>'+T[lang].send+'</button></div></div>';
+}
+function toText(){return current?T[lang].to+current.name+(chNames(current).length?" · "+T[lang].via+chNames(current).join(", "):""):""}
+function logoHtml(c){return c.logo?'<img class="logoimg" src="'+esc(c.logo)+'" alt="">':'<div class="logoimg ini">'+esc((c.mine?c.name:c.name.replace(/^Exemplo\s+/,"")).trim().charAt(0).toUpperCase()||"?")+'</div>'}
+function linksHtml(c){
+  if(!c.links||!c.links.length)return"";
+  return '<div class="links">'+c.links.map(l=>'<a href="'+esc(l.url)+'" target="_blank" rel="noopener noreferrer nofollow">'+esc(l.label)+'</a>').join("")+'</div>';
+}
+function desc(c){return (c.d&&(c.d[lang]||c.d.en||c.d.pt))||""}
+function locText(c){if(c.mode==="online")return modeT(lang).all;const base=c.pref==="all"?T[lang].all_japan:(c.cityName?c.cityName+", ":"")+prefName(c.pref,lang);return c.mode==="both"?base+" · "+modeT(lang).online:base}
+let onlineF=false;const physAll=c=>c.pref==="all";
+function badgeHtml(c){return c.mine?'<span class="badge">'+T[lang].mine+'</span>':(c.remote?'':'<span class="badge">'+T[lang].sample+'</span>')}
+function pb(c){const b=planBadge(c.plan,lang);return b?'<span class="pbadge p'+c.plan+'">'+b+'</span>':""}
+function filtered(){
+  const q=$("q").value.trim().toLowerCase(),qc=q?matchCats(q):[],rp=region?REGIONS.find(r=>r.k===region).prefs:null;
+  return COMP.filter(c=>(!cat||c.cat===cat)&&(!onlineF||c.mode==="online"||c.mode==="both")&&(!pref||c.pref===pref||physAll(c))&&(!rp||rp.includes(c.pref)||physAll(c))&&(!q||qc.includes(c.cat)||(c.name+" "+Object.values(CATS[c.cat]).join(" ")+" "+Object.values(c.d||{}).join(" ")+" "+c.cityName+" "+prefName(c.pref,"en")).toLowerCase().includes(q))).sort(planSort);
+}
+function renderFilters(){
+  const f=[];
+  $("catban").innerHTML=cat?'<div class="catban" style="--c:'+CATS[cat].bg+'"><span class="ti" style="--c:'+CATS[cat].bg+'" aria-hidden="true">'+CATS[cat].ic+'</span><div><h2>'+esc(CATS[cat][lang])+'</h2><small>'+esc(T[lang].found(filtered().length))+'</small></div></div>':'';
+  if(cat)f.push('<button type="button" data-x="cat">'+CATS[cat].ic+' '+esc(CATS[cat][lang])+' ✕</button>');
+  if(region){const r=REGIONS.find(x=>x.k===region);f.push('<button type="button" data-x="region">'+esc(r.n[lang])+' ✕</button>')}
+  if(pref)f.push('<button type="button" data-x="pref">'+esc(prefName(pref,lang))+' ✕</button>');
+  if($("q").value.trim())f.push('<button type="button" data-x="q">“'+esc($("q").value.trim())+'” ✕</button>');
+  if(onlineF)f.push('<button type="button" data-x="mode">'+modeT(lang).pill+' ✕</button>');
+  if(f.length>1)f.push('<button type="button" class="ghost" data-x="all">'+T[lang].clear+'</button>');
+  if(!onlineF)f.unshift('<button type="button" class="ghost" data-x="mode" aria-pressed="false">'+modeT(lang).pill+'</button>');
+  $("afil").innerHTML=f.join("");
+}
+function renderList(){
+  const rows=filtered();renderFilters();
+  if(!COS_LOADED){$("count").textContent="";$("list").innerHTML='<div class="empty" aria-live="polite">'+T[lang].loading+'</div>';return}
+  $("count").textContent=T[lang].found(rows.length);
+  trackSearch(rows.length);
+  $("list").innerHTML=rows.length?rows.map(cardHtml).join(""):emptyHtml();
+}
+let _st=null;function trackSearch(n){const q=($("q").value||"").trim();if(!q&&!cat&&!pref&&!region&&!onlineF)return;clearTimeout(_st);_st=setTimeout(()=>hfTrack("search",{term:q.slice(0,60),category:cat,region:pref||region,results:n,no_results:n===0?1:0}),900)}
+function emptyHtml(){const X=T[lang];return '<div class="empty emp2"><p><b>'+X.empty_t+'</b></p><form id="demForm" class="demf" novalidate><input id="demC" type="text" maxlength="120" autocomplete="email" aria-label="'+esc(X.empty_ph)+'" placeholder="'+esc(X.empty_ph)+'"><label class="chk"><input id="demK" type="checkbox"> <span>'+X.empty_ck+' <a href="privacidade.html">'+X.empty_pv+'</a>.</span></label><button class="btn" type="submit">'+X.empty_btn+'</button><p class="err" id="demE" role="alert" hidden>'+X.empty_er+'</p></form><p class="hint"><a href="contato.html">'+X.empty_ref+'</a> · <a href="contato.html">'+X.empty_talk+'</a></p></div>'}
+$("list").addEventListener("submit",async e=>{
+  const f=e.target.closest("#demForm");if(!f)return;e.preventDefault();
+  const v=$("demC").value.trim(),ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)||/^\+?[\d\s\-()]{8,20}$/.test(v);
+  if(!ok||!$("demK").checked){$("demE").hidden=false;return}
+  $("demE").hidden=true;f.querySelector("button").disabled=true;
+  const done=await sbDemand({cat:cat||"",region:pref||region||"",term:($("q").value||"").trim().slice(0,80),lang,contact:v,consent:true});
+  if(done)hfTrack("empty_state_signup",{category:cat,region:pref||region});if(done)f.outerHTML='<p role="status"><b>'+T[lang].empty_ok+'</b></p>';else{f.querySelector("button").disabled=false;$("demE").hidden=false}
+});
+$("afil").addEventListener("click",e=>{
+  const b=e.target.closest("[data-x]");if(!b)return;const x=b.dataset.x;
+  if(x==="cat")cat="";if(x==="region"){region="";pref=""}if(x==="pref")pref="";if(x==="q")$("q").value="";if(x==="mode")onlineF=!onlineF;
+  if(x==="all"){cat="";region="";pref="";onlineF=false;$("q").value=""}
+  renderTiles();renderMap();renderList();
+});
+$("searchForm").addEventListener("submit",e=>{e.preventDefault();renderList();goResults()});
+$("q").addEventListener("input",renderList);
+
+/* ---------- contador de visitas ----------
+   Um contador de verdade precisa de um servidor (vamos ligar no Supabase).
+   Por enquanto conta as visitas deste aparelho, só para testar o visual.
+   Se preencher COUNTER_URL com um serviço de contagem, ele passa a ser global. */
+const COUNTER_URL="";
+let visitCount=null,visitReal=false;
+async function loadVisits(){
+  if(COUNTER_URL){try{const j=await (await fetch(COUNTER_URL)).json();if(typeof j.count==="number"){visitCount=j.count;visitReal=true}}catch(e){}}
+  if(visitCount===null){const g=await sbVisits();if(g!==null){visitCount=g;visitReal=true}}
+  if(visitCount===null){
+    let n=lsGet("hf-visits",0)||0,seen=false;
+    try{seen=sessionStorage.getItem("hf-seen")==="1";sessionStorage.setItem("hf-seen","1")}catch(e){}
+    if(!seen){n++;lsSet("hf-visits",n)}
+    visitCount=n;
+  }
+  renderVisits();
+}
+function renderVisits(){
+  return; /* contador interno: segue contando, mas não é exibido ao público */
+  if(visitCount===null)return;
+  $("visits").innerHTML='👣 <span>'+T[lang].visits+': <b>'+visitCount.toLocaleString(HTML_LANG[lang])+'</b></span>'+(visitReal?'':' <small>('+T[lang].visits_demo+')</small>');
+}
+
+/* ---------- card em tela cheia ---------- */
+function mapsQ(a){return encodeURIComponent(a)}
+function renderFull(){
+  if(!current)return;const c=current,X=T[lang],rich=c.plan>=2;
+  $("fBarName").textContent=c.name;
+  const gal=rich&&c.photos&&c.photos.length?'<div class="gal" aria-label="'+esc(X.photos_t)+'">'+c.photos.map((u,i)=>'<img src="'+esc(u)+'" alt="'+esc(c.name)+' '+(i+1)+'" loading="lazy">').join("")+'</div>':'';
+  const addr=rich&&c.address?'<div class="fsec"><h4>'+X.addr_t+'</h4><div class="addr">📍 '+esc(c.address)+'</div><iframe class="gmap" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map" src="https://www.google.com/maps?q='+mapsQ(c.address)+'&output=embed"></iframe><a class="btn ghost" style="margin-top:10px" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query='+mapsQ(c.address)+'">'+X.open_map+'</a></div>':'';
+  $("fBody").innerHTML=gal+'<div class="fhead">'+logoHtml(c)+'<div><h2>'+esc(c.name)+'</h2><div class="meta">'+CATS[c.cat].ic+' '+esc(CATS[c.cat][lang])+' · '+esc(locText(c))+'</div>'+badgeHtml(c).replace('class="badge"','class="badge" style="margin:0"')+pb(c)+'</div></div>'
+   +'<div class="fsec"><h4>'+X.about+'</h4><div>'+(desc(c)?esc(desc(c)):'<span style="color:var(--muted)">'+X.no_desc+'</span>')+'</div></div>'
+   +'<div class="fsec"><h4>'+X.f_langs+'</h4>'+flagsHtml(c.langs)+'</div>'
+   +(chNames(c).length?'<div class="fsec"><h4>'+X.ch_title+'</h4>'+chHtml(c)+'</div>':'')
+   +(c.links&&c.links.length?'<div class="fsec"><h4>'+X.links_lbl+'</h4>'+socHtml(c.links,true)+'</div>':'')
+   +addr
+   +(rich&&c.remote&&c.rid?'<div class="fsec" id="socBox"><h4>'+X.engage_t+'</h4><div class="skel"></div></div>':'');
+  if(rich&&c.remote&&c.rid)loadSocial(c);
+}
+/* visitas, curtidas e comentários (planos 2 e 3) */
+async function loadSocial(c){
+  await sbCoHit(c.rid);
+  const [st,cm]=await Promise.all([sbCoStats(c.rid),sbCoComments(c.rid)]);
+  if(!current||current.id!==c.id||!$("socBox"))return;
+  drawSocial(c,st||{views:0,likes:0,comments:cm.length,liked:false},cm);
+}
+function drawSocial(c,st,cm){
+  st=Array.isArray(st)?(st[0]||{}):(st||{});st={views:Number(st.views)||0,likes:Number(st.likes)||0,liked:!!st.liked};
+  const X=T[lang],on=!!sbSess(),box=$("socBox");if(!box)return;
+  const me=(lsGet("hf-user",null)||{}).name||"";
+  box.dataset.rid=c.rid;box.dataset.likes=st.likes;box.dataset.liked=st.liked?1:0;
+  box.innerHTML='<h4>'+X.engage_t+'</h4>'
+   +'<div class="stats"><span class="stv">👁 <b>'+Number(st.views).toLocaleString(HTML_LANG[lang])+'</b> '+X.views_l+'</span>'
+   +'<button type="button" class="likebtn'+(st.liked?' on':'')+'" data-like="1" aria-pressed="'+(!!st.liked)+'"><span class="hrt">'+(st.liked?'❤️':'🤍')+'</span> <b>'+Number(st.likes)+'</b></button>'
+   +'<span class="stv">💬 <b>'+cm.length+'</b></span></div>'
+   +(on?'<form class="cform" id="cForm"><textarea id="cText" maxlength="500" rows="2" placeholder="'+esc(X.cmt_ph)+'"></textarea><button class="btn" type="submit">'+X.cmt_send+'</button></form>'
+       :'<a class="btn ghost" href="roteiro.html">'+X.login_to+'</a>')
+   +'<div class="clist">'+(cm.length?cm.map(m=>'<div class="cmt"><div class="ch1"><b>'+esc(m.author)+'</b><small>'+esc(new Date(m.at).toLocaleDateString(HTML_LANG[lang]))+'</small>'+(m.mine?'<button type="button" class="cdel" data-del="'+esc(m.id)+'" aria-label="'+esc(X.cmt_del)+'">✕</button>':'')+'</div><p>'+esc(m.body)+'</p></div>').join(""):'<p class="nocmt">'+X.cmt_none+'</p>')+'</div>';
+  const f=$("cForm");
+  if(f)f.addEventListener("submit",async e=>{e.preventDefault();const t=$("cText").value.trim();if(!t)return;
+    const b=f.querySelector("button");b.disabled=true;
+    const ok=await sbCoComment(c.rid,me||X.guest,t);b.disabled=false;
+    if(!ok){alert(X.cmt_err);return}
+    const [s2,c2]=await Promise.all([sbCoStats(c.rid),sbCoComments(c.rid)]);if(current&&current.id===c.id)drawSocial(c,s2||st,c2)});
+}
+$("fBody").addEventListener("click",async e=>{
+  const box=$("socBox");if(!box||!current)return;
+  const lk=e.target.closest("[data-like]"),dl=e.target.closest("[data-del]");
+  if(lk){
+    if(!sbSess()){location.href="roteiro.html";return}
+    const was=box.dataset.liked==="1",n=+box.dataset.likes+(was?-1:1);
+    box.dataset.liked=was?0:1;box.dataset.likes=n;lk.classList.toggle("on",!was);lk.setAttribute("aria-pressed",String(!was));
+    lk.querySelector(".hrt").textContent=was?"🤍":"❤️";lk.querySelector("b").textContent=n;
+    if(!await sbCoLike(box.dataset.rid,!was)){box.dataset.liked=was?1:0;box.dataset.likes=n+(was?1:-1);lk.classList.toggle("on",was);lk.querySelector(".hrt").textContent=was?"❤️":"🤍";lk.querySelector("b").textContent=box.dataset.likes}
+  }
+  if(dl&&confirm(T[lang].cmt_del+"?")){
+    if(await sbCoDelComment(dl.dataset.del)){const c=current,[s2,c2]=await Promise.all([sbCoStats(c.rid),sbCoComments(c.rid)]);if(current&&current.id===c.id)drawSocial(c,s2||{views:0,likes:0,comments:0,liked:false},c2)}
+  }
+});
+function openFull(id){current=COMP.find(c=>String(c.id)===String(id));if(!current)return;hfTrack("view_business",{business:current.name,category:current.cat,region:current.pref});renderFull();$("full").classList.add("on");$("full").scrollTop=0;document.body.style.overflow="hidden"}
+function closeFull(){$("full").classList.remove("on");document.body.style.overflow="";if(/^#c=/.test(location.hash))history.replaceState(null,"",location.pathname+location.search)}
+function openMsg(){$("mTo").textContent=toText();$("msgOk").hidden=true;$("pv").hidden=true;$("overlay").classList.add("on")}
+$("list").addEventListener("click",e=>{
+  const b=e.target.closest("[data-send]");
+  if(b){current=COMP.find(c=>String(c.id)===b.dataset.send);openMsg();return}
+  if(e.target.closest("a,button"))return;
+  const c=e.target.closest(".card");if(c)openFull(c.dataset.id);
+});
+$("fBack").addEventListener("click",closeFull);
+$("fSend").addEventListener("click",()=>{hfTrack("click_message",{business:current&&current.name});openMsg()});
+$("mCancel").addEventListener("click",()=>$("overlay").classList.remove("on"));
+$("overlay").addEventListener("click",e=>{if(e.target.id==="overlay")$("overlay").classList.remove("on")});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if($("overlay").classList.contains("on"))$("overlay").classList.remove("on");else closeFull()}});
+function openFromHash(){const m=/^#c=(.+)$/.exec(location.hash);if(m)openFull(decodeURIComponent(m[1]))}
+addEventListener("hashchange",openFromHash);
+
+/* ---------- mensagem + prévia do que a empresa recebe ---------- */
+const LN={pt:"Português",en:"English",ja:"日本語",zh:"中文",es:"Español"},VIA={whatsapp:"WhatsApp",line:"LINE",email:"E-mail"};
+const TPL={
+  ja:o=>"📩 Hachi Findからの新しいご依頼\nご依頼番号："+o.code+"\nお客様："+o.name+"\nお客様の言語："+o.lang+"\n連絡方法："+o.via+" "+o.contact+"\nご依頼内容：\n"+o.msg+"\n\n※お客様へ直接ご返信ください。",
+  pt:o=>"📩 Novo pedido pelo Hachi Find\nCódigo: "+o.code+"\nCliente: "+o.name+"\nIdioma do cliente: "+o.lang+"\nContato: "+o.via+" "+o.contact+"\nPedido:\n"+o.msg+"\n\nResponda direto ao cliente.",
+  zh:o=>"📩 来自 Hachi Find 的新需求\n编号："+o.code+"\n客户："+o.name+"\n客户语言："+o.lang+"\n联系方式："+o.via+" "+o.contact+"\n需求内容：\n"+o.msg+"\n\n请直接回复客户。",
+  en:o=>"📩 New request from Hachi Find\nCode: "+o.code+"\nCustomer: "+o.name+"\nCustomer language: "+o.lang+"\nContact: "+o.via+" "+o.contact+"\nRequest:\n"+o.msg+"\n\nPlease reply directly to the customer."
+};
+$("msgForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const L=current.langs,tl=L.includes("JA")?"ja":L.includes("PT")?"pt":L.includes("ZH")?"zh":"en";
+  const o={code:"HF-"+(1000+Math.floor(Math.random()*9000)),name:$("m-name").value.trim(),lang:LN[lang],via:VIA[$("m-via").value],contact:$("m-contact").value.trim(),msg:$("m-msg").value.trim()};
+  $("pvT").textContent=T[lang].pv_title;$("pvB").textContent=TPL[tl](o);$("pv").hidden=false;
+  $("msgOk").textContent=T[lang].sent;$("msgOk").hidden=false;$("m-msg").value="";
+  $("pv").scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+
+/* ---------- idioma ---------- */
+function applyLang(){
+  markLang(lang);
+  renderGal();
+  if(window.evRender)evRender();
+  document.querySelectorAll("[data-i18n]").forEach(e=>{const v=T[lang][e.dataset.i18n];if(typeof v==="string")e.textContent=v});
+  document.querySelectorAll("[data-i18n-ph]").forEach(e=>e.placeholder=T[lang][e.dataset.i18nPh]||"");
+  $("jmap").setAttribute("aria-label",T[lang].map_title);
+  renderTiles();renderMap();renderCar();renderRt();renderList();renderVisits();
+  if(current){$("mTo").textContent=toText();if($("full").classList.contains("on"))renderFull()}
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-lang]");if(!b)return;lang=b.dataset.lang;saveLang(lang);applyLang()});
+initChrome();
+window.onCompaniesLoaded=()=>{COMP=allCompanies();renderCar();renderMap();renderList()};
+applyLang();carAds.auto();carRt.auto();loadVisits();openFromHash();sbLoadCompanies();
+addEventListener("scroll",()=>$("toTop").classList.toggle("on",scrollY>700),{passive:true});
+$("toTop").addEventListener("click",()=>scrollTo({top:0,behavior:"smooth"}));
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

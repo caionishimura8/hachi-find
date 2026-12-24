@@ -1,3 +1,15 @@
+/* ===== Medição (GA4). Cole o ID de medição (G-XXXXXXXXXX) em GA_ID para ativar. Sem ID, nada é carregado nem enviado. ===== */
+const GA_ID="";
+window.dataLayer=window.dataLayer||[];
+function hfTrack(name,params){
+  if(!GA_ID)return;
+  try{if(typeof window.gtag==="function")window.gtag("event",name,Object.assign({lang:window.__hl||""},params||{}))}catch(e){}
+}
+if(GA_ID&&/^G-[A-Z0-9]{6,14}$/.test(GA_ID)){
+  window.gtag=function(){window.dataLayer.push(arguments)};
+  const g=document.createElement("script");g.async=true;g.src="https://www.googletagmanager.com/gtag/js?id="+GA_ID;document.head.appendChild(g);
+  window.gtag("js",new Date());window.gtag("config",GA_ID,{anonymize_ip:true});
+}
 /* Hachi Find: partes compartilhadas entre as páginas (idiomas, menu, logo, listas) */
 const LANGS=[{c:"pt",f:"🇧🇷",n:"Português"},{c:"en",f:"🇺🇸",n:"English"},{c:"ja",f:"🇯🇵",n:"日本語"},{c:"zh",f:"🇨🇳",n:"中文"},{c:"es",f:"🇪🇸",n:"Español"}];
 const HTML_LANG={pt:"pt-BR",en:"en",ja:"ja",zh:"zh-CN",es:"es"};
@@ -64,13 +76,25 @@ function setSeo(lang){
   }catch(e){}
 }
 function pickLang(supported){
+  try{const pm=/^\/(pt|en|ja|zh|es)\//.exec(location.pathname);if(pm&&supported.includes(pm[1])){localStorage.setItem("hf-lang",pm[1]);return pm[1]}}catch(e){}
   try{const q=new URLSearchParams(location.search).get("lang");if(q&&supported.includes(q)){localStorage.setItem("hf-lang",q);return q}}catch(e){}
   try{const s=localStorage.getItem("hf-lang");if(s&&supported.includes(s))return s}catch(e){}
   const list=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""]);
   for(const l of list){const c=String(l).toLowerCase().slice(0,2);if(supported.includes(c))return c}
   return "en";
 }
-function saveLang(l){try{localStorage.setItem("hf-lang",l)}catch(e){}}
+function saveLang(l){
+  try{localStorage.setItem("hf-lang",l)}catch(e){}
+  hfTrack("language_change",{to:l});
+  try{const m=/^\/(pt|en|ja|zh|es)\/(.*)$/.exec(location.pathname);if(m&&m[1]!==l){location.replace("/"+l+"/"+m[2]+location.search+location.hash)}}catch(e){}
+}
+document.addEventListener("click",e=>{
+  const a=e.target.closest&&e.target.closest("a[href]");if(!a)return;
+  {const u=a.getAttribute("href")||"";if(/wa\.me|whatsapp/.test(u))hfTrack("click_whatsapp");else if(/^tel:/.test(u))hfTrack("click_phone");else if(/^mailto:/.test(u))hfTrack("click_email");else if(/line\.me/.test(u))hfTrack("click_line")}
+  const h=a.getAttribute("href"),m=/^\/(pt|en|ja|zh|es)\//.exec(location.pathname);
+  if(!m||!h||/^(https?:|mailto:|tel:|#|\/|data:|javascript:)/.test(h)||/\.(png|jpe?g|webp|pdf|xml|txt)(\?|#|$)/i.test(h))return;
+  a.setAttribute("href","/"+m[1]+"/"+h);
+},true);
 
 function closeMenus(){
   document.querySelectorAll(".langmenu .lm-list").forEach(l=>l.hidden=true);

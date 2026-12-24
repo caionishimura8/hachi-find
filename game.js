@@ -223,7 +223,7 @@ function pickForRegion(r,need,favs,ints){
   pool.forEach(id=>{if(picks.length<need&&!picks.includes(id))picks.push(id)});
   return picks;
 }
-function generateTrip(){
+function generateTrip(){hfTrack("itinerary_start");
   const P=parseAsk(B.ask),favs=new Set([...B.favs,...P.favs]),ints=new Set([...B.ints,...P.ints]);
   const rset=new Set(B.regs);P.regs.forEach(r=>rset.add(r));favs.forEach(id=>rset.add(PL[id].r));
   const regs=Object.keys(RG).filter(r=>rset.has(r));
@@ -239,7 +239,7 @@ function generateTrip(){
   });
   const missing=addPartners(days,regs,B.ask);
   const tr={id:"t"+Date.now(),regions:regs,region:regs[0],created:Date.now(),short,days,missing,who:P.who||B.who,ask:B.ask.trim().slice(0,300),got:[...P.favs].filter(id=>days.some(d=>d.stops.some(x=>x.id===id)))};
-  user.trips.unshift(tr);user.trips=user.trips.slice(0,10);gOpen=tr.id;
+  user.trips.unshift(tr);user.trips=user.trips.slice(0,10);gOpen=tr.id;hfTrack("itinerary_created",{regions:regs.length,days:days.length});
   const m=missions();m.gen++;bumpStreak();
   giveBadge("first");if(user.trips.length>=3)giveBadge("three");if(regs.length>=2)giveBadge("multi");
   save();checkMissions();

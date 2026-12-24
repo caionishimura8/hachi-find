@@ -277,7 +277,7 @@ $("bizForm").addEventListener("submit",async e=>{
   const langs=[$("b-pt").checked&&"PT",$("b-en").checked&&"EN",$("b-ja").checked&&"JA",$("b-zh").checked&&"ZH",$("b-es").checked&&"ES"].filter(Boolean);
   const text=$("b-desc").value.trim();
   const co={id:"c"+Date.now(),name,cat:$("b-cat").value,pref:$("b-all").checked?"all":$("b-pref").value,mode:$("b-mode").value,cityName:$("b-all").checked?"":$("b-cityname").value.trim(),plan,langs:langs.length?langs:["PT"],d:{pt:text,en:text,ja:text,zh:text,es:text},logo:pendingLogo,photos:plan>=2?pendingPhotos.slice(0,4):[],address:plan>=2?$("b-address").value.trim().slice(0,160):"",links,contacts:{line:lineId,wa:wa,email:mail},mine:true};
-  const sent=await sbRegisterCompany(co);
+  const sent=await sbRegisterCompany(co);if(sent)hfTrack("business_signup_submit",{plan:co.plan,category:co.cat,region:co.pref});
   if(!sent){const list=lsGet("hf-companies",[])||[];list.push(co);lsSet("hf-companies",list.slice(-20))}
   $("bizForm").hidden=true;$("doneMsg").textContent=sent?T[lang].registered_ok:T[lang].registered;$("done").hidden=false;$("payBox").hidden=false;window.scrollTo({top:0,behavior:"smooth"});
 });
@@ -307,6 +307,7 @@ document.addEventListener("click",e=>{const b=e.target.closest(".cpy");if(!b)ret
   try{navigator.clipboard.writeText(b.dataset.cp).then(done,done)}catch(x){done()}});
 initChrome();
 applyLang();
+{let st=false;const f=document.getElementById("bizForm");if(f)f.addEventListener("input",()=>{if(!st){st=true;hfTrack("business_signup_start")}})}
 </script>
 </body>
 </html>
