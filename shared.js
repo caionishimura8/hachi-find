@@ -141,7 +141,7 @@ function markFooter(lang){
   const T=MENU_TXT[lang]||MENU_TXT.en,f=document.querySelector(".sitefoot");if(!f)return;
   f.querySelectorAll("[data-fk]").forEach(a=>a.textContent=T[a.dataset.fk]);
   const o={pt:"Responsável",en:"Operator",ja:"運営責任者",zh:"负责人",es:"Responsable"}[lang]||"Operator";
-  f.querySelector(".sf-own").textContent="© 2026 Hachi Find · "+o+": "+SITE.owner+" · "+SITE.email;
+  f.querySelector(".sf-own").textContent="© 2026 Hachi Find";
 }
 function hfUser(){try{const s=JSON.parse(localStorage.getItem("hf-sb")||"null");if(!s||!(s.access_token||s.email||s.user))return null;const u=JSON.parse(localStorage.getItem("hf-user")||"null");return {name:(u&&u.name)||s.email||(s.user&&s.user.email)||""}}catch(e){return null}}
 const ST_TXT={pt:{on:"Online",in:"Entrar",hi:"Você está online"},en:{on:"Online",in:"Log in",hi:"You are online"},ja:{on:"オンライン",in:"ログイン",hi:"オンライン中"},zh:{on:"在线",in:"登录",hi:"您在线"},es:{on:"En línea",in:"Entrar",hi:"Estás en línea"}};
