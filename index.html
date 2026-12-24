@@ -680,6 +680,7 @@ async function loadSocial(c){
   drawSocial(c,st||{views:0,likes:0,comments:cm.length,liked:false},cm);
 }
 function drawSocial(c,st,cm){
+  st=Array.isArray(st)?(st[0]||{}):(st||{});st={views:Number(st.views)||0,likes:Number(st.likes)||0,liked:!!st.liked};
   const X=T[lang],on=!!sbSess(),box=$("socBox");if(!box)return;
   const me=(lsGet("hf-user",null)||{}).name||"";
   box.dataset.rid=c.rid;box.dataset.likes=st.likes;box.dataset.liked=st.liked?1:0;
