@@ -152,8 +152,8 @@ function buildStatus(){
 function markStatus(lang){
   const a=document.querySelector(".ustat");if(!a)return;
   const T=ST_TXT[lang]||ST_TXT.en,u=hfUser();
-  if(u){document.querySelectorAll(".mn-login").forEach(x=>x.hidden=true);a.href="roteiro.html";const n=String(u.name||"").split(/[ @]/)[0].slice(0,14).replace(/[<>&"]/g,"");a.className="ustat on";a.title=T.hi;a.innerHTML='<i class="dot" aria-hidden="true"></i><span><b>'+T.on+'</b>'+(n?'<em class="un"> · '+n+'</em>':'')+'</span>'}
-  else{a.href="roteiro.html#login";a.className="ustat off";document.querySelectorAll(".mn-login").forEach(x=>{x.hidden=false;x.textContent="🔑 "+T.in+" · "+({pt:"salve seus roteiros",en:"save your trips",ja:"旅程を保存",zh:"保存行程",es:"guarda tus rutas"}[lang]||"")});a.title=T.in;a.innerHTML='<i class="dot" aria-hidden="true"></i><span>'+T.in+'</span>'}
+  if(u){{const tl=document.getElementById("tabLogin");if(tl){tl.href="roteiro.html";tl.querySelector("i").textContent="👤";tl.querySelector("span").textContent=String(u.name||T.on).split(/[ @]/)[0].slice(0,10)}}document.querySelectorAll(".mn-login").forEach(x=>x.hidden=true);a.href="roteiro.html";const n=String(u.name||"").split(/[ @]/)[0].slice(0,14).replace(/[<>&"]/g,"");a.className="ustat on";a.title=T.hi;a.innerHTML='<i class="dot" aria-hidden="true"></i><span><b>'+T.on+'</b>'+(n?'<em class="un"> · '+n+'</em>':'')+'</span>'}
+  else{{const tl=document.getElementById("tabLogin");if(tl){tl.href="roteiro.html#login";tl.querySelector("i").textContent="🔑";tl.querySelector("span").textContent=T.in}}a.href="roteiro.html#login";a.className="ustat off";document.querySelectorAll(".mn-login").forEach(x=>{x.hidden=false;x.textContent="🔑 "+T.in+" · "+({pt:"salve seus roteiros",en:"save your trips",ja:"旅程を保存",zh:"保存行程",es:"guarda tus rutas"}[lang]||"")});a.title=T.in;a.innerHTML='<i class="dot" aria-hidden="true"></i><span>'+T.in+'</span>'}
 }
 function closeDrawer(){const m=document.querySelector(".mn-root");if(!m)return;m.classList.remove("open");m.querySelector(".mn-btn").setAttribute("aria-expanded","false");document.body.classList.remove("mn-lock")}
 function buildMenu(el){
@@ -185,9 +185,8 @@ function buildNav(){
   if(hr&&!document.querySelector(".hnav")){const n=document.createElement("nav");n.className="hnav";n.setAttribute("aria-label","Hachi Find");n.innerHTML=NAVS.map(x=>'<a href="'+x[0]+'" data-tk="'+x[1]+'"'+(x[0].split("#")[0]===page&&!x[0].includes("#")?' aria-current="page"':'')+'></a>').join("");hr.parentNode.insertBefore(n,hr)}
   if(!document.querySelector(".tabbar")){
     const t=document.createElement("nav");t.className="tabbar";t.setAttribute("aria-label","Hachi Find");
-    t.innerHTML=TABS.map(x=>'<a href="'+x[1]+'" data-tk="'+x[2]+'"'+(cur(x[1])?' aria-current="page"':'')+'><i>'+x[0]+'</i><span></span></a>').join("")+'<button type="button" data-tk="t_more" id="tabMore"><i>☰</i><span></span></button>';
+    t.innerHTML=TABS.map(x=>'<a href="'+x[1]+'" data-tk="'+x[2]+'"'+(cur(x[1])?' aria-current="page"':'')+'><i>'+x[0]+'</i><span></span></a>').join("")+'<a href="roteiro.html#login" id="tabLogin"><i>🔑</i><span>Login</span></a>';
     document.body.appendChild(t);document.body.classList.add("hastab");
-    t.querySelector("#tabMore").addEventListener("click",e=>{e.stopPropagation();const b=document.querySelector(".mn-btn");if(b)b.click()});
   }
 }
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDrawer()});
