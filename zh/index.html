@@ -598,7 +598,7 @@ function chPills(c){
 }
 function cardHtml(c){
   const cat=CATS[c.cat],d=desc(c),ch=chPills(c),soc=socHtml((c.links||[]).filter(l=>socKind(l)!=="wa"));
-  const cover=(c.plan>=2&&c.photos&&c.photos[0])?'<img class="cover" src="'+esc(c.photos[0])+'" alt="">':'';
+  const cover='';
   return '<div class="card cd'+(c.plan===3?' top3':'')+'" data-id="'+esc(c.id)+'" style="--c:'+cat.bg+'">'+cover+
    '<div class="cd-top">'+logoHtml(c)+'<div class="cd-t"><h3>'+esc(c.name)+'</h3><div class="cd-bd">'+badgeHtml(c)+pb(c)+'</div><span class="cd-cat">'+cat.ic+' '+esc(cat[lang])+'</span></div></div>'+
    '<div class="cd-body"><div class="cd-loc">📍 '+esc(locText(c))+'</div>'+
