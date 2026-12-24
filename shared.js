@@ -53,7 +53,18 @@ const BEE='<svg class="bee" viewBox="0 10 200 150" width="44" height="33" aria-h
 function esc(t){return String(t).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
 function lsGet(k,def){try{const v=localStorage.getItem(k);return v===null?def:JSON.parse(v)}catch(e){return def}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+const SEO={"index": {"pt": ["Hachi Find — Empresas e serviços no Japão no seu idioma", "Encontre empresas no Japão e envie mensagem no seu idioma. A IA traduz e faz a ponte com a empresa."], "en": ["Hachi Find — Businesses and services in Japan, in your language", "Find businesses in Japan and message them in your language. AI translates and bridges the gap with the business."], "ja": ["Hachi Find｜日本の企業・サービスを、あなたの言語で", "日本在住の外国人の方が自国語で企業を探し、メッセージで問い合わせできるプラットフォーム。AIが翻訳して企業との橋渡しをします。"], "zh": ["Hachi Find — 用您的语言找到日本的商家与服务", "用您的语言查找日本商家并发送消息，AI 负责翻译并与商家沟通。"], "es": ["Hachi Find — Empresas y servicios en Japón, en tu idioma", "Encuentra empresas en Japón y escríbeles en tu idioma. La IA traduce y hace de puente con la empresa."]}, "roteiro": {"pt": ["Roteiros com IA para o Japão | Hachi Find", "Crie roteiros de viagem pelo Japão com IA — grátis, com cadastro rápido — e ajuste do seu jeito."], "en": ["AI trip planner for Japan | Hachi Find", "Build a Japan itinerary with AI — free, quick sign-up — and adjust it your way."], "ja": ["日本旅行のAIプランナー｜Hachi Find", "AIで日本の旅程を作成（無料・要登録）。自分好みに調整できます。"], "zh": ["日本 AI 行程规划 | Hachi Find", "用 AI 创建日本行程——免费，需快速注册——并按您的喜好调整。"], "es": ["Itinerarios con IA para Japón | Hachi Find", "Crea itinerarios por Japón con IA — gratis, con registro rápido — y ajústalos a tu manera."]}, "empresa": {"pt": ["Cadastro de empresa e planos | Hachi Find", "Cadastre sua empresa e receba pedidos de clientes em vários idiomas, já traduzidos."], "en": ["Business sign-up and plans | Hachi Find", "Register your business and receive customer requests in several languages, already translated."], "ja": ["企業登録とプラン｜Hachi Find", "企業を登録し、さまざまな言語のお客様からの問い合わせを翻訳済みで受け取れます。"], "zh": ["商家登记与套餐 | Hachi Find", "登记您的公司，接收多语言客户的已翻译需求。"], "es": ["Registro de empresa y planes | Hachi Find", "Registra tu empresa y recibe pedidos de clientes en varios idiomas, ya traducidos."]}, "sobre": {"pt": ["Sobre a Hachi Find", "Quem opera a Hachi Find e como a plataforma funciona."], "en": ["About Hachi Find", "Who runs Hachi Find and how the platform works."], "ja": ["Hachi Findについて", "Hachi Findの運営者とプラットフォームの仕組み。"], "zh": ["关于 Hachi Find", "Hachi Find 的运营者与平台运作方式。"], "es": ["Sobre Hachi Find", "Quién opera Hachi Find y cómo funciona la plataforma."]}, "contato": {"pt": ["Contato | Hachi Find", "Fale com a equipe da Hachi Find."], "en": ["Contact | Hachi Find", "Get in touch with the Hachi Find team."], "ja": ["お問い合わせ｜Hachi Find", "Hachi Findチームへのお問い合わせ。"], "zh": ["联系我们 | Hachi Find", "联系 Hachi Find 团队。"], "es": ["Contacto | Hachi Find", "Habla con el equipo de Hachi Find."]}, "termos": {"pt": ["Termos de uso | Hachi Find", "Termos de uso da plataforma Hachi Find."], "en": ["Terms of use | Hachi Find", "Terms of use of the Hachi Find platform."], "ja": ["利用規約｜Hachi Find", "Hachi Findの利用規約。"], "zh": ["使用条款 | Hachi Find", "Hachi Find 平台使用条款。"], "es": ["Términos de uso | Hachi Find", "Términos de uso de la plataforma Hachi Find."]}, "privacidade": {"pt": ["Política de privacidade | Hachi Find", "Como a Hachi Find trata os seus dados."], "en": ["Privacy policy | Hachi Find", "How Hachi Find handles your data."], "ja": ["プライバシーポリシー｜Hachi Find", "Hachi Findの個人情報の取り扱いについて。"], "zh": ["隐私政策 | Hachi Find", "Hachi Find 如何处理您的数据。"], "es": ["Política de privacidad | Hachi Find", "Cómo trata Hachi Find tus datos."]}};
+function setSeo(lang){
+  try{
+    const page=(location.pathname.split("/").pop()||"index.html").replace(".html","")||"index",D=SEO[page];if(!D)return;
+    const v=D[lang]||D.en,mk=(sel,attr,val)=>{let e=document.querySelector(sel);if(!e){e=document.createElement(sel.startsWith("link")?"link":"meta");const m=/\[(\w+)="([^"]+)"\]/.exec(sel);e.setAttribute(m[1],m[2]);document.head.appendChild(e)}e.setAttribute(attr,val)};
+    document.title=v[0];document.documentElement.lang={pt:"pt-BR",en:"en",ja:"ja",zh:"zh-CN",es:"es"}[lang]||"en";
+    mk('meta[name="description"]',"content",v[1]);mk('meta[property="og:title"]',"content",v[0]);mk('meta[property="og:description"]',"content",v[1]);
+    mk('meta[property="og:image"]',"content","https://hachifind.com/og-image.png");mk('meta[property="og:type"]',"content","website");mk('meta[name="twitter:card"]',"content","summary_large_image");
+  }catch(e){}
+}
 function pickLang(supported){
+  try{const q=new URLSearchParams(location.search).get("lang");if(q&&supported.includes(q)){localStorage.setItem("hf-lang",q);return q}}catch(e){}
   try{const s=localStorage.getItem("hf-lang");if(s&&supported.includes(s))return s}catch(e){}
   const list=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""]);
   for(const l of list){const c=String(l).toLowerCase().slice(0,2);if(supported.includes(c))return c}
@@ -74,7 +85,7 @@ function buildLangMenu(el){
   list.addEventListener("click",()=>closeMenus());
 }
 function markLang(lang){
-  window.__hl=lang;markMenu(lang);
+  window.__hl=lang;markMenu(lang);setSeo(lang);
   document.documentElement.lang=HTML_LANG[lang]||lang;
   const L=LANGS.find(x=>x.c===lang)||LANGS[1];
   document.querySelectorAll(".langmenu").forEach(m=>{
@@ -112,13 +123,13 @@ function hfUser(){try{const s=JSON.parse(localStorage.getItem("hf-sb")||"null");
 const ST_TXT={pt:{on:"Online",in:"Entrar",hi:"Você está online"},en:{on:"Online",in:"Log in",hi:"You are online"},ja:{on:"オンライン",in:"ログイン",hi:"オンライン中"},zh:{on:"在线",in:"登录",hi:"您在线"},es:{on:"En línea",in:"Entrar",hi:"Estás en línea"}};
 function buildStatus(){
   const hr=document.querySelector(".top .hdr-r");if(!hr||hr.querySelector(".ustat"))return;
-  const a=document.createElement("a");a.className="ustat";a.href="roteiro.html";hr.insertBefore(a,hr.firstChild);
+  const a=document.createElement("a");a.className="ustat";a.href="roteiro.html#login";hr.insertBefore(a,hr.firstChild);
 }
 function markStatus(lang){
   const a=document.querySelector(".ustat");if(!a)return;
   const T=ST_TXT[lang]||ST_TXT.en,u=hfUser();
-  if(u){const n=String(u.name||"").split(/[ @]/)[0].slice(0,14).replace(/[<>&"]/g,"");a.className="ustat on";a.title=T.hi;a.innerHTML='<i class="dot" aria-hidden="true"></i><span><b>'+T.on+'</b>'+(n?'<em class="un"> · '+n+'</em>':'')+'</span>'}
-  else{a.className="ustat off";a.title=T.in;a.innerHTML='<i class="dot" aria-hidden="true"></i><span>'+T.in+'</span>'}
+  if(u){a.href="roteiro.html";const n=String(u.name||"").split(/[ @]/)[0].slice(0,14).replace(/[<>&"]/g,"");a.className="ustat on";a.title=T.hi;a.innerHTML='<i class="dot" aria-hidden="true"></i><span><b>'+T.on+'</b>'+(n?'<em class="un"> · '+n+'</em>':'')+'</span>'}
+  else{a.href="roteiro.html#login";a.className="ustat off";a.title=T.in;a.innerHTML='<i class="dot" aria-hidden="true"></i><span>'+T.in+'</span>'}
 }
 function closeDrawer(){const m=document.querySelector(".mn-root");if(!m)return;m.classList.remove("open");m.querySelector(".mn-btn").setAttribute("aria-expanded","false");document.body.classList.remove("mn-lock")}
 function buildMenu(el){
@@ -198,23 +209,23 @@ const PLAN_TXT={
  pt:{once:"uma única vez",zero:"Sem mensalidade",free:"1º mês grátis para testar",setup:"+ taxa de cadastro única de",title:"Planos para anunciar",sub:"Escolha como sua empresa aparece para quem procura no Hachi Find.",per:"/mês",tbd:"Preço a definir",best:"Mais completo",choose:"Quero este plano",
   name:["Anunciar","Anunciar + IA","Destaque total"],
   feat:[["Empresa na lista e nas buscas","Perfil completo com logo, redes e contatos","Pedidos de clientes já traduzidos"],["Tudo do plano Anunciar","Até 4 fotos extras do negócio ou produto","Endereço com mapa de localização","Curtidas, comentários e contador de visitas","Preferência na indicação da IA nos roteiros e conversas"],["Tudo do plano Anunciar + IA","Destaque no topo da página da categoria","Vaga no banner da página principal"]],
-  badge:["","🐝 Preferencial da IA","⭐ Destaque"],ad:"Anúncio"},
+  badge:["","🐝 Preferencial da IA","⭐ Destaque"],ad:"Patrocinado"},
  en:{once:"one-time",zero:"No monthly fee",free:"First month free to try",setup:"+ one-time sign-up fee of",title:"Advertising plans",sub:"Choose how your business appears to people searching on Hachi Find.",per:"/month",tbd:"Price to be set",best:"Most complete",choose:"Choose this plan",
   name:["Advertise","Advertise + AI","Full spotlight"],
   feat:[["Business listed and searchable","Full profile with logo, social links and contacts","Customer requests already translated"],["Everything in Advertise","Up to 4 extra photos of the business or product","Address with location map","Likes, comments and a visit counter","Priority in AI recommendations in itineraries and chats"],["Everything in Advertise + AI","Top spot on the category page","A slot in the home page banner"]],
-  badge:["","🐝 AI preferred","⭐ Spotlight"],ad:"Ad"},
+  badge:["","🐝 AI preferred","⭐ Spotlight"],ad:"Sponsored"},
  ja:{once:"1回のみ",zero:"月額無料",free:"最初の1か月は無料でお試し",setup:"＋初回登録料（1回のみ）",title:"掲載プラン",sub:"Hachi Findで探している人に、あなたの企業をどう見せるか選べます。",per:"/月",tbd:"価格は未定",best:"いちばん充実",choose:"このプランにする",
   name:["掲載","掲載＋AI優先","フル強調"],
   feat:[["企業一覧・検索に掲載","ロゴ・SNS・連絡先を載せた詳細ページ","お客様の依頼を翻訳して受信"],["掲載プランの内容すべて","お店・商品の写真を最大4枚追加","住所と地図を表示","いいね・コメント・訪問数カウンター","旅程やチャットでのAIおすすめで優先表示"],["掲載＋AI優先の内容すべて","カテゴリページの最上部に表示","ホームのバナーに掲載"]],
-  badge:["","🐝 AIおすすめ優先","⭐ 注目"],ad:"広告"},
+  badge:["","🐝 AIおすすめ優先","⭐ 注目"],ad:"スポンサー"},
  zh:{once:"一次性",zero:"无月费",free:"首月免费试用",setup:"＋一次性注册费",title:"广告套餐",sub:"选择您的公司在 Hachi Find 上的展示方式。",per:"/月",tbd:"价格待定",best:"最完整",choose:"选择此套餐",
   name:["基础展示","展示 + AI 优先","全面置顶"],
   feat:[["公司列入列表并可被搜索","含标志、社交账号和联系方式的完整页面","客户需求已翻译"],["包含基础展示的全部内容","最多再添加 4 张店铺或产品照片","显示地址和位置地图","点赞、评论和访问量统计","在行程和对话的 AI 推荐中优先"],["包含展示 + AI 优先的全部内容","在类别页面置顶","首页横幅展示位"]],
-  badge:["","🐝 AI 优先推荐","⭐ 置顶"],ad:"广告"},
+  badge:["","🐝 AI 优先推荐","⭐ 置顶"],ad:"赞助"},
  es:{once:"pago único",zero:"Sin mensualidad",free:"Primer mes gratis para probar",setup:"+ cuota de alta única de",title:"Planes para anunciar",sub:"Elige cómo aparece tu empresa ante quien busca en Hachi Find.",per:"/mes",tbd:"Precio por definir",best:"El más completo",choose:"Quiero este plan",
   name:["Anunciar","Anunciar + IA","Destaque total"],
   feat:[["Empresa en la lista y en las búsquedas","Perfil completo con logo, redes y contactos","Pedidos de clientes ya traducidos"],["Todo lo del plan Anunciar","Hasta 4 fotos extra del negocio o producto","Dirección con mapa de ubicación","Me gusta, comentarios y contador de visitas","Preferencia en las recomendaciones de la IA en itinerarios y chats"],["Todo lo del plan Anunciar + IA","Destaque en la parte superior de la categoría","Espacio en el banner de la página principal"]],
-  badge:["","🐝 Preferida por la IA","⭐ Destacada"],ad:"Anuncio"}
+  badge:["","🐝 Preferida por la IA","⭐ Destacada"],ad:"Patrocinado"}
 };
 const MODE_TXT={
  pt:{f:"Tipo de atendimento",in:"Presencial",online:"Online",both:"Presencial e online",all:"Online · todo o Japão",pill:"💻 Online",hint:"Online: atende por internet em todo o Japão e não aparece nos filtros de cada província."},
@@ -253,8 +264,8 @@ function normCo(c){
   o.langs=o.langs||["PT"];o.contacts=o.contacts||{};
   return o;
 }
-let REMOTE_COS=[];
-const SHOW_SAMPLES=true; /* troque para false quando houver empresas reais suficientes */
+let REMOTE_COS=[];let COS_LOADED=false;
+const SHOW_SAMPLES=false; /* troque para false quando houver empresas reais suficientes */
 function allCompanies(){
   const mine=(lsGet("hf-companies",[])||[]).slice().reverse().map(normCo);
   const real=mine.concat(REMOTE_COS.map(normCo));

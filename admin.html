@@ -54,7 +54,7 @@ button.no{background:#fff;color:#b42318;border:1.5px solid #b42318;border-radius
 <script>
 const URL_="https://fkbrpnekrbpfwfvbpjed.supabase.co",KEY="sb_publishable_6jdFpxc2orgI7lmoJvE90A_hJyREIzJ";
 const $=id=>document.getElementById(id);
-let tok=null,rows=[],tab="dash",stats=null;
+let tok=null,rows=[],tab="dash",stats=null,dem=null;
 const NAMES={pending:"Pendentes",active:"Ativas",rejected:"Recusadas"},PRICE={1:0,2:38000,3:98000},SETUP=11000,yen=n=>"¥"+Math.round(n).toLocaleString("en-US");
 function sess(){try{return JSON.parse(sessionStorage.getItem("hf-adm")||"null")}catch(e){return null}}
 async function api(path,opt){
@@ -78,7 +78,7 @@ async function start(){
 async function load(){
   const r=await api("/rest/v1/companies?select=id,name,cat,pref,mode,city_name,plan,status,descr,contacts,created_at,address,logo,photos&order=created_at.desc");
   if(!r.ok){$("list").textContent="Erro ao carregar ("+r.status+"). Entre de novo.";return}
-  rows=r.data||[];const st=await api("/rest/v1/rpc/admin_stats",{method:"POST",body:{}});stats=st.ok?st.data:null;draw();
+  rows=r.data||[];const st=await api("/rest/v1/rpc/admin_stats",{method:"POST",body:{}});stats=st.ok?st.data:null;const dm=await api("/rest/v1/rpc/admin_demand",{method:"POST",body:{}});dem=dm.ok?dm.data:null;draw();
 }
 function draw(){
   const cnt=s=>rows.filter(x=>x.status===s).length;
@@ -149,6 +149,11 @@ function dash(L){
     g2.appendChild(bars("Usuários por país",stats.users.by_country));
     g2.appendChild(bars("Empresas mais vistas",stats.engagement.top_views.map(x=>({k:x.name,n:x.n}))));
   }
+  if(dem){const bx=el("div","box");bx.appendChild(el("h4","","📬 Lista de espera: "+dem.total+" pessoa(s) pediram aviso"));
+    if(!dem.top.length)bx.appendChild(el("p","muted","Ninguém ainda. Os pedidos vêm do aviso que aparece quando uma busca ou categoria está sem empresas."));
+    dem.top.forEach(x=>{const r=el("div","bar");r.appendChild(el("span","l",x.k||"(geral)"));r.appendChild(el("span","t"));r.appendChild(el("span","n",String(x.n)));bx.appendChild(r)});
+    if(dem.recent.length){bx.appendChild(el("p","muted","Mais recentes (contato · interesse · idioma):"));dem.recent.forEach(x=>bx.appendChild(el("div","muted",x.d+" · "+x.c+" · "+(x.k||"geral")+" · "+x.l)))}
+    g2.appendChild(bx)}
   const reg={};act.forEach(x=>{const k=x.pref==="all"?"Todo o Japão":x.pref;reg[k]=(reg[k]||0)+1});
   g2.appendChild(bars("Empresas ativas por região",Object.keys(reg).map(k=>({k:k,n:reg[k]})).sort((a,b)=>b.n-a.n).slice(0,8)));
   L.appendChild(g2);

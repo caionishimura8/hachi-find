@@ -31,13 +31,17 @@ function fromRow(r){
     remote:true
   };
 }
+async function sbDemand(rec){
+  if(!SB_ON)return false;
+  try{await sbFetch("demand_signups",{method:"POST",headers:{Prefer:"return=minimal"},body:rec});return true}catch(e){return false}
+}
 async function sbLoadCompanies(){
-  if(!SB_ON)return;
+  if(!SB_ON){COS_LOADED=true;if(window.onCompaniesLoaded)window.onCompaniesLoaded();return}
   try{
     const rows=await sbFetch("companies?status=eq.active&select=*&order=created_at.desc&limit=500");
     REMOTE_COS=(rows||[]).map(fromRow);
-    if(window.onCompaniesLoaded)window.onCompaniesLoaded();
   }catch(e){}
+  COS_LOADED=true;if(window.onCompaniesLoaded)window.onCompaniesLoaded();
 }
 async function sbRegisterCompany(co){
   if(!SB_ON)return false;
