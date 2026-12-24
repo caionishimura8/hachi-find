@@ -267,3 +267,4 @@ body.hastab .sitefoot{padding-bottom:84px}
 .doc-own{display:grid;grid-template-columns:96px 1fr;gap:6px 16px;align-items:start}.doc-own h2{grid-column:1/-1}.own-ph{width:96px;height:110px;object-fit:cover;border-radius:14px;border:2px solid #F4B400}@media(max-width:380px){.doc-own{grid-template-columns:1fr}}
 
 .mn-login{display:block;margin:6px 12px 4px;padding:12px 14px;border-radius:12px;background:#F4B400;color:#0D1426;font-weight:800;text-decoration:none;text-align:center}
+.ustat.off{display:none!important}
