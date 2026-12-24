@@ -231,23 +231,23 @@ const PLAN_PRICE={1:0,2:38000,3:98000};   /* por mês */
 const SETUP_FEE={1:11000,2:11000,3:11000};                        /* taxa de cadastro única, todos os planos */
 const PLAN_FREE={};                     /* plano 1: primeiro mês grátis */
 const PLAN_TXT={
- pt:{once:"uma única vez",zero:"Sem mensalidade",free:"1º mês grátis para testar",setup:"+ taxa de cadastro única de",title:"Planos para anunciar",sub:"Escolha como sua empresa aparece para quem procura no Hachi Find.",per:"/mês",tbd:"Preço a definir",best:"Mais completo",choose:"Quero este plano",
+ pt:{once:"uma única vez, 税込",zero:"Sem mensalidade",free:"1º mês grátis para testar",setup:"+ taxa de cadastro única (税込) de",title:"Planos para anunciar",sub:"Escolha como sua empresa aparece para quem procura no Hachi Find.",per:"/mês",tbd:"Preço a definir",best:"Mais completo",choose:"Quero este plano",
   name:["Anunciar","Anunciar + IA","Destaque total"],
   feat:[["Empresa na lista e nas buscas","Perfil completo com logo, redes e contatos","Pedidos de clientes já traduzidos"],["Tudo do plano Anunciar","Até 4 fotos extras do negócio ou produto","Endereço com mapa de localização","Curtidas, comentários e contador de visitas","Preferência na indicação da IA nos roteiros e conversas"],["Tudo do plano Anunciar + IA","Destaque no topo da página da categoria","Vaga no banner da página principal"]],
   badge:["","🐝 Preferencial da IA","⭐ Destaque"],ad:"Patrocinado"},
- en:{once:"one-time",zero:"No monthly fee",free:"First month free to try",setup:"+ one-time sign-up fee of",title:"Advertising plans",sub:"Choose how your business appears to people searching on Hachi Find.",per:"/month",tbd:"Price to be set",best:"Most complete",choose:"Choose this plan",
+ en:{once:"one-time, tax included",zero:"No monthly fee",free:"First month free to try",setup:"+ one-time sign-up fee (tax incl.) of",title:"Advertising plans",sub:"Choose how your business appears to people searching on Hachi Find.",per:"/month",tbd:"Price to be set",best:"Most complete",choose:"Choose this plan",
   name:["Advertise","Advertise + AI","Full spotlight"],
   feat:[["Business listed and searchable","Full profile with logo, social links and contacts","Customer requests already translated"],["Everything in Advertise","Up to 4 extra photos of the business or product","Address with location map","Likes, comments and a visit counter","Priority in AI recommendations in itineraries and chats"],["Everything in Advertise + AI","Top spot on the category page","A slot in the home page banner"]],
   badge:["","🐝 AI preferred","⭐ Spotlight"],ad:"Sponsored"},
- ja:{once:"1回のみ",zero:"月額無料",free:"最初の1か月は無料でお試し",setup:"＋初回登録料（1回のみ）",title:"掲載プラン",sub:"Hachi Findで探している人に、あなたの企業をどう見せるか選べます。",per:"/月",tbd:"価格は未定",best:"いちばん充実",choose:"このプランにする",
+ ja:{once:"1回のみ（税込）",zero:"月額無料",free:"最初の1か月は無料でお試し",setup:"＋初回登録料（1回のみ・税込）",title:"掲載プラン",sub:"Hachi Findで探している人に、あなたの企業をどう見せるか選べます。",per:"/月",tbd:"価格は未定",best:"いちばん充実",choose:"このプランにする",
   name:["掲載","掲載＋AI優先","フル強調"],
   feat:[["企業一覧・検索に掲載","ロゴ・SNS・連絡先を載せた詳細ページ","お客様の依頼を翻訳して受信"],["掲載プランの内容すべて","お店・商品の写真を最大4枚追加","住所と地図を表示","いいね・コメント・訪問数カウンター","旅程やチャットでのAIおすすめで優先表示"],["掲載＋AI優先の内容すべて","カテゴリページの最上部に表示","ホームのバナーに掲載"]],
   badge:["","🐝 AIおすすめ優先","⭐ 注目"],ad:"スポンサー"},
- zh:{once:"一次性",zero:"无月费",free:"首月免费试用",setup:"＋一次性注册费",title:"广告套餐",sub:"选择您的公司在 Hachi Find 上的展示方式。",per:"/月",tbd:"价格待定",best:"最完整",choose:"选择此套餐",
+ zh:{once:"一次性，含税",zero:"无月费",free:"首月免费试用",setup:"＋一次性注册费（含税）",title:"广告套餐",sub:"选择您的公司在 Hachi Find 上的展示方式。",per:"/月",tbd:"价格待定",best:"最完整",choose:"选择此套餐",
   name:["基础展示","展示 + AI 优先","全面置顶"],
   feat:[["公司列入列表并可被搜索","含标志、社交账号和联系方式的完整页面","客户需求已翻译"],["包含基础展示的全部内容","最多再添加 4 张店铺或产品照片","显示地址和位置地图","点赞、评论和访问量统计","在行程和对话的 AI 推荐中优先"],["包含展示 + AI 优先的全部内容","在类别页面置顶","首页横幅展示位"]],
   badge:["","🐝 AI 优先推荐","⭐ 置顶"],ad:"赞助"},
- es:{once:"pago único",zero:"Sin mensualidad",free:"Primer mes gratis para probar",setup:"+ cuota de alta única de",title:"Planes para anunciar",sub:"Elige cómo aparece tu empresa ante quien busca en Hachi Find.",per:"/mes",tbd:"Precio por definir",best:"El más completo",choose:"Quiero este plan",
+ es:{once:"pago único, impuestos incl.",zero:"Sin mensualidad",free:"Primer mes gratis para probar",setup:"+ cuota de alta única (impuestos incl.) de",title:"Planes para anunciar",sub:"Elige cómo aparece tu empresa ante quien busca en Hachi Find.",per:"/mes",tbd:"Precio por definir",best:"El más completo",choose:"Quiero este plan",
   name:["Anunciar","Anunciar + IA","Destaque total"],
   feat:[["Empresa en la lista y en las búsquedas","Perfil completo con logo, redes y contactos","Pedidos de clientes ya traducidos"],["Todo lo del plan Anunciar","Hasta 4 fotos extra del negocio o producto","Dirección con mapa de ubicación","Me gusta, comentarios y contador de visitas","Preferencia en las recomendaciones de la IA en itinerarios y chats"],["Todo lo del plan Anunciar + IA","Destaque en la parte superior de la categoría","Espacio en el banner de la página principal"]],
   badge:["","🐝 Preferida por la IA","⭐ Destacada"],ad:"Patrocinado"}
