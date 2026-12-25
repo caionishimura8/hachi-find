@@ -126,18 +126,14 @@ function msgList(L){
     b.appendChild(el("p","","Original: "+m.msg_orig));
     if(m.summary_ja)b.appendChild(el("p","","要約: "+m.summary_ja));
     b.appendChild(el("p","","日本語: "+(m.msg_ja||"(tradução indisponível — use o original)")));
-    if(m.status!=="replied"&&m.status!=="closed"){
-      const t=el("textarea","");t.rows=3;t.placeholder="Resposta da empresa (japonês)";t.style.cssText="width:100%;margin:6px 0";b.appendChild(t);
-      const out=el("pre","");out.style.cssText="white-space:pre-wrap";
-      const bt=el("button","b","Traduzir resposta");bt.type="button";bt.onclick=async()=>{const v=t.value.trim();if(!v)return;bt.disabled=true;bt.textContent="Traduzindo…";const r=await api("/functions/v1/msg-reply",{method:"POST",body:{id:m.id,reply:v}});bt.disabled=false;bt.textContent="Traduzir resposta";if(r.ok&&r.data&&r.data.tr){m.reply_ja=v;m.reply_tr=r.data.tr;m.status="replied";draw()}else alert("Falha na tradução ("+r.status+").")};
-      b.appendChild(bt);
+    {
+      const url="https://hachifind.com/conversa.html?t="+m.company_token;
+      const op=el("a","g","Abrir conversa");op.href=url;op.target="_blank";op.rel="noopener";op.style.cssText="display:inline-block;margin:6px 6px 0 0";b.appendChild(op);
+      const cp=el("button","g","Copiar link da empresa");cp.type="button";cp.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(url).then(()=>{cp.textContent="Copiado ✓"})};b.appendChild(cp);
       if(m.status==="new"){const f=el("button","g","Marcar como encaminhada");f.type="button";f.onclick=()=>setStatus(m,"forwarded");b.appendChild(f)}
-    }else if(m.reply_tr){
-      b.appendChild(el("p","","Resposta (JA): "+m.reply_ja));
-      const tr=el("p","","Para o cliente: "+m.reply_tr);b.appendChild(tr);
-      const cp=el("button","g","Copiar resposta traduzida");cp.type="button";cp.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(m.reply_tr).then(()=>{cp.textContent="Copiado ✓"})};b.appendChild(cp);
-      if(m.status==="replied"){const c=el("button","g","Fechar");c.type="button";c.onclick=()=>setStatus(m,"closed");b.appendChild(c)}
+      if(m.status!=="closed"){const c=el("button","g","Fechar");c.type="button";c.onclick=()=>setStatus(m,"closed");b.appendChild(c)}
     }
+    if(m.reply_tr)b.appendChild(el("p","","Última resposta da empresa: "+m.reply_tr));
     L.appendChild(b);
   });
 }

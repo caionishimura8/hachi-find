@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Hachi Find</title>
+<link rel="icon" href="favicon-32.png">
+<style>
+:root{--navy:#0D1426;--honey:#F4B400;--line:#e6e8ee;--bg:#f6f7fb}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans JP",sans-serif;background:var(--bg);color:var(--navy);min-height:100vh;display:flex;flex-direction:column}
+header{background:var(--navy);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px;border-bottom:3px solid var(--honey)}
+header b{font-size:18px}header b span{color:var(--honey)}
+header small{opacity:.8;margin-left:auto;font-size:12px}
+main{flex:1;width:100%;max-width:640px;margin:0 auto;padding:14px 14px 150px}
+.top{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.top h1{font-size:17px;margin:0 0 2px}.top p{margin:0;font-size:13px;color:#5b6477}
+.note{font-size:12px;color:#5b6477;margin:6px 2px 12px}
+.msg{max-width:86%;padding:10px 12px;border-radius:16px;margin:8px 0;white-space:pre-wrap;word-break:break-word;font-size:15px;line-height:1.45;border:1px solid var(--line);background:#fff}
+.msg.me{margin-left:auto;background:#FFF3C4;border-color:#f1d77a}
+.msg small{display:block;margin-top:6px;font-size:12px;color:#6b7387;border-top:1px dashed var(--line);padding-top:5px}
+.msg time{display:block;font-size:11px;color:#8a92a5;margin-top:4px}
+.compose{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.compose div{max-width:640px;margin:0 auto;display:flex;gap:8px;align-items:flex-end}
+textarea{flex:1;border:1px solid #cfd4e1;border-radius:12px;padding:10px;font:inherit;font-size:16px;min-height:46px;max-height:140px;resize:vertical}
+button{background:var(--honey);color:var(--navy);border:0;border-radius:12px;padding:12px 16px;font-weight:800;font-size:15px;cursor:pointer}
+button:disabled{opacity:.5}
+.err{color:#b3261e;font-size:13px;margin:6px 2px}
+.empty{text-align:center;color:#5b6477;margin-top:40px}
+</style>
+</head>
+<body>
+<header><b>Hachi <span>Find</span></b><small id="code"></small></header>
+<main>
+  <div class="top"><h1 id="ttl"></h1><p id="sub"></p></div>
+  <div class="note" id="note"></div>
+  <div id="list"></div>
+  <div class="err" id="err" hidden></div>
+</main>
+<div class="compose" id="cmp" hidden><div><textarea id="tx" maxlength="1000" rows="1"></textarea><button id="go" type="button"></button></div></div>
+<script>
+(function(){
+"use strict";
+var API="https://fkbrpnekrbpfwfvbpjed.supabase.co/functions/v1/thread";
+var KEY="sb_publishable_6jdFpxc2orgI7lmoJvE90A_hJyREIzJ";
+var S={
+ pt:{c:"Conversa com",cu:"Cliente",n_c:"Suas mensagens são traduzidas automaticamente por IA. Mensagens da outra pessoa aparecem na sua língua; o original fica abaixo.",orig:"Original",ph:"Escreva sua mensagem…",send:"Enviar",sending:"Enviando…",err:"Não foi possível carregar. Verifique o link.",serr:"Não foi possível enviar. Tente de novo.",lim:"Limite diário de mensagens desta conversa atingido.",empty:"Ainda sem mensagens.",code:"Código",wait:"Aguardando a resposta da empresa. Guarde este link para voltar depois.",c_sub:"Responda em português ou no seu idioma — o cliente recebe traduzido."},
+ en:{c:"Conversation with",cu:"Customer",n_c:"Your messages are translated automatically by AI. The other person's messages appear in your language; the original is shown below.",orig:"Original",ph:"Write your message…",send:"Send",sending:"Sending…",err:"Could not load. Check the link.",serr:"Could not send. Please try again.",lim:"Daily message limit for this conversation reached.",empty:"No messages yet.",code:"Code",wait:"Waiting for the business to reply. Save this link to come back later.",c_sub:"Reply in your language — the customer receives it translated."},
+ ja:{c:"やり取り：",cu:"お客様",n_c:"メッセージはAIで自動翻訳されます。相手のメッセージは日本語で表示され、原文は下に表示されます。",orig:"原文",ph:"メッセージを入力…",send:"送信",sending:"送信中…",err:"読み込めませんでした。リンクをご確認ください。",serr:"送信できませんでした。もう一度お試しください。",lim:"この会話の1日の送信上限に達しました。",empty:"まだメッセージはありません。",code:"受付番号",wait:"企業からの返信をお待ちください。このリンクを保存して、後でもう一度開けます。",c_sub:"日本語で返信してください。お客様には自動で翻訳されて届きます。"},
+ zh:{c:"对话：",cu:"客户",n_c:"您的消息由AI自动翻译。对方的消息以您的语言显示，原文显示在下方。",orig:"原文",ph:"输入消息…",send:"发送",sending:"发送中…",err:"无法加载，请检查链接。",serr:"发送失败，请重试。",lim:"本对话今日消息数量已达上限。",empty:"暂无消息。",code:"编号",wait:"正在等待商家回复。请保存此链接以便稍后查看。",c_sub:"请用您的语言回复，客户收到的是译文。"},
+ es:{c:"Conversación con",cu:"Cliente",n_c:"Tus mensajes se traducen automáticamente con IA. Los mensajes de la otra persona aparecen en tu idioma; el original se muestra debajo.",orig:"Original",ph:"Escribe tu mensaje…",send:"Enviar",sending:"Enviando…",err:"No se pudo cargar. Revisa el enlace.",serr:"No se pudo enviar. Inténtalo de nuevo.",lim:"Se alcanzó el límite diario de mensajes de esta conversación.",empty:"Aún no hay mensajes.",code:"Código",wait:"Esperando la respuesta de la empresa. Guarda este enlace para volver más tarde.",c_sub:"Responde en tu idioma: el cliente lo recibe traducido."}
+};
+var $=function(i){return document.getElementById(i)};
+var q=new URLSearchParams(location.search),T=q.get("t")||"";
+var nav=(navigator.language||"pt").slice(0,2);var L=S[nav]?nav:"en";
+var role=null,busy=false,lastN=-1;
+function t(k){return (S[L]||S.en)[k]}
+function paint(){ $("note").textContent=t("n_c"); $("tx").placeholder=t("ph"); $("go").textContent=t("send"); }
+function post(body){
+  return fetch(API,{method:"POST",headers:{"Content-Type":"application/json",apikey:KEY,Authorization:"Bearer "+KEY},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){return {s:r.status,j:j}})});
+}
+function fmt(s){try{return new Date(s).toLocaleString(L==="ja"?"ja-JP":L==="zh"?"zh-CN":L==="es"?"es":L==="pt"?"pt-BR":"en")}catch(e){return ""}}
+function draw(d){
+  role=d.role;L=S[d.lang]?d.lang:L;paint();
+  document.documentElement.lang=L;
+  $("ttl").textContent=t("c")+" "+(role==="company"?d.customer:d.company);
+  $("sub").textContent=role==="company"?t("c_sub"):"";
+  $("code").textContent=t("code")+" "+d.code;
+  document.title="Hachi Find · "+d.code;
+  var box=$("list");
+  if(d.msgs.length===lastN)return;lastN=d.msgs.length;
+  box.textContent="";
+  if(!d.msgs.length){var e=document.createElement("div");e.className="empty";e.textContent=t("empty");box.appendChild(e)}
+  d.msgs.forEach(function(m){
+    var el=document.createElement("div");el.className="msg"+(m.mine?" me":"");
+    el.appendChild(document.createTextNode(m.text));
+    if(m.orig&&m.orig!==m.text){var s=document.createElement("small");s.textContent=t("orig")+": "+m.orig;el.appendChild(s)}
+    var tm=document.createElement("time");tm.textContent=fmt(m.at);el.appendChild(tm);
+    box.appendChild(el);
+  });
+  if(role==="customer"&&d.msgs.length&&d.msgs.every(function(m){return m.mine})){var w=document.createElement("div");w.className="note";w.textContent=t("wait");box.appendChild(w)}
+  $("cmp").hidden=false;
+  window.scrollTo(0,document.body.scrollHeight);
+}
+function load(){
+  if(!/^[0-9a-f]{64}$/.test(T)){$("err").hidden=false;$("err").textContent=t("err");return}
+  post({t:T,action:"get"}).then(function(r){
+    if(r.s===200&&r.j&&r.j.ok){$("err").hidden=true;draw(r.j)}else{$("err").hidden=false;$("err").textContent=t("err")}
+  }).catch(function(){$("err").hidden=false;$("err").textContent=t("err")});
+}
+$("go").addEventListener("click",function(){
+  var v=$("tx").value.trim();if(!v||busy)return;
+  busy=true;$("go").disabled=true;$("go").textContent=t("sending");$("err").hidden=true;
+  post({t:T,action:"post",text:v}).then(function(r){
+    busy=false;$("go").disabled=false;$("go").textContent=t("send");
+    if(r.s===200&&r.j&&r.j.ok){$("tx").value="";lastN=-1;load()}
+    else{$("err").hidden=false;$("err").textContent=r.s===429?t("lim"):t("serr")}
+  }).catch(function(){busy=false;$("go").disabled=false;$("go").textContent=t("send");$("err").hidden=false;$("err").textContent=t("serr")});
+});
+paint();load();
+setInterval(function(){if(!document.hidden&&!busy)load()},15000);
+})();
+</script>
+</body>
+</html>
