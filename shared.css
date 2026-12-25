@@ -268,3 +268,5 @@ body.hastab .sitefoot{padding-bottom:84px}
 
 .mn-login{display:block;margin:6px 12px 4px;padding:12px 14px;border-radius:12px;background:#F4B400;color:#0D1426;font-weight:800;text-decoration:none;text-align:center}
 .ustat.off{display:none!important}
+
+.sitefoot a svg.ig{vertical-align:-4px;margin-right:2px}
