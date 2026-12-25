@@ -1,5 +1,5 @@
 /* ===== Medição (GA4). Cole o ID de medição (G-XXXXXXXXXX) em GA_ID para ativar. Sem ID, nada é carregado nem enviado. ===== */
-const GA_ID="";
+const GA_ID="G-XDMML1CFSL";
 window.dataLayer=window.dataLayer||[];
 function hfTrack(name,params){
   if(!GA_ID)return;
@@ -130,7 +130,7 @@ const MENU_TXT={
 const MENU_GROUPS=[["g1",[["🏠","index.html","home"],["🧩","index.html#cats","cats"],["🗺️","index.html#map","map"],["🏢","index.html#results","biz"]]],["g2",[["✨","roteiro.html","trips"]]],["g3",[["📝","empresa.html","reg"]]],["g4",[["ℹ️","sobre.html","about"],["✉️","contato.html","contact"],["📄","termos.html","terms"],["🔒","privacidade.html","privacy"]]]];
 const TABS=[["🏠","index.html","t_home"],["🔎","index.html#cats","t_find"],["✨","roteiro.html","t_trips"]];
 const NAVS=[["index.html#cats","t_find"],["roteiro.html","t_trips"],["empresa.html","n_biz"]];
-const SITE={owner:"Caio Cesar Nishimura",phone:"070-3892-8808",wa:"817038928808",email:"info@hachifind.com",addr:"75-1 Uzura, Ōra-machi, Ōra-gun, Gunma 370-0601",ig:"hachifind",updated:"2026-12-22"};
+const SITE={owner:"Caio Cesar Nishimura",phone:"070-3892-8808",wa:"817038928808",email:"info@hachifind.com",addr:"75-1 Uzura, Ōra-machi, Ōra-gun, Gunma 370-0601",addr_ja:"〒370-0601 群馬県邑楽郡邑楽町鵜島75-1",ig:"hachifind",updated:"2026-12-22"};
 function buildFooter(){
   if(document.querySelector(".sitefoot")||document.body.dataset.nofooter)return;
   const f=document.createElement("footer");f.className="sitefoot";
