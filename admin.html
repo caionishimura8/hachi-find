@@ -54,7 +54,7 @@ button.no{background:#fff;color:#b42318;border:1.5px solid #b42318;border-radius
 <script>
 const URL_="https://fkbrpnekrbpfwfvbpjed.supabase.co",KEY="sb_publishable_6jdFpxc2orgI7lmoJvE90A_hJyREIzJ";
 const $=id=>document.getElementById(id);
-let tok=null,rows=[],tab="dash",stats=null,dem=null;
+let tok=null,rows=[],tab="dash",stats=null,dem=null,msgs=[];
 const NAMES={pending:"Pendentes",active:"Ativas",rejected:"Recusadas"},PRICE={1:0,2:38000,3:98000},SETUP=11000,yen=n=>"¥"+Math.round(n).toLocaleString("en-US");
 function sess(){try{return JSON.parse(sessionStorage.getItem("hf-adm")||"null")}catch(e){return null}}
 async function api(path,opt){
@@ -78,16 +78,18 @@ async function start(){
 async function load(){
   const r=await api("/rest/v1/companies?select=id,name,cat,pref,mode,city_name,plan,status,descr,contacts,created_at,address,logo,photos&order=created_at.desc");
   if(!r.ok){$("list").textContent="Erro ao carregar ("+r.status+"). Entre de novo.";return}
-  rows=r.data||[];const st=await api("/rest/v1/rpc/admin_stats",{method:"POST",body:{}});stats=st.ok?st.data:null;const dm=await api("/rest/v1/rpc/admin_demand",{method:"POST",body:{}});dem=dm.ok?dm.data:null;draw();
+  rows=r.data||[];const st=await api("/rest/v1/rpc/admin_stats",{method:"POST",body:{}});stats=st.ok?st.data:null;const mg=await api("/rest/v1/messages?select=*,companies(name)&order=created_at.desc&limit=100");msgs=mg.ok&&Array.isArray(mg.data)?mg.data:[];const dm=await api("/rest/v1/rpc/admin_demand",{method:"POST",body:{}});dem=dm.ok?dm.data:null;draw();
 }
 function draw(){
   const cnt=s=>rows.filter(x=>x.status===s).length;
   $("tabs").innerHTML="";
   {const b=document.createElement("button");b.className="g";b.type="button";b.setAttribute("aria-pressed",tab==="dash");b.textContent="📊 Painel";b.onclick=()=>{tab="dash";draw()};$("tabs").appendChild(b)}
+  {const b=document.createElement("button");b.className="g";b.type="button";b.setAttribute("aria-pressed",tab==="msgs");const nn=msgs.filter(m=>m.status==="new").length;b.textContent="✉️ Mensagens ("+nn+" novas)";b.onclick=()=>{tab="msgs";draw()};$("tabs").appendChild(b)}
   {const b=document.createElement("button");b.className="g";b.type="button";b.textContent="↻ Atualizar";b.onclick=()=>load();$("tabs").appendChild(b)}
   Object.keys(NAMES).forEach(k=>{const b=document.createElement("button");b.className="g";b.type="button";b.setAttribute("aria-pressed",tab===k);b.textContent=NAMES[k]+" ("+cnt(k)+")";b.onclick=()=>{tab=k;draw()};$("tabs").appendChild(b)});
   const L=$("list");L.innerHTML="";
   if(tab==="dash"){dash(L);return}
+  if(tab==="msgs"){msgList(L);return}
   const list=rows.filter(x=>x.status===tab);
   if(!list.length){const p=document.createElement("p");p.textContent="Nenhuma empresa aqui.";L.appendChild(p);return}
   list.forEach(c=>{
@@ -110,6 +112,35 @@ function draw(){
   });
 }
 
+
+const VIA_LBL={whatsapp:"WhatsApp",line:"LINE",email:"E-mail"},ST_LBL={new:"🆕 Nova",forwarded:"📤 Encaminhada",replied:"💬 Respondida",closed:"✅ Fechada"};
+function viaLink(m){const c=String(m.contact||"");let h=null;if(m.via==="whatsapp"){const d=c.replace(/\D/g,"");if(d)h="https://wa.me/"+d}else if(m.via==="email"&&/^[^@\s]+@[^@\s]+$/.test(c))h="mailto:"+c;if(!h)return el("span","",c);const a=el("a","",c);a.href=h;a.target="_blank";a.rel="noopener";return a}
+async function setStatus(m,s){const r=await api("/rest/v1/messages?id=eq."+encodeURIComponent(m.id),{method:"PATCH",headers:{Prefer:"return=minimal"},body:{status:s}});if(r.ok){m.status=s;draw()}else alert("Não foi possível atualizar.")}
+function msgList(L){
+  if(!msgs.length){L.appendChild(el("p","","Nenhuma mensagem ainda."));return}
+  msgs.forEach(m=>{
+    const b=el("div","box");
+    const h=el("div","");h.appendChild(el("b","",m.code+" · "+((m.companies&&m.companies.name)||"?")+" · "+(ST_LBL[m.status]||m.status)));b.appendChild(h);
+    b.appendChild(el("div","",new Date(m.created_at).toLocaleString("pt-BR")));
+    const w=el("div","");w.appendChild(el("span","","Cliente: "+m.cust_name+" ("+String(m.cust_lang).toUpperCase()+") · "+(VIA_LBL[m.via]||m.via)+": "));w.appendChild(viaLink(m));b.appendChild(w);
+    b.appendChild(el("p","","Original: "+m.msg_orig));
+    if(m.summary_ja)b.appendChild(el("p","","要約: "+m.summary_ja));
+    b.appendChild(el("p","","日本語: "+(m.msg_ja||"(tradução indisponível — use o original)")));
+    if(m.status!=="replied"&&m.status!=="closed"){
+      const t=el("textarea","");t.rows=3;t.placeholder="Resposta da empresa (japonês)";t.style.cssText="width:100%;margin:6px 0";b.appendChild(t);
+      const out=el("pre","");out.style.cssText="white-space:pre-wrap";
+      const bt=el("button","b","Traduzir resposta");bt.type="button";bt.onclick=async()=>{const v=t.value.trim();if(!v)return;bt.disabled=true;bt.textContent="Traduzindo…";const r=await api("/functions/v1/msg-reply",{method:"POST",body:{id:m.id,reply:v}});bt.disabled=false;bt.textContent="Traduzir resposta";if(r.ok&&r.data&&r.data.tr){m.reply_ja=v;m.reply_tr=r.data.tr;m.status="replied";draw()}else alert("Falha na tradução ("+r.status+").")};
+      b.appendChild(bt);
+      if(m.status==="new"){const f=el("button","g","Marcar como encaminhada");f.type="button";f.onclick=()=>setStatus(m,"forwarded");b.appendChild(f)}
+    }else if(m.reply_tr){
+      b.appendChild(el("p","","Resposta (JA): "+m.reply_ja));
+      const tr=el("p","","Para o cliente: "+m.reply_tr);b.appendChild(tr);
+      const cp=el("button","g","Copiar resposta traduzida");cp.type="button";cp.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(m.reply_tr).then(()=>{cp.textContent="Copiado ✓"})};b.appendChild(cp);
+      if(m.status==="replied"){const c=el("button","g","Fechar");c.type="button";c.onclick=()=>setStatus(m,"closed");b.appendChild(c)}
+    }
+    L.appendChild(b);
+  });
+}
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
 function kpi(l,v,sub,hot){const k=el("div","kpi"+(hot?" hot":""));k.appendChild(el("small","",l));k.appendChild(el("b","",v));if(sub)k.appendChild(el("i","",sub));return k}
 function bars(title,items,fmt){const b=el("div","box");b.appendChild(el("h4","",title));const mx=Math.max(1,...items.map(x=>x.n));
