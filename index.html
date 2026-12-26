@@ -770,7 +770,7 @@ $("msgForm").addEventListener("submit",async e=>{
   btn.disabled=true;ok.textContent=T[lang].m_sending;ok.hidden=false;ok.classList.remove("err");
   let res=null,st=0;
   try{
-    let utk=null;try{utk=await sbToken()}catch(e){}const r=await fetch(SB_URL+"/functions/v1/msg-send",{method:"POST",headers:{"Content-Type":"application/json",apikey:SB_KEY,Authorization:"Bearer "+(utk||SB_KEY)},body:JSON.stringify({company_id:String(current.id),name:$("m-name").value.trim(),lang,via:$("m-via").value,contact:$("m-contact").value.trim(),msg:$("m-msg").value.trim(),website:$("m-web").value})});
+    let utk=null;try{utk=await sbToken()}catch(e){}const r=await fetch(SB_URL+"/functions/v1/msg-send",{method:"POST",headers:{"Content-Type":"application/json",apikey:SB_KEY,Authorization:"Bearer "+(utk||SB_KEY)},body:JSON.stringify({company_id:String(current.rid||String(current.id).replace(/^r/,"")),name:$("m-name").value.trim(),lang,via:$("m-via").value,contact:$("m-contact").value.trim(),msg:$("m-msg").value.trim(),website:$("m-web").value})});
     st=r.status;res=await r.json().catch(()=>null);
   }catch(x){st=0}
   btn.disabled=false;
