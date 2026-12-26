@@ -740,7 +740,7 @@ $("fBody").addEventListener("click",async e=>{
 });
 function openFull(id){current=COMP.find(c=>String(c.id)===String(id));if(!current)return;hfTrack("view_business",{business:current.name,category:current.cat,region:current.pref});renderFull();$("full").classList.add("on");$("full").scrollTop=0;document.body.style.overflow="hidden"}
 function closeFull(){$("full").classList.remove("on");document.body.style.overflow="";if(/^#c=/.test(location.hash))history.replaceState(null,"",location.pathname+location.search)}
-function openMsg(){$("mTo").textContent=toText();$("msgOk").hidden=true;$("pv").hidden=true;$("overlay").classList.add("on")}
+function openMsg(){try{const ss=sbSess();if(ss&&ss.email){const u=JSON.parse(localStorage.getItem("hf-user")||"null");if(!$("m-name").value)$("m-name").value=String((u&&u.name)||ss.email.split("@")[0]).slice(0,80);if(!$("m-contact").value){$("m-via").value="email";$("m-contact").value=ss.email}}}catch(e){}$("mTo").textContent=toText();$("msgOk").hidden=true;$("pv").hidden=true;$("overlay").classList.add("on")}
 $("list").addEventListener("click",e=>{
   const b=e.target.closest("[data-send]");
   if(b){current=COMP.find(c=>String(c.id)===b.dataset.send);openMsg();return}
@@ -770,7 +770,7 @@ $("msgForm").addEventListener("submit",async e=>{
   btn.disabled=true;ok.textContent=T[lang].m_sending;ok.hidden=false;ok.classList.remove("err");
   let res=null,st=0;
   try{
-    const r=await fetch(SB_URL+"/functions/v1/msg-send",{method:"POST",headers:{"Content-Type":"application/json",apikey:SB_KEY,Authorization:"Bearer "+SB_KEY},body:JSON.stringify({company_id:String(current.id),name:$("m-name").value.trim(),lang,via:$("m-via").value,contact:$("m-contact").value.trim(),msg:$("m-msg").value.trim(),website:$("m-web").value})});
+    let utk=null;try{utk=await sbToken()}catch(e){}const r=await fetch(SB_URL+"/functions/v1/msg-send",{method:"POST",headers:{"Content-Type":"application/json",apikey:SB_KEY,Authorization:"Bearer "+(utk||SB_KEY)},body:JSON.stringify({company_id:String(current.id),name:$("m-name").value.trim(),lang,via:$("m-via").value,contact:$("m-contact").value.trim(),msg:$("m-msg").value.trim(),website:$("m-web").value})});
     st=r.status;res=await r.json().catch(()=>null);
   }catch(x){st=0}
   btn.disabled=false;

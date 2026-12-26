@@ -26,7 +26,7 @@ pt:{
  privacy:{title:"Política de privacidade",sub:"Como cuidamos dos seus dados pessoais.",s:[
   ["1. Quem é responsável",["O responsável pelo tratamento dos dados é {owner} (veja os contatos no fim da página). Seguimos a Lei de Proteção de Informações Pessoais do Japão (APPI)."]],
   ["2. Dados que coletamos",["• Conta: nome, e-mail e, se você informar, telefone.","• Uso do site: estatísticas anônimas de visitas e cliques (Google Analytics), sem anúncios.","• Empresas: nome, categoria, local, descrição, logo, fotos, endereço, redes sociais e canais de contato que você cadastra.","• Uso: roteiros, pontos de viagem, curtidas, comentários e a contagem de visitas das páginas.","• No seu aparelho: idioma escolhido e sessão de login, guardados no armazenamento local do navegador."]],
-  ["3. Para que usamos",["Para criar sua conta, mostrar empresas, traduzir (com IA) e encaminhar mensagens entre clientes e empresas, salvar seus roteiros e progresso, evitar abusos e melhorar o site. Não vendemos seus dados."]],
+  ["3. Para que usamos",["Para criar sua conta, mostrar empresas, traduzir (com IA) e encaminhar mensagens entre clientes e empresas, salvar seus roteiros e progresso, evitar abusos e melhorar o site. Não vendemos seus dados. Ao enviar uma mensagem, seu nome, idioma e contato são compartilhados com a empresa escolhida. Se você estiver logado, a conversa fica salva na sua conta (aba Mensagens) e, para a empresa, na conta dela."]],
   ["4. Com quem compartilhamos",["• Supabase: banco de dados e login.","• Vercel: hospedagem do site.","• Google Maps e OpenStreetMap: mapas exibidos nas páginas de empresas e nos roteiros; ao abrir o mapa, seu navegador se conecta a esses serviços.","• Mensagens enviadas a uma empresa são entregues a essa empresa. Dados publicados por empresas e seus comentários são públicos."]],
   ["5. Por quanto tempo",["Guardamos os dados enquanto a conta ou o anúncio estiver ativo e pelo tempo necessário para cumprir obrigações legais. Você pode pedir a exclusão a qualquer momento."]],
   ["6. Seus direitos",["Você pode pedir para ver, corrigir, parar de usar ou apagar seus dados pessoais. Escreva para o e-mail de contato e responderemos assim que possível, depois de confirmar a sua identidade."]],
@@ -59,7 +59,7 @@ en:{
  privacy:{title:"Privacy policy",sub:"How we look after your personal data.",s:[
   ["1. Who is responsible",["The controller of personal data is {owner} (contact details at the bottom of this page). We follow Japan's Act on the Protection of Personal Information (APPI)."]],
   ["2. Data we collect",["• Account: name, e-mail and, if you provide it, phone.","• Site use: anonymous visit and click statistics (Google Analytics), no advertising.","• Businesses: name, category, location, description, logo, photos, address, social links and contact channels you enter.","• Usage: itineraries, trip points, likes, comments and page visit counts.","• On your device: chosen language and login session, kept in the browser's local storage."]],
-  ["3. What we use it for",["To create your account, show businesses, translate (with AI) and forward messages between customers and businesses, save your itineraries and progress, prevent abuse and improve the site. We do not sell your data."]],
+  ["3. What we use it for",["To create your account, show businesses, translate (with AI) and forward messages between customers and businesses, save your itineraries and progress, prevent abuse and improve the site. We do not sell your data. When you send a message, your name, language and contact are shared with the business you chose. If you are logged in, the conversation is saved to your account (Messages tab) and to the business's account."]],
   ["4. Who we share it with",["• Supabase: database and login.","• Vercel: site hosting.","• Google Maps and OpenStreetMap: maps shown on business pages and itineraries; when a map opens, your browser connects to these services.","• Messages sent to a business are delivered to that business. Data published by businesses and comments are public."]],
   ["5. How long we keep it",["We keep data while the account or listing is active and as long as needed to meet legal obligations. You can ask for deletion at any time."]],
   ["6. Your rights",["You can ask to see, correct, stop using or delete your personal data. Write to the contact e-mail and we will reply as soon as possible after confirming your identity."]],
@@ -92,7 +92,7 @@ ja:{
  privacy:{title:"プライバシーポリシー",sub:"個人情報の取り扱いについて。",s:[
   ["1. 管理責任者",["個人情報の管理責任者は{owner}です（連絡先はページ下部）。日本の個人情報保護法（APPI）に従って取り扱います。"]],
   ["2. 取得する情報",["・アカウント：氏名、メール、任意で電話番号","・サイト利用：訪問・クリックの匿名統計（Google Analytics）。広告は行いません。","・企業：企業名、カテゴリ、所在地、説明、ロゴ、写真、住所、SNS、連絡手段（登録時に入力されたもの）","・利用状況：旅行プラン、旅程の地点、いいね、コメント、ページの訪問数","・端末内：選択した言語とログイン状態（ブラウザのローカルストレージ）"]],
-  ["3. 利用目的",["アカウントの作成、企業の表示、お客様と企業間のメッセージのAI翻訳と転送、旅行プランと進捗の保存、不正の防止、サイト改善のために利用します。個人情報を販売することはありません。"]],
+  ["3. 利用目的",["アカウントの作成、企業の表示、お客様と企業間のメッセージのAI翻訳と転送、旅行プランと進捗の保存、不正の防止、サイト改善のために利用します。個人情報を販売することはありません。お問い合わせを送信すると、お名前・言語・連絡先が選択した企業に共有されます。ログイン中は、会話があなたのアカウント（メッセージ）と企業のアカウントに保存されます。"]],
   ["4. 第三者への提供・委託",["・Supabase：データベースとログイン","・Vercel：サイトのホスティング","・Googleマップ、OpenStreetMap：企業ページと旅程の地図表示（地図を開くとブラウザがこれらのサービスに接続します）","・企業宛てのメッセージは当該企業に届きます。企業が公開した情報とコメントは公開されます。"]],
   ["5. 保存期間",["アカウントや掲載が有効な間、および法令上必要な期間保存します。削除はいつでも請求できます。"]],
   ["6. 開示・訂正・削除等の請求",["保有個人データの開示、訂正、利用停止、削除を請求できます。連絡先のメールにご連絡ください。本人確認のうえ、できるだけ早く対応します。"]],
@@ -125,7 +125,7 @@ zh:{
  privacy:{title:"隐私政策",sub:"我们如何保护您的个人信息。",s:[
   ["1. 责任人",["个人信息的管理责任人为 {owner}（联系方式见本页底部）。我们遵守日本《个人信息保护法》（APPI）。"]],
   ["2. 收集的信息",["• 账户：姓名、邮箱，以及您选择提供的电话。","• 网站使用：匿名的访问和点击统计（Google Analytics），不投放广告。","• 商家：您填写的名称、类别、地点、说明、标志、照片、地址、社交链接和联系渠道。","• 使用情况：行程、行程地点、点赞、评论和页面访问次数。","• 您的设备上：所选语言和登录状态，保存在浏览器本地存储中。"]],
-  ["3. 使用目的",["用于创建账户、展示商家、通过AI翻译并转发客户与商家之间的消息、保存行程与进度、防止滥用和改进网站。我们不会出售您的数据。"]],
+  ["3. 使用目的",["用于创建账户、展示商家、通过AI翻译并转发客户与商家之间的消息、保存行程与进度、防止滥用和改进网站。我们不会出售您的数据。发送消息时，您的姓名、语言和联系方式会共享给所选商家。登录状态下，对话会保存在您的账户（消息）和商家的账户中。"]],
   ["4. 共享对象",["• Supabase：数据库与登录。","• Vercel：网站托管。","• Google 地图与 OpenStreetMap：商家页面和行程中的地图；打开地图时，您的浏览器会连接这些服务。","• 发给商家的消息会送达该商家。商家发布的信息和评论是公开的。"]],
   ["5. 保存期限",["账户或刊登有效期间，以及履行法律义务所需的期间内保存。您可随时请求删除。"]],
   ["6. 您的权利",["您可以请求查看、更正、停止使用或删除个人信息。请写信至联系邮箱，我们确认身份后会尽快答复。"]],
@@ -158,7 +158,7 @@ es:{
  privacy:{title:"Política de privacidad",sub:"Cómo cuidamos tus datos personales.",s:[
   ["1. Responsable",["El responsable del tratamiento de datos es {owner} (contacto al final de la página). Seguimos la Ley de Protección de Información Personal de Japón (APPI)."]],
   ["2. Datos que recopilamos",["• Cuenta: nombre, correo y, si lo facilitas, teléfono.","• Uso del sitio: estadísticas anónimas de visitas y clics (Google Analytics), sin publicidad.","• Empresas: nombre, categoría, ubicación, descripción, logo, fotos, dirección, redes sociales y canales de contacto que registres.","• Uso: itinerarios, puntos de viaje, me gusta, comentarios y contador de visitas de las páginas.","• En tu dispositivo: idioma elegido y sesión, guardados en el almacenamiento local del navegador."]],
-  ["3. Para qué los usamos",["Para crear tu cuenta, mostrar empresas, reenviar mensajes, guardar tus itinerarios y progreso, evitar abusos y mejorar el sitio. No vendemos tus datos."]],
+  ["3. Para qué los usamos",["Para crear tu cuenta, mostrar empresas, reenviar mensajes, guardar tus itinerarios y progreso, evitar abusos y mejorar el sitio. No vendemos tus datos. Al enviar un mensaje, tu nombre, idioma y contacto se comparten con la empresa elegida. Si has iniciado sesión, la conversación se guarda en tu cuenta (Mensajes) y en la de la empresa."]],
   ["4. Con quién los compartimos",["• Supabase: base de datos e inicio de sesión.","• Vercel: alojamiento del sitio.","• Google Maps y OpenStreetMap: mapas en las páginas de empresas y en los itinerarios; al abrir un mapa, tu navegador se conecta a estos servicios.","• Los mensajes enviados a una empresa se entregan a esa empresa. Los datos publicados por empresas y los comentarios son públicos."]],
   ["5. Cuánto tiempo",["Guardamos los datos mientras la cuenta o el anuncio estén activos y el tiempo necesario para cumplir obligaciones legales. Puedes pedir su eliminación en cualquier momento."]],
   ["6. Tus derechos",["Puedes pedir ver, corregir, dejar de usar o eliminar tus datos personales. Escribe al correo de contacto y responderemos lo antes posible tras confirmar tu identidad."]],

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Hachi Find</title>
+<link rel="icon" href="favicon-32.png">
+<style>
+:root{--navy:#0D1426;--honey:#F4B400;--line:#e6e8ee;--bg:#f6f7fb}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans JP",sans-serif;background:var(--bg);color:var(--navy);min-height:100vh}
+header{background:var(--navy);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px;border-bottom:3px solid var(--honey)}
+header a{color:#fff;text-decoration:none}header b{font-size:18px}header b span{color:var(--honey)}
+main{width:100%;max-width:640px;margin:0 auto;padding:14px}
+h1{font-size:19px;margin:4px 2px 12px}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{flex:1;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px;font-weight:700;font-size:14px;color:var(--navy);cursor:pointer}
+.tabs button.on{background:var(--honey);border-color:var(--honey)}
+.it{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;text-decoration:none;color:inherit}
+.it b{display:block;font-size:15px}.it p{margin:4px 0 0;font-size:14px;color:#44506a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.it small{display:block;margin-top:4px;color:#8a92a5;font-size:11px}
+.empty{text-align:center;color:#5b6477;margin:40px 10px;font-size:14px;line-height:1.5}
+.empty a{color:var(--navy);font-weight:700}
+</style>
+</head>
+<body>
+<header><a href="index.html"><b>Hachi <span>Find</span></b></a></header>
+<main>
+  <h1 id="ttl"></h1>
+  <div class="tabs" id="tabs"><button type="button" id="tc"></button><button type="button" id="tb"></button></div>
+  <div id="list"></div>
+</main>
+<script>function lsGet(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}</script>
+<script src="sb.js"></script>
+<script>
+const S={
+pt:{t:"💬 Mensagens",c:"Como cliente",b:"Como empresa",e1:"Você ainda não tem conversas. Quando enviar uma mensagem a uma empresa estando logado, ela aparece aqui.",e2:"Nenhuma conversa ainda. Quando um cliente escrever para sua empresa, aparece aqui.",e3:"Nenhuma empresa ligada à sua conta. Cadastre sua empresa estando logado, ou fale com a gente para ligar uma empresa já cadastrada.",l:"Entrar",new:"Cliente: "},
+en:{t:"💬 Messages",c:"As customer",b:"As business",e1:"No conversations yet. Messages you send to a business while logged in will show up here.",e2:"No conversations yet. When a customer writes to your business, it shows up here.",e3:"No business is linked to your account. Register your business while logged in, or contact us to link an existing one.",l:"Log in",new:"Customer: "},
+ja:{t:"💬 メッセージ",c:"お客様として",b:"企業として",e1:"まだ会話がありません。ログイン中に企業へ送ったメッセージがここに表示されます。",e2:"まだ会話がありません。お客様から連絡があるとここに表示されます。",e3:"アカウントに紐づく企業がありません。ログイン状態で企業登録するか、お問い合わせください。",l:"ログイン",new:"お客様："},
+zh:{t:"💬 消息",c:"作为客户",b:"作为商家",e1:"还没有对话。登录后给商家发送的消息会显示在这里。",e2:"还没有对话。客户联系您的商家时会显示在这里。",e3:"您的账号尚未关联商家。请登录后登记商家，或联系我们关联已登记的商家。",l:"登录",new:"客户："},
+es:{t:"💬 Mensajes",c:"Como cliente",b:"Como empresa",e1:"Aún no hay conversaciones. Los mensajes que envíes a una empresa con sesión iniciada aparecerán aquí.",e2:"Aún no hay conversaciones. Cuando un cliente escriba a tu empresa, aparecerá aquí.",e3:"Ninguna empresa vinculada a tu cuenta. Registra tu empresa con sesión iniciada o contáctanos.",l:"Iniciar sesión",new:"Cliente: "}
+};
+let L="pt";try{const x=localStorage.getItem("hf-lang");if(S[x])L=x}catch(e){}
+document.documentElement.lang=L;
+const $=i=>document.getElementById(i);
+let role="customer";
+$("ttl").textContent=S[L].t;$("tc").textContent=S[L].c;$("tb").textContent=S[L].b;
+function msg(h){$("list").innerHTML="";const d=document.createElement("div");d.className="empty";d.innerHTML=h;$("list").appendChild(d)}
+async function load(){
+  $("tc").classList.toggle("on",role==="customer");$("tb").classList.toggle("on",role==="company");
+  const tk=await sbToken();
+  if(!tk){location.replace("roteiro.html#login");return}
+  let d=null;
+  try{
+    const r=await fetch(SB_URL+"/functions/v1/thread",{method:"POST",headers:{"Content-Type":"application/json",apikey:SB_KEY,Authorization:"Bearer "+tk},body:JSON.stringify({action:"inbox",role})});
+    if(r.status===401){location.replace("roteiro.html#login");return}
+    d=await r.json();
+  }catch(e){}
+  const list=$("list");list.innerHTML="";
+  if(!d||!d.ok){msg("…");return}
+  if(!d.items.length){msg(role==="customer"?S[L].e1:(d.has_company?S[L].e2:S[L].e3));return}
+  d.items.forEach(x=>{
+    const a=document.createElement("a");a.className="it";a.href="conversa.html?t="+encodeURIComponent(x.t)+"&from=inbox";
+    const b=document.createElement("b");b.textContent=(role==="company"?S[L].new:"")+(x.name||x.code);
+    const p=document.createElement("p");p.textContent=x.snippet||"";
+    const s=document.createElement("small");s.textContent=x.code+(role==="company"&&x.company?" · "+x.company:"")+" · "+(x.at?new Date(x.at).toLocaleString():"");
+    a.append(b,p,s);list.appendChild(a);
+  });
+}
+$("tc").onclick=()=>{role="customer";load()};
+$("tb").onclick=()=>{role="company";load()};
+load();
+</script>
+</body>
+</html>

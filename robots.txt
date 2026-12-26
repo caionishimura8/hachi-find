@@ -4,3 +4,4 @@ Disallow: /admin.html
 
 Sitemap: https://hachifind.com/sitemap.xml
 Disallow: /conversa.html
+Disallow: /inbox.html

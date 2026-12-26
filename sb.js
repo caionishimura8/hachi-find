@@ -46,7 +46,8 @@ async function sbLoadCompanies(){
 async function sbRegisterCompany(co){
   if(!SB_ON)return false;
   try{
-    await sbFetch("companies",{method:"POST",headers:{Prefer:"return=minimal"},body:{
+    const tk=await sbToken();
+    await sbFetch("companies",{method:"POST",headers:Object.assign({Prefer:"return=minimal"},tk?{Authorization:"Bearer "+tk}:{}),body:{
       name:co.name,cat:co.cat,pref:co.pref,mode:["in","online","both"].includes(co.mode)?co.mode:"in",city_name:co.cityName||null,plan:co.plan,langs:co.langs,
       descr:(co.d&&co.d.pt)||"",logo:co.logo||null,photos:co.photos||[],address:co.address||null,links:co.links||[],contacts:co.contacts||{},status:"pending"}});
     return true;
