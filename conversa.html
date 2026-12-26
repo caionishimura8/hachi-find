@@ -58,7 +58,7 @@ var S={
 var $=function(i){return document.getElementById(i)};
 var q=new URLSearchParams(location.search),T=q.get("t")||"";
 var nav=(navigator.language||"pt").slice(0,2);var L=S[nav]?nav:"en";
-var role=null,busy=false,lastN=-1;
+var role=null,busy=false,lastN="";
 function t(k){return (S[L]||S.en)[k]}
 var NV={pt:["← Início","💬 Minhas mensagens"],en:["← Home","💬 My messages"],ja:["← ホーム","💬 メッセージ一覧"],zh:["← 首页","💬 我的消息"],es:["← Inicio","💬 Mis mensajes"]};
 function paint(){ var nv=NV[L]||NV.en;$("navHome").textContent=nv[0];$("navInbox").textContent=nv[1]; $("note").textContent=t("n_c"); $("tx").placeholder=t("ph"); $("go").textContent=t("send"); }
@@ -74,7 +74,7 @@ function draw(d){
   $("code").textContent=t("code")+" "+d.code;
   document.title="Hachi Find · "+d.code;
   var box=$("list");
-  if(d.msgs.length===lastN)return;lastN=d.msgs.length;
+  var sig=d.msgs.map(function(m){return m.text}).join("\u0001");if(sig===lastN)return;lastN=sig;
   box.textContent="";
   if(!d.msgs.length){var e=document.createElement("div");e.className="empty";e.textContent=t("empty");box.appendChild(e)}
   d.msgs.forEach(function(m){
@@ -99,12 +99,12 @@ $("go").addEventListener("click",function(){
   busy=true;$("go").disabled=true;$("go").textContent=t("sending");$("err").hidden=true;
   post({t:T,action:"post",text:v}).then(function(r){
     busy=false;$("go").disabled=false;$("go").textContent=t("send");
-    if(r.s===200&&r.j&&r.j.ok){$("tx").value="";lastN=-1;load()}
+    if(r.s===200&&r.j&&r.j.ok){$("tx").value="";lastN="";load();setTimeout(load,4000);setTimeout(load,9000)}
     else{$("err").hidden=false;$("err").textContent=r.s===429?t("lim"):t("serr")}
   }).catch(function(){busy=false;$("go").disabled=false;$("go").textContent=t("send");$("err").hidden=false;$("err").textContent=t("serr")});
 });
 paint();load();
-setInterval(function(){if(!document.hidden&&!busy)load()},15000);
+setInterval(function(){if(!document.hidden&&!busy)load()},8000);
 })();
 </script>
 </body>
