@@ -22,6 +22,10 @@ h1{font-size:19px;margin:4px 2px 12px}
 .it small{display:block;margin-top:4px;color:#8a92a5;font-size:11px}
 .empty{text-align:center;color:#5b6477;margin:40px 10px;font-size:14px;line-height:1.5}
 .empty a{color:var(--navy);font-weight:700}
+.lb{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px;font-size:14px;line-height:1.5}
+.lb b{display:block;margin-bottom:4px}.lb button{background:#06C755;color:#fff;border:0;border-radius:10px;padding:10px 14px;font-weight:700;font-size:14px;cursor:pointer;margin-top:6px}
+.lb .cd{font-size:22px;font-weight:800;letter-spacing:2px;background:#f6f7fb;border-radius:10px;padding:8px;text-align:center;margin:8px 0;user-select:all}
+.lb .ok{color:#067a35;font-weight:700}.lb a{color:#067a35;font-weight:700}.lb .un{background:none;color:#8a92a5;border:0;font-weight:400;font-size:12px;text-decoration:underline;padding:0;margin-top:8px}
 </style>
 </head>
 <body>
@@ -29,22 +33,53 @@ h1{font-size:19px;margin:4px 2px 12px}
 <main>
   <h1 id="ttl"></h1>
   <div class="tabs" id="tabs"><button type="button" id="tc"></button><button type="button" id="tb"></button></div>
+  <div id="lbox"></div>
   <div id="list"></div>
 </main>
 <script>function lsGet(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}</script>
 <script src="sb.js"></script>
 <script>
 const S={
-pt:{t:"💬 Mensagens",c:"Como cliente",b:"Como empresa",e1:"Você ainda não tem conversas. Quando enviar uma mensagem a uma empresa estando logado, ela aparece aqui.",e2:"Nenhuma conversa ainda. Quando um cliente escrever para sua empresa, aparece aqui.",e3:"Nenhuma empresa ligada à sua conta. Cadastre sua empresa estando logado, ou fale com a gente para ligar uma empresa já cadastrada.",l:"Entrar",new:"Cliente: "},
-en:{t:"💬 Messages",c:"As customer",b:"As business",e1:"No conversations yet. Messages you send to a business while logged in will show up here.",e2:"No conversations yet. When a customer writes to your business, it shows up here.",e3:"No business is linked to your account. Register your business while logged in, or contact us to link an existing one.",l:"Log in",new:"Customer: "},
-ja:{t:"💬 メッセージ",c:"お客様として",b:"企業として",e1:"まだ会話がありません。ログイン中に企業へ送ったメッセージがここに表示されます。",e2:"まだ会話がありません。お客様から連絡があるとここに表示されます。",e3:"アカウントに紐づく企業がありません。ログイン状態で企業登録するか、お問い合わせください。",l:"ログイン",new:"お客様："},
-zh:{t:"💬 消息",c:"作为客户",b:"作为商家",e1:"还没有对话。登录后给商家发送的消息会显示在这里。",e2:"还没有对话。客户联系您的商家时会显示在这里。",e3:"您的账号尚未关联商家。请登录后登记商家，或联系我们关联已登记的商家。",l:"登录",new:"客户："},
-es:{t:"💬 Mensajes",c:"Como cliente",b:"Como empresa",e1:"Aún no hay conversaciones. Los mensajes que envíes a una empresa con sesión iniciada aparecerán aquí.",e2:"Aún no hay conversaciones. Cuando un cliente escriba a tu empresa, aparecerá aquí.",e3:"Ninguna empresa vinculada a tu cuenta. Registra tu empresa con sesión iniciada o contáctanos.",l:"Iniciar sesión",new:"Cliente: "}
+pt:{lt:"Avisos por LINE",ld:"Receba no LINE um aviso quando um cliente escrever. Grátis.",lb:"Gerar código de ligação",ls:"1) Adicione a conta @542vsspy como amigo no LINE.\n2) Envie este código no chat (vale 15 min):",la:"Adicionar no LINE",lok:"✅ LINE ligado. Você receberá os avisos de clientes por lá.",lun:"Desligar LINE",lre:"Gerar outro código",t:"💬 Mensagens",c:"Como cliente",b:"Como empresa",e1:"Você ainda não tem conversas. Quando enviar uma mensagem a uma empresa estando logado, ela aparece aqui.",e2:"Nenhuma conversa ainda. Quando um cliente escrever para sua empresa, aparece aqui.",e3:"Nenhuma empresa ligada à sua conta. Cadastre sua empresa estando logado, ou fale com a gente para ligar uma empresa já cadastrada.",l:"Entrar",new:"Cliente: "},
+en:{lt:"LINE alerts",ld:"Get a LINE notification when a customer writes. Free.",lb:"Generate link code",ls:"1) Add the account @542vsspy as a friend on LINE.\n2) Send this code in the chat (valid 15 min):",la:"Add on LINE",lok:"✅ LINE linked. You will get customer alerts there.",lun:"Unlink LINE",lre:"Generate another code",t:"💬 Messages",c:"As customer",b:"As business",e1:"No conversations yet. Messages you send to a business while logged in will show up here.",e2:"No conversations yet. When a customer writes to your business, it shows up here.",e3:"No business is linked to your account. Register your business while logged in, or contact us to link an existing one.",l:"Log in",new:"Customer: "},
+ja:{lt:"LINE通知",ld:"お客様からメッセージが届くとLINEでお知らせします（無料）。",lb:"連携コードを発行",ls:"1) LINEで @542vsspy を友だち追加\n2) このコードをトークに送信（15分間有効）：",la:"LINEで友だち追加",lok:"✅ LINE連携済み。お客様からの通知がLINEに届きます。",lun:"LINE連携を解除",lre:"コードを再発行",t:"💬 メッセージ",c:"お客様として",b:"企業として",e1:"まだ会話がありません。ログイン中に企業へ送ったメッセージがここに表示されます。",e2:"まだ会話がありません。お客様から連絡があるとここに表示されます。",e3:"アカウントに紐づく企業がありません。ログイン状態で企業登録するか、お問い合わせください。",l:"ログイン",new:"お客様："},
+zh:{lt:"LINE通知",ld:"客户留言时通过LINE提醒您（免费）。",lb:"生成绑定码",ls:"1) 在LINE添加好友 @542vsspy\n2) 在聊天中发送此代码（15分钟有效）：",la:"在LINE添加",lok:"✅ 已绑定LINE，客户消息将在LINE提醒。",lun:"解除LINE绑定",lre:"重新生成代码",t:"💬 消息",c:"作为客户",b:"作为商家",e1:"还没有对话。登录后给商家发送的消息会显示在这里。",e2:"还没有对话。客户联系您的商家时会显示在这里。",e3:"您的账号尚未关联商家。请登录后登记商家，或联系我们关联已登记的商家。",l:"登录",new:"客户："},
+es:{lt:"Avisos por LINE",ld:"Recibe un aviso en LINE cuando un cliente escriba. Gratis.",lb:"Generar código de vínculo",ls:"1) Añade la cuenta @542vsspy como amigo en LINE.\n2) Envía este código en el chat (válido 15 min):",la:"Añadir en LINE",lok:"✅ LINE vinculado. Recibirás los avisos allí.",lun:"Desvincular LINE",lre:"Generar otro código",t:"💬 Mensajes",c:"Como cliente",b:"Como empresa",e1:"Aún no hay conversaciones. Los mensajes que envíes a una empresa con sesión iniciada aparecerán aquí.",e2:"Aún no hay conversaciones. Cuando un cliente escriba a tu empresa, aparecerá aquí.",e3:"Ninguna empresa vinculada a tu cuenta. Registra tu empresa con sesión iniciada o contáctanos.",l:"Iniciar sesión",new:"Cliente: "}
 };
 let L="pt";try{const x=localStorage.getItem("hf-lang");if(S[x])L=x}catch(e){}
 document.documentElement.lang=L;
 const $=i=>document.getElementById(i);
 let role="customer";
+async function api(body){const tk=await sbToken();const r=await fetch(SB_URL+"/functions/v1/thread",{method:"POST",headers:{"Content-Type":"application/json",apikey:SB_KEY,Authorization:"Bearer "+tk},body:JSON.stringify(body)});return r.json()}
+function lineBox(d){
+  const bx=$("lbox");bx.innerHTML="";
+  if(role!=="company"||!d||!d.has_company)return;
+  const w=document.createElement("div");w.className="lb";
+  const t=document.createElement("b");t.textContent="LINE · "+S[L].lt;w.appendChild(t);
+  if(d.line_linked){
+    const p=document.createElement("div");p.className="ok";p.textContent=S[L].lok;w.appendChild(p);
+    const u=document.createElement("button");u.type="button";u.className="un";u.textContent=S[L].lun;
+    u.onclick=async()=>{u.disabled=true;await api({action:"line_unlink"});load()};w.appendChild(u);
+  }else{
+    const p=document.createElement("div");p.textContent=S[L].ld;w.appendChild(p);
+    const g=document.createElement("button");g.type="button";g.textContent=S[L].lb;
+    g.onclick=async()=>{
+      g.disabled=true;
+      let c=null;try{c=await api({action:"line_code"})}catch(e){}
+      g.disabled=false;if(!c||!c.ok)return;
+      g.remove();
+      const st=document.createElement("div");st.style.whiteSpace="pre-line";st.style.marginTop="8px";st.textContent=S[L].ls;
+      const cd=document.createElement("div");cd.className="cd";cd.textContent=c.code;
+      const a=document.createElement("a");a.href=c.add_url;a.target="_blank";a.rel="noopener";a.textContent=S[L].la+" "+c.oa;
+      const ck=document.createElement("button");ck.type="button";ck.className="un";ck.textContent="↻";ck.onclick=load;
+      w.append(st,cd,a,document.createElement("br"),ck);
+      const iv=setInterval(async()=>{try{const x=await api({action:"inbox",role:"company"});if(x&&x.line_linked){clearInterval(iv);load()}}catch(e){}},4000);
+      setTimeout(()=>clearInterval(iv),900000);
+    };
+    w.appendChild(g);
+  }
+  bx.appendChild(w);
+}
 $("ttl").textContent=S[L].t;$("tc").textContent=S[L].c;$("tb").textContent=S[L].b;
 function msg(h){$("list").innerHTML="";const d=document.createElement("div");d.className="empty";d.innerHTML=h;$("list").appendChild(d)}
 async function load(){
@@ -57,7 +92,7 @@ async function load(){
     if(r.status===401){location.replace("roteiro.html#login");return}
     d=await r.json();
   }catch(e){}
-  const list=$("list");list.innerHTML="";
+  const list=$("list");list.innerHTML="";lineBox(d&&d.ok?d:null);
   if(!d||!d.ok){msg("…");return}
   if(!d.items.length){msg(role==="customer"?S[L].e1:(d.has_company?S[L].e2:S[L].e3));return}
   d.items.forEach(x=>{
