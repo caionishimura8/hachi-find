@@ -55,7 +55,7 @@ button.no{background:#fff;color:#b42318;border:1.5px solid #b42318;border-radius
 const URL_="https://fkbrpnekrbpfwfvbpjed.supabase.co",KEY="sb_publishable_6jdFpxc2orgI7lmoJvE90A_hJyREIzJ";
 const $=id=>document.getElementById(id);
 let tok=null,rows=[],tab="dash",stats=null,dem=null,msgs=[];
-const NAMES={pending:"Pendentes",active:"Ativas",rejected:"Recusadas"},PRICE={1:0,2:38000,3:98000},SETUP=11000,yen=n=>"¥"+Math.round(n).toLocaleString("en-US");
+const NAMES={pending:"Pendentes",active:"Ativas",rejected:"Recusadas"},PRICE={1:0,2:3300,3:9900},SETUP=11000,yen=n=>"¥"+Math.round(n).toLocaleString("en-US");
 function sess(){try{return JSON.parse(sessionStorage.getItem("hf-adm")||"null")}catch(e){return null}}
 async function api(path,opt){
   opt=opt||{};
@@ -167,7 +167,7 @@ function dash(L){
   if(pend>0){const b=el("div","box");b.appendChild(el("b","","⚠️ "+pend+" empresa(s) esperando aprovação. "));const bt=el("button","b","Ver pendentes");bt.type="button";bt.onclick=()=>{tab="pending";draw()};b.appendChild(bt);L.appendChild(b)}
   if(!stats){L.appendChild(el("p","err","Não consegui carregar as estatísticas de usuários. Use ↻ Atualizar ou entre de novo."));}
   const g2=el("div","grid2");
-  g2.appendChild(bars("Empresas ativas por plano",[{k:"Plano 1 · Anunciar",n:byPlan[1]},{k:"Plano 2 · + IA",n:byPlan[2]},{k:"Plano 3 · Destaque",n:byPlan[3]}]));
+  g2.appendChild(bars("Empresas ativas por plano",[{k:"Plano 1 · Néctar",n:byPlan[1]},{k:"Plano 2 · Mel",n:byPlan[2]},{k:"Plano 3 · Rainha",n:byPlan[3]}]));
   const cats={};act.forEach(x=>{cats[x.cat]=(cats[x.cat]||0)+1});
   g2.appendChild(bars("Empresas ativas por categoria",Object.keys(cats).map(k=>({k:k,n:cats[k]})).sort((a,b)=>b.n-a.n).slice(0,8)));
   if(stats){
