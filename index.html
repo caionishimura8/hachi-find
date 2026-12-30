@@ -204,6 +204,7 @@
 .fhead .logoimg{width:96px;height:96px;border-radius:20px;font-size:40px}
 .fhead h2{font-size:24px}
 .fsec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.shr{display:flex;flex-wrap:wrap;gap:8px}.shr button{flex:1 1 auto;min-width:46%;border:1.5px solid var(--line);background:#fff;color:var(--navy,#0D1426);border-radius:12px;padding:10px 12px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}.shr button.main{flex-basis:100%;background:#F4B400;border-color:#F4B400}.shr button:active{transform:scale(.98)}
 .fsec h4{margin:0 0 8px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
 .fsec .tags,.fsec .links{margin:0}
 .fcta{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
@@ -701,9 +702,22 @@ function renderFull(){
    +(chNames(c).length?'<div class="fsec"><h4>'+X.ch_title+'</h4>'+chHtml(c)+'</div>':'')
    +(c.links&&c.links.length?'<div class="fsec"><h4>'+X.links_lbl+'</h4>'+socHtml(c.links,true)+'</div>':'')
    +addr
+   +shareHtml(c)
    +(rich&&c.remote&&c.rid?'<div class="fsec" id="socBox"><h4>'+X.engage_t+'</h4><div class="skel"></div></div>':'');
   if(rich&&c.remote&&c.rid)loadSocial(c);
 }
+const SHR={pt:{t:"Compartilhar",b:"Compartilhar esta empresa",x:"Copiar link",ok:"Link copiado!",m:"Veja esta empresa no Hachi Find:"},en:{t:"Share",b:"Share this business",x:"Copy link",ok:"Link copied!",m:"Check out this business on Hachi Find:"},ja:{t:"シェア",b:"この企業をシェア",x:"リンクをコピー",ok:"コピーしました",m:"Hachi Findでこの企業をチェック："},zh:{t:"分享",b:"分享这家公司",x:"复制链接",ok:"链接已复制",m:"在 Hachi Find 查看这家公司："},es:{t:"Compartir",b:"Compartir esta empresa",x:"Copiar enlace",ok:"¡Enlace copiado!",m:"Mira esta empresa en Hachi Find:"}};
+function shareUrl(c){return location.origin+"/#c="+encodeURIComponent(c.id)}
+function shareHtml(c){const S=SHR[lang]||SHR.pt;return '<div class="fsec"><h4>'+S.t+'</h4><div class="shr">'+(navigator.share?'<button type="button" class="main" data-sh="native">📤 '+S.b+'</button>':'')+'<button type="button" data-sh="wa">WhatsApp</button><button type="button" data-sh="line">LINE</button><button type="button" data-sh="fb">Facebook</button><button type="button" data-sh="x">X</button><button type="button" data-sh="copy">🔗 '+S.x+'</button></div></div>'}
+$("fBody").addEventListener("click",async e=>{
+  const b=e.target.closest("[data-sh]");if(!b||!current)return;
+  const S=SHR[lang]||SHR.pt,u=shareUrl(current),tx=S.m+" "+current.name,k=b.dataset.sh;
+  hfTrack("share_business",{business:current.name,via:k});
+  if(k==="native"){try{await navigator.share({title:current.name,text:tx,url:u})}catch(_){}return}
+  if(k==="copy"){try{await navigator.clipboard.writeText(u)}catch(_){const t=document.createElement("textarea");t.value=u;document.body.appendChild(t);t.select();try{document.execCommand("copy")}catch(__){}t.remove()}const o=b.textContent;b.textContent="✅ "+S.ok;setTimeout(()=>b.textContent=o,1800);return}
+  const L={wa:"https://wa.me/?text="+encodeURIComponent(tx+" "+u),line:"https://social-plugins.line.me/lineit/share?url="+encodeURIComponent(u),fb:"https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(u),x:"https://twitter.com/intent/tweet?url="+encodeURIComponent(u)+"&text="+encodeURIComponent(tx)};
+  window.open(L[k],"_blank","noopener,noreferrer");
+});
 /* visitas, curtidas e comentários (planos 2 e 3) */
 async function loadSocial(c){
   await sbCoHit(c.rid);
