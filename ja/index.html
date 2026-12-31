@@ -528,12 +528,16 @@ function goResults(){
   requestAnimationFrame(()=>{go("smooth");setTimeout(()=>{if(Math.abs($("results").getBoundingClientRect().top-68)>24)go("auto")},700);setTimeout(()=>{if(Math.abs($("results").getBoundingClientRect().top-68)>24)go("auto")},1500)});
 }
 const CAT_DEF=["restaurante","mecanico","reformas","beleza","mercado","eventos"];
+let CAT_RANK=null;
 function topCats(){
   const n={};(typeof COMP!=="undefined"?COMP:[]).forEach(c=>{if(CATS[c.cat])n[c.cat]=(n[c.cat]||0)+1});
-  const by=Object.keys(n).sort((a,b)=>n[b]-n[a]||CAT_DEF.indexOf(a)-CAT_DEF.indexOf(b)||CATS[a][lang].localeCompare(CATS[b][lang]));
+  const v={};(CAT_RANK||[]).forEach(r=>{if(CATS[r.cat]){v[r.cat]=+r.views||0;n[r.cat]=Math.max(n[r.cat]||0,+r.n||0)}});
+  const by=Object.keys(n).sort((a,b)=>(v[b]||0)-(v[a]||0)||n[b]-n[a]||CAT_DEF.indexOf(a)-CAT_DEF.indexOf(b)||CATS[a][lang].localeCompare(CATS[b][lang]));
   const out=by.slice(0,6);CAT_DEF.forEach(k=>{if(out.length<6&&!out.includes(k)&&CATS[k])out.push(k)});
   return out;
 }
+(async()=>{try{CAT_RANK=await sbFetch("rpc/top_categories",{method:"POST",body:{}});if(Array.isArray(CAT_RANK))renderTiles()}catch(e){}})();
+
 const CAT_MORE={pt:["Ver todas","Ver menos"],en:["View all","Show less"],ja:["すべて見る","閉じる"],zh:["查看全部","收起"],es:["Ver todas","Ver menos"]};
 let catsOpen=false;
 function tileBtn(k){return '<button type="button" class="tile" data-cat="'+k+'" aria-pressed="'+(cat===k)+'"><span class="ti" style="--c:'+CATS[k].bg+'" aria-hidden="true">'+catIc(k)+'</span><span class="lb">'+esc(CATS[k][lang])+'</span></button>'}
