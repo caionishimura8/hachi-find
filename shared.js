@@ -160,7 +160,7 @@ function buildMenu(el){
   const page=(location.pathname.split("/").pop()||"index.html");
   el.classList.add("mn-root");
   el.innerHTML='<button type="button" class="mn-btn" aria-expanded="false" aria-controls="mnPanel"><span></span><span></span><span></span></button><div class="mn-ov"></div><nav class="mn-panel" id="mnPanel" aria-label="Menu"><div class="mn-top"><strong class="mn-title"></strong><button type="button" class="mn-x">✕</button></div><div class="mn-list">'+
-    MENU_GROUPS.map(g=>'<div class="mn-grp" data-mg="'+g[0]+'"></div>'+g[1].map(m=>'<a href="'+m[1]+'" data-mk="'+m[2]+'"'+(m[1]===page?' aria-current="page"':'')+'><i>'+m[0]+'</i><span></span></a>').join("")).join("")+'</div><div class="mn-foot">'+avatarHtml(3,70)+'<span>Hachi Find</span></div></nav>';
+    MENU_GROUPS.map(g=>'<div class="mn-grp" data-mg="'+g[0]+'"></div>'+g[1].map(m=>'<a href="'+m[1]+'" data-mk="'+m[2]+'"'+(m[1]===page?' aria-current="page"':'')+'><i>'+m[0]+'</i><span></span></a>').join("")).join("")+'<button type="button" class="mn-inst" data-inst data-inst-b hidden></button></div><div class="mn-foot">'+avatarHtml(3,70)+'<span>Hachi Find</span></div></nav>';
   const open=()=>{el.classList.add("open");el.querySelector(".mn-btn").setAttribute("aria-expanded","true");document.body.classList.add("mn-lock")};
   el.querySelector(".mn-btn").addEventListener("click",e=>{e.stopPropagation();el.classList.contains("open")?closeDrawer():open()});
   {const lg=document.createElement("a");lg.className="mn-login";lg.href="roteiro.html#login";lg.hidden=true;el.querySelector(".mn-list").insertBefore(lg,el.querySelector(".mn-list").firstChild)}
@@ -169,6 +169,7 @@ function buildMenu(el){
   el.querySelector(".mn-list").addEventListener("click",e=>{if(e.target.closest("a"))closeDrawer()});
 }
 function markMenu(lang){
+  try{hfInstallRefresh(lang)}catch(e){}
   const T=MENU_TXT[lang]||MENU_TXT.en;
   document.querySelectorAll(".mn-root").forEach(m=>{
     m.querySelector(".mn-btn").setAttribute("aria-label",T.menu);m.querySelector(".mn-title").textContent=T.menu;m.querySelector(".mn-x").setAttribute("aria-label",T.close);
@@ -425,3 +426,26 @@ function socHtml(links,withLabel){
   return '<div class="socs">'+links.map(l=>{const k=socKind(l);
     return '<a class="soc '+k+(withLabel?' lbl':'')+'" href="'+esc(l.url)+'" target="_blank" rel="noopener noreferrer nofollow" aria-label="'+esc(l.label)+'" title="'+esc(l.label)+'">'+SOC_ICON[k]+(withLabel?'<span>'+esc(l.label)+'</span>':'')+'</a>'}).join("")+'</div>';
 }
+
+/* ===== Instalar como app (PWA) ===== */
+const INST_T={pt:{b:"Instalar o app",t:"Instale o Hachi Find",s:"Abra direto da tela inicial, como um app.",ios:"No iPhone: toque em Compartilhar e depois em “Adicionar à Tela de Início”."},en:{b:"Install the app",t:"Install Hachi Find",s:"Open it from your home screen, like an app.",ios:"On iPhone: tap Share, then “Add to Home Screen”."},ja:{b:"アプリをインストール",t:"Hachi Findをインストール",s:"ホーム画面からアプリのようにすぐ開けます。",ios:"iPhone：共有ボタン →「ホーム画面に追加」をタップしてください。"},zh:{b:"安装应用",t:"安装 Hachi Find",s:"像应用一样从主屏幕直接打开。",ios:"iPhone：点按“分享”，再选择“添加到主屏幕”。"},es:{b:"Instalar la app",t:"Instala Hachi Find",s:"Ábrela desde la pantalla de inicio, como una app.",ios:"En iPhone: toca Compartir y luego “Añadir a pantalla de inicio”."}};
+let hfDeferred=null,hfInstLang="pt";
+const hfStandalone=()=>{try{return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}catch(e){return false}};
+const hfIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.MSStream;
+function hfInstallRefresh(lang){
+  if(lang)hfInstLang=lang;const T=INST_T[hfInstLang]||INST_T.en,can=!hfStandalone()&&!!(hfDeferred||hfIOS());
+  document.querySelectorAll("[data-inst]").forEach(el=>{el.hidden=!can});
+  document.querySelectorAll("[data-inst-b]").forEach(el=>el.textContent="📲 "+T.b);
+  document.querySelectorAll("[data-inst-t]").forEach(el=>el.textContent=T.t);
+  document.querySelectorAll("[data-inst-s]").forEach(el=>el.textContent=T.s);
+}
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();hfDeferred=e;hfInstallRefresh()});
+window.addEventListener("appinstalled",()=>{hfDeferred=null;hfInstallRefresh();try{hfTrack("app_installed")}catch(e){}});
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("[data-inst-b]");if(!b)return;
+  try{hfTrack("install_click")}catch(x){}
+  if(hfDeferred){const d=hfDeferred;hfDeferred=null;try{d.prompt();await d.userChoice}catch(x){}hfInstallRefresh();return}
+  if(hfIOS()){let t=document.getElementById("hfInstToast");if(!t){t=document.createElement("div");t.id="hfInstToast";t.style.cssText="position:fixed;left:12px;right:12px;bottom:84px;z-index:99999;background:#0D1426;color:#fff;border-radius:16px;padding:14px 16px;font:600 14.5px/1.4 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.3)";document.body.appendChild(t)}
+    t.textContent=(INST_T[hfInstLang]||INST_T.en).ios;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>{t.hidden=true},9000)}
+});
+if("serviceWorker" in navigator&&location.protocol==="https:")window.addEventListener("load",()=>{navigator.serviceWorker.register("/sw.js").catch(()=>{})});

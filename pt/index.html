@@ -18,7 +18,7 @@
 
 
 <meta name="claude:search" content="Hachi Find, plataforma de empresas e serviços no Japão em português, inglês, japonês, chinês e espanhol. Página inicial responsiva com busca, banner em carrossel de anúncios, categorias de serviços e produtos em ícones coloridos, mapa do Japão por regiões e províncias, lista de empresas com planos de anúncio, contador de visitas e link para roteiros com IA e cadastro de empresas. Visual branco com azul-marinho e amarelo.">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0D1426">
 <link rel="stylesheet" href="shared.css">
 <style>
 .hero{position:relative;overflow:hidden;padding:26px 0 14px;background:radial-gradient(circle at 88% 8%,#ffe68a 0,rgba(255,230,138,0) 42%),linear-gradient(180deg,#fff3c4 0,#fffaf0 70%,#fff 100%)}
@@ -88,6 +88,14 @@
 .smpc{display:flex;flex-direction:column;gap:8px;margin-top:14px}
 .smpc a{display:block;text-align:center;text-decoration:none;background:#f4b400;color:#0d1426;font-weight:800;border-radius:14px;padding:14px;font-size:16px}
 .smpc small{color:#7a8394;font-size:12px;text-align:center}
+.instc{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #e6e9ef;border-radius:20px;padding:14px}
+.instc img{flex:0 0 auto}.instc div{flex:1;min-width:0}.instc b{display:block;font-size:16px}.instc p{margin:2px 0 0;color:#5b6475;font-size:13.5px;line-height:1.35}
+.instc button{flex:0 0 auto;border:0;background:#f4b400;color:#0d1426;font:inherit;font-weight:800;font-size:14px;border-radius:12px;padding:11px 14px;cursor:pointer}
+.seas{padding:14px 0 0}.seas[hidden]{display:none}
+.seasc{display:flex;align-items:center;gap:12px;text-decoration:none;color:#0d1426;background:#fff;border:1px solid #e6e9ef;border-radius:20px;padding:12px 14px}
+.seasi{flex:0 0 auto;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:26px;background:#fff6d6}
+.seasb{flex:1;min-width:0}.seasb b{display:block;font-size:15.5px}.seasb small{display:block;color:#5b6475;font-size:13px;line-height:1.35;margin-top:2px}
+.seasg{flex:0 0 auto;font-weight:800;font-size:13.5px;color:#b07d00;white-space:nowrap}
 .cathd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.cathd h2{flex:1;min-width:0}.catmore{border:0;background:none;color:#b07d00;font:inherit;font-weight:800;font-size:14.5px;cursor:pointer;padding:6px 2px;white-space:nowrap}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
 .tile{display:flex;flex-direction:column;align-items:center;gap:8px;border:1px solid #e6e9ef;background:#fff;border-radius:20px;cursor:pointer;padding:16px 6px 12px;min-width:0;box-shadow:none;transition:transform .15s,border-color .15s}
@@ -343,6 +351,8 @@ section[id]{scroll-margin-top:68px}
   </div>
 </section>
 
+<section class="seas" id="seas" hidden><div class="wrap wide"><a class="seasc" id="seasA" href="roteiro.html"><span class="seasi" id="seasI"></span><span class="seasb"><b id="seasT"></b><small id="seasD"></small></span><span class="seasg" id="seasC"></span></a></div></section>
+
 <section class="qa" id="start">
   <div class="wrap wide">
     <h2 data-i18n="qa_title">O que você quer fazer?</h2>
@@ -434,6 +444,10 @@ section[id]{scroll-margin-top:68px}
     <p class="sub" id="evSub"></p>
     <div id="evBox"></div>
   </div>
+</section>
+
+<section class="sec" id="install" data-inst hidden>
+  <div class="wrap wide"><div class="instc"><img src="tab-bee.png" alt="" width="44" height="48"><div><b data-inst-t></b><p data-inst-s></p></div><button type="button" data-inst-b></button></div></div>
 </section>
 
 <section class="bizban" id="biz">
@@ -558,6 +572,22 @@ en:{t:"See a ready itinerary: 3 days in Tokyo",s:"This is how a Hachi Find itine
 ja:{t:"プラン例：東京3日間",s:"Hachi Findのプランはこんな感じです。好みを選んで、あなたのプランを作りましょう。",d:["1日目","2日目","3日目"],th:["浅草周辺","明治神宮・原宿・渋谷","上野・美術館・下町"],cta:"プランを作る",nt:"イメージ例です。お出かけ前に営業時間をご確認ください。"},
 zh:{t:"行程示例：东京3天",s:"Hachi Find 的行程就是这样。选择你喜欢的内容，创建属于你的行程。",d:["第1天","第2天","第3天"],th:["浅草周边","明治神宫、原宿和涩谷","上野、博物馆与老街区"],cta:"创建我的行程",nt:"仅为示例。出发前请确认营业时间。"},
 es:{t:"Mira un itinerario listo: 3 días en Tokio",s:"Así se ve un itinerario de Hachi Find. Crea el tuyo eligiendo lo que te gusta.",d:["Día 1","Día 2","Día 3"],th:["Asakusa y alrededores","Meiji, Harajuku y Shibuya","Ueno, museos y barrios antiguos"],cta:"Crear mi itinerario",nt:"Ejemplo ilustrativo. Consulta los horarios antes de ir."}};
+const SEAS=[
+ {f:[12,28],t:[1,15],ic:"⛩️",x:{pt:["Hatsumode: a primeira visita do ano","Muita gente vai a um santuário ou templo nos primeiros dias de janeiro para pedir um bom ano."],en:["Hatsumode: the first shrine visit of the year","Many people visit a shrine or temple in the first days of January to wish for a good year."],ja:["初詣：新年はじめの参拝","1月のはじめに神社やお寺を訪れ、一年の無事を願います。"],zh:["初诣：新年的第一次参拜","许多人在一月初前往神社或寺庙，祈求新的一年平安顺利。"],es:["Hatsumode: la primera visita del año","Muchas personas visitan un santuario o templo a inicios de enero para pedir un buen año."]}},
+ {f:[1,16],t:[2,28],ic:"♨️",x:{pt:["Inverno: onsen e neve","Época de águas termais, festivais de inverno e paisagens de neve em Hokkaido e nos Alpes japoneses."],en:["Winter: onsen and snow","Hot springs, winter festivals and snowy scenery in Hokkaido and the Japanese Alps."],ja:["冬：温泉と雪景色","北海道や日本アルプスで、温泉や冬祭り、雪景色を楽しめる季節です。"],zh:["冬季：温泉与雪景","北海道和日本阿尔卑斯是享受温泉、冬季祭典与雪景的好去处。"],es:["Invierno: onsen y nieve","Época de aguas termales, festivales de invierno y paisajes nevados en Hokkaido y los Alpes japoneses."]}},
+ {f:[3,1],t:[4,15],ic:"🌸",x:{pt:["Temporada de sakura","As cerejeiras costumam florir entre o fim de março e o início de abril; as datas variam por região e por ano."],en:["Cherry blossom season","Cherry trees usually bloom between late March and early April; dates vary by region and year."],ja:["桜の季節","桜は例年3月下旬から4月上旬に咲きます。時期は地域や年によって変わります。"],zh:["樱花季","樱花通常在3月下旬至4月上旬开放，具体时间因地区和年份而异。"],es:["Temporada de sakura","Los cerezos suelen florecer entre fines de marzo y principios de abril; las fechas varían según la región y el año."]}},
+ {f:[4,16],t:[6,14],ic:"🌿",x:{pt:["Primavera verde","Parques, jardins e trilhas ficam lindos; boa época para passeios ao ar livre."],en:["Green spring","Parks, gardens and trails look their best; a good time to be outdoors."],ja:["新緑の季節","公園や庭園、ハイキングコースが美しい、屋外歩きにぴったりの時期です。"],zh:["新绿时节","公园、庭园和步道景色宜人，适合户外出行。"],es:["Primavera verde","Parques, jardines y senderos están en su mejor momento; buena época para salir al aire libre."]}},
+ {f:[6,15],t:[7,14],ic:"💠",x:{pt:["Época das hortênsias","Em junho, templos e jardins se enchem de hortênsias, mesmo na estação das chuvas."],en:["Hydrangea season","In June, temples and gardens fill with hydrangeas, even in the rainy season."],ja:["あじさいの季節","6月は梅雨の時期ですが、寺院や庭園があじさいで彩られます。"],zh:["绣球花季","六月虽是梅雨季，寺院和庭园仍开满绣球花。"],es:["Temporada de hortensias","En junio los templos y jardines se llenan de hortensias, incluso en la época de lluvias."]}},
+ {f:[7,15],t:[8,31],ic:"🎆",x:{pt:["Verão: fogos e festivais","Festivais de verão (matsuri) e espetáculos de fogos acontecem em muitas cidades."],en:["Summer: fireworks and festivals","Summer festivals (matsuri) and fireworks shows take place in many towns."],ja:["夏：花火と祭り","各地で夏祭りや花火大会が開かれます。"],zh:["夏季：烟花与祭典","许多城市都会举办夏日祭典和烟花大会。"],es:["Verano: fuegos artificiales y festivales","En muchas ciudades hay festivales de verano (matsuri) y espectáculos de fuegos artificiales."]}},
+ {f:[9,1],t:[10,31],ic:"🎑",x:{pt:["Início do outono","Clima mais ameno e festivais de colheita; as folhas começam a mudar de cor nas regiões mais frias."],en:["Early autumn","Milder weather and harvest festivals; leaves start turning in cooler regions."],ja:["初秋","過ごしやすい気候と収穫祭の季節。涼しい地域では紅葉が始まります。"],zh:["初秋","天气转凉，各地有丰收祭典，较冷的地区树叶开始变色。"],es:["Inicio del otoño","Clima más suave y festivales de la cosecha; las hojas empiezan a cambiar en las zonas más frías."]}},
+ {f:[11,1],t:[12,27],ic:"🍁",x:{pt:["Folhas de outono (momiji)","Templos e parques ficam vermelhos e dourados; no fim do ano também há iluminações."],en:["Autumn leaves (momiji)","Temples and parks turn red and gold; year-end illuminations start too."],ja:["紅葉の季節","寺院や公園が赤や黄色に染まります。年末にはイルミネーションも始まります。"],zh:["红叶季","寺院和公园被染成红色与金色，年末还有灯饰活动。"],es:["Hojas de otoño (momiji)","Templos y parques se tiñen de rojo y dorado; a fin de año también hay iluminaciones."]}}];
+const SEAS_CTA={pt:"Montar roteiro",en:"Plan a trip",ja:"プランを作る",zh:"制定行程",es:"Crear itinerario"};
+function renderSeason(){
+  const d=new Date(),md=(d.getMonth()+1)*100+d.getDate();
+  const hit=SEAS.find(s=>{const a=s.f[0]*100+s.f[1],b=s.t[0]*100+s.t[1];return a<=b?(md>=a&&md<=b):(md>=a||md<=b)});
+  const box=$("seas");if(!hit){box.hidden=true;return}
+  const x=hit.x[lang]||hit.x.en;$("seasI").textContent=hit.ic;$("seasT").textContent=x[0];$("seasD").textContent=x[1];$("seasC").textContent=(SEAS_CTA[lang]||SEAS_CTA.en)+" →";box.hidden=false;
+}
 let smpDay=0,smpLoad=0;
 function smpDur(m){return m>=60?Math.floor(m/60)+"h"+(m%60?String(m%60).padStart(2,"0"):""):m+" min"}
 function renderSample(){
@@ -743,7 +773,7 @@ $("afil").addEventListener("click",e=>{
   const b=e.target.closest("[data-x]");if(!b)return;const x=b.dataset.x;
   if(x==="cat")cat="";if(x==="region"){region="";pref=""}if(x==="pref")pref="";if(x==="q")$("q").value="";if(x==="mode")onlineF=!onlineF;
   if(x==="all"){cat="";region="";pref="";onlineF=false;$("q").value=""}
-  renderTiles();renderSample();renderMap();renderList();
+  renderTiles();renderSample();renderSeason();renderMap();renderList();
 });
 $("searchForm").addEventListener("submit",e=>{e.preventDefault();renderList();goResults()});
 $("q").addEventListener("input",renderList);
@@ -890,7 +920,7 @@ function applyLang(){
   document.querySelectorAll("[data-i18n]").forEach(e=>{const v=T[lang][e.dataset.i18n];if(typeof v==="string")e.textContent=v});
   document.querySelectorAll("[data-i18n-ph]").forEach(e=>e.placeholder=T[lang][e.dataset.i18nPh]||"");
   $("jmap").setAttribute("aria-label",T[lang].map_title);
-  renderTiles();renderSample();renderMap();renderCar();renderRt();renderList();renderVisits();
+  renderTiles();renderSample();renderSeason();renderMap();renderCar();renderRt();renderList();renderVisits();
   if(current){$("mTo").textContent=toText();if($("full").classList.contains("on"))renderFull()}
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-lang]");if(!b)return;lang=b.dataset.lang;saveLang(lang);applyLang()});
