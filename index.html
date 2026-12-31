@@ -523,7 +523,13 @@ function goResults(){
   const go=b=>{const y=$("results").getBoundingClientRect().top+window.pageYOffset-68;window.scrollTo({top:Math.max(0,y),behavior:b})};
   requestAnimationFrame(()=>{go("smooth");setTimeout(()=>{if(Math.abs($("results").getBoundingClientRect().top-68)>24)go("auto")},700);setTimeout(()=>{if(Math.abs($("results").getBoundingClientRect().top-68)>24)go("auto")},1500)});
 }
-const CAT_TOP=["restaurante","mecanico","reformas","beleza","mercado","eventos"];
+const CAT_DEF=["restaurante","mecanico","reformas","beleza","mercado","eventos"];
+function topCats(){
+  const n={};(typeof COMP!=="undefined"?COMP:[]).forEach(c=>{if(CATS[c.cat])n[c.cat]=(n[c.cat]||0)+1});
+  const by=Object.keys(n).sort((a,b)=>n[b]-n[a]||CAT_DEF.indexOf(a)-CAT_DEF.indexOf(b)||CATS[a][lang].localeCompare(CATS[b][lang]));
+  const out=by.slice(0,6);CAT_DEF.forEach(k=>{if(out.length<6&&!out.includes(k)&&CATS[k])out.push(k)});
+  return out;
+}
 const CAT_MORE={pt:["Ver todas","Ver menos"],en:["View all","Show less"],ja:["すべて見る","閉じる"],zh:["查看全部","收起"],es:["Ver todas","Ver menos"]};
 let catsOpen=false;
 function tileBtn(k){return '<button type="button" class="tile" data-cat="'+k+'" aria-pressed="'+(cat===k)+'"><span class="ti" style="--c:'+CATS[k].bg+'" aria-hidden="true">'+catIc(k)+'</span><span class="lb">'+esc(CATS[k][lang])+'</span></button>'}
@@ -531,13 +537,13 @@ function tilesHtml(type){
   return Object.keys(CATS).filter(k=>CATS[k].t===type).sort((a,b)=>CATS[a][lang].localeCompare(CATS[b][lang],HTML_LANG[lang])).map(tileBtn).join("");
 }
 function renderTiles(){
-  const open=catsOpen||(cat&&!CAT_TOP.includes(cat));
+  const open=catsOpen||(cat&&!topCats().includes(cat));
   if(open){$("tilesS").innerHTML=tilesHtml("s");$("tilesP").innerHTML=tilesHtml("p")}
-  else{$("tilesS").innerHTML=CAT_TOP.filter(k=>CATS[k]).map(tileBtn).join("");$("tilesP").innerHTML=""}
+  else{$("tilesS").innerHTML=topCats().map(tileBtn).join("");$("tilesP").innerHTML=""}
   $("tilesP").hidden=!open;$("prodH").hidden=!open;
   const m=CAT_MORE[lang]||CAT_MORE.en;$("catMore").textContent=open?m[1]:m[0];$("catMore").setAttribute("aria-expanded",open);
 }
-$("catMore").addEventListener("click",()=>{const open=catsOpen||(cat&&!CAT_TOP.includes(cat));if(open){catsOpen=false;if(cat&&!CAT_TOP.includes(cat)){cat="";renderList()}document.getElementById("cats").scrollIntoView({block:"start"})}else catsOpen=true;renderTiles()});
+$("catMore").addEventListener("click",()=>{const open=catsOpen||(cat&&!topCats().includes(cat));if(open){catsOpen=false;if(cat&&!topCats().includes(cat)){cat="";renderList()}document.getElementById("cats").scrollIntoView({block:"start"})}else catsOpen=true;renderTiles()});
 document.getElementById("cats").addEventListener("click",e=>{
   const b=e.target.closest(".tile");if(!b)return;
   cat=(cat===b.dataset.cat)?"":b.dataset.cat;renderTiles();renderList();
@@ -826,7 +832,7 @@ function applyLang(){
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-lang]");if(!b)return;lang=b.dataset.lang;saveLang(lang);applyLang()});
 initChrome();
-window.onCompaniesLoaded=()=>{COMP=allCompanies();renderCar();renderMap();renderList()};
+window.onCompaniesLoaded=()=>{COMP=allCompanies();renderTiles();renderCar();renderMap();renderList()};
 applyLang();carAds.auto();carRt.auto();loadVisits();openFromHash();sbLoadCompanies();
 addEventListener("scroll",()=>$("toTop").classList.toggle("on",scrollY>700),{passive:true});
 $("toTop").addEventListener("click",()=>scrollTo({top:0,behavior:"smooth"}));
