@@ -522,7 +522,7 @@ function goResults(){
   requestAnimationFrame(()=>{go("smooth");setTimeout(()=>{if(Math.abs($("results").getBoundingClientRect().top-68)>24)go("auto")},700);setTimeout(()=>{if(Math.abs($("results").getBoundingClientRect().top-68)>24)go("auto")},1500)});
 }
 function tilesHtml(type){
-  return Object.keys(CATS).filter(k=>CATS[k].t===type).sort((a,b)=>CATS[a][lang].localeCompare(CATS[b][lang],HTML_LANG[lang])).map(k=>'<button type="button" class="tile" data-cat="'+k+'" aria-pressed="'+(cat===k)+'"><span class="ti" style="--c:'+CATS[k].bg+'" aria-hidden="true">'+CATS[k].ic+'</span><span class="lb">'+esc(CATS[k][lang])+'</span></button>').join("");
+  return Object.keys(CATS).filter(k=>CATS[k].t===type).sort((a,b)=>CATS[a][lang].localeCompare(CATS[b][lang],HTML_LANG[lang])).map(k=>'<button type="button" class="tile" data-cat="'+k+'" aria-pressed="'+(cat===k)+'"><span class="ti" style="--c:'+CATS[k].bg+'" aria-hidden="true">'+catIc(k)+'</span><span class="lb">'+esc(CATS[k][lang])+'</span></button>').join("");
 }
 function renderTiles(){$("tilesS").innerHTML=tilesHtml("s");$("tilesP").innerHTML=tilesHtml("p")}
 document.getElementById("cats").addEventListener("click",e=>{
@@ -630,7 +630,7 @@ function filtered(){
 }
 function renderFilters(){
   const f=[];
-  $("catban").innerHTML=cat?'<div class="catban" style="--c:'+CATS[cat].bg+'"><span class="ti" style="--c:'+CATS[cat].bg+'" aria-hidden="true">'+CATS[cat].ic+'</span><div><h2>'+esc(CATS[cat][lang])+'</h2><small>'+esc(T[lang].found(filtered().length))+'</small></div></div>':'';
+  $("catban").innerHTML=cat?'<div class="catban" style="--c:'+CATS[cat].bg+'"><span class="ti" style="--c:'+CATS[cat].bg+'" aria-hidden="true">'+catIc(cat)+'</span><div><h2>'+esc(CATS[cat][lang])+'</h2><small>'+esc(T[lang].found(filtered().length))+'</small></div></div>':'';
   if(cat)f.push('<button type="button" data-x="cat">'+CATS[cat].ic+' '+esc(CATS[cat][lang])+' ✕</button>');
   if(region){const r=REGIONS.find(x=>x.k===region);f.push('<button type="button" data-x="region">'+esc(r.n[lang])+' ✕</button>')}
   if(pref)f.push('<button type="button" data-x="pref">'+esc(prefName(pref,lang))+' ✕</button>');
