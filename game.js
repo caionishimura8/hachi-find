@@ -176,10 +176,11 @@ function renderDash(){
   $("hello").textContent=t().hello+user.name.split(" ")[0]+" 👋";
   $("lvCard").innerHTML=heroHtml();
   const L=g();
-  $("gtabs").innerHTML=[["new","🧭",L.tb_new],["trips","🎒",L.tb_trips],["pass","🛂",L.tb_pass],["mis","🎯",L.tb_mis],["ev","📅",L.tb_ev],["tr","🚆",TRN().tab]].map(x=>'<button type="button" role="tab" data-tab="'+x[0]+'" aria-selected="'+(GT===x[0])+'"><i>'+x[1]+'</i><span>'+x[2]+'</span></button>').join("");
+  $("gtabs").innerHTML=[["new","🧭",L.tb_new],["trips","🎒",L.tb_trips],["pass","🛂",L.tb_pass],["mis","🎯",L.tb_mis],["ev","📅",L.tb_ev],["flush","🚻","Flush"],["tr","🚆",TRN().tab]].map(x=>'<button type="button" role="tab" data-tab="'+x[0]+'" aria-selected="'+(GT===x[0])+'"><i>'+x[1]+'</i><span>'+x[2]+'</span></button>').join("");
   const pn=$("gpanel");
-  pn.innerHTML=GT==="new"?newHtml():GT==="trips"?tripsHtml():GT==="pass"?passHtml():GT==="ev"?evPanel():GT==="tr"?trainHtml():misHtml();
+  pn.innerHTML=GT==="new"?newHtml():GT==="trips"?tripsHtml():GT==="pass"?passHtml():GT==="ev"?evPanel():GT==="flush"&&window.flushPanel?flushPanel():GT==="tr"?trainHtml():misHtml();
   if(GT==="ev"&&window.evRender)evRender();
+  if(GT==="flush"&&window.flushRender){flushRender();if(window.flushAuto)flushAuto()}
   mountMaps(pn);
 }
 
@@ -307,7 +308,7 @@ function stopHtml(tr,di,si,s,dayRegion){
   }
   if(s.id&&PL[s.id]){
     const p=PL[s.id];
-    return '<div class="'+cls+'" style="'+tileStyle(s.id)+'"><div class="sn">'+(si+1)+'</div><div class="sb"><div class="st1"><span class="pct sm">'+photoImg(s.id)+'<i>'+p.ic+'</i></span><div><b>'+esc(p.n)+'</b><small>'+esc(p.ja)+'</small></div><span class="time">'+s.time+'</span></div><div class="tags"><span class="tag">'+esc(t().ints[p.i]||"")+'</span><span class="tag">⏱ '+p.m+' '+g().min+'</span></div><p class="sd">'+esc(plDesc(s.id,lang))+'</p><div class="acts">'+ck+'<a class="btn ghost" target="_blank" rel="noopener" href="'+mapsUrl(s.id)+'">🗺️ '+L.open_map+'</a></div></div></div>';
+    return '<div class="'+cls+'" style="'+tileStyle(s.id)+'"><div class="sn">'+(si+1)+'</div><div class="sb"><div class="st1"><span class="pct sm">'+photoImg(s.id)+'<i>'+p.ic+'</i></span><div><b>'+esc(p.n)+'</b><small>'+esc(p.ja)+'</small></div><span class="time">'+s.time+'</span></div><div class="tags"><span class="tag">'+esc(t().ints[p.i]||"")+'</span><span class="tag">⏱ '+p.m+' '+g().min+'</span></div><p class="sd">'+esc(plDesc(s.id,lang))+'</p><div class="acts">'+ck+'<a class="btn ghost" target="_blank" rel="noopener" href="'+mapsUrl(s.id)+'">🗺️ '+L.open_map+'</a><button type="button" class="btn ghost" data-act="flush-stop" data-v="'+s.id+'">🚻 Flush</button></div></div></div>';
   }
   return '<div class="'+cls+'"><div class="sn">'+(si+1)+'</div><div class="sb"><div class="st1"><b>'+esc(s.n||"")+'</b><span class="time">'+s.time+'</span></div><div class="acts">'+ck+'</div></div></div>';
 }
@@ -371,6 +372,7 @@ document.addEventListener("click",e=>{
   else if(act==="ai-send"){aiSend()}
   else if(/^(tr-del|tr-ren|day-rm|st-add|st-rm|st-up|st-dn)$/.test(act)){tripEdit(act,v)}
   else if(act==="train-go"){trainGo(a.dataset.v)}
+  else if(act==="flush-stop"){if(window.flushFrom)flushFrom(v);GT="flush";renderDash();window.scrollTo({top:0,behavior:"smooth"})}
   else if(act==="tab-new"){GT="new";renderDash();window.scrollTo({top:0,behavior:"smooth"})}
   else if(act==="cl"){const id=v;toast(PL[id].ic+" "+PL[id].n+" — "+plDesc(id,lang))}
   else if(act==="share-trip")shareTrip();
