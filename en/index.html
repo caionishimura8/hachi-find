@@ -72,6 +72,22 @@
 .sec h2::before,.res-head h2::before,.how h2::before{content:"";width:6px;height:22px;border-radius:4px;background:linear-gradient(180deg,#f4b400,#ff7b54);display:block}
 .res-head h2,.how h2{display:flex;align-items:center;gap:10px}
 .tiles[hidden],#prodH[hidden]{display:none!important}
+.smp{background:#fff;border:1px solid #e6e9ef;border-radius:22px;padding:16px}
+.smpd{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.smpd::-webkit-scrollbar{display:none}
+.smpd button{flex:0 0 auto;border:1px solid #e6e9ef;background:#fff;color:#0d1426;border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.smpd button[aria-pressed=true]{background:#fff6d6;border-color:#f4b400;box-shadow:0 0 0 1px #f4b400 inset}
+.smpth{margin:12px 2px 10px;color:#5b6475;font-size:14.5px}
+.smpl{list-style:none;margin:0;padding:0;display:grid;gap:10px;position:relative}
+.smpi{display:flex;gap:12px;align-items:center;border:1px solid #eef0f5;border-radius:16px;padding:10px}
+.smpn{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#f4b400;color:#0d1426;font-weight:800;font-size:13px;display:grid;place-items:center}
+.smpp{flex:0 0 auto;position:relative;width:64px;height:64px;border-radius:14px;background:#f5f6f9;display:grid;place-items:center;font-size:28px;overflow:hidden}
+.smpp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.smpb{flex:1;min-width:0}.smpb b{display:block;font-size:15px}.smpb small{display:block;color:#7a8394;font-size:12.5px}
+.smpb p{margin:3px 0 0;color:#37404f;font-size:13.5px;line-height:1.4}
+.smpm{display:inline-block;margin-top:5px;background:#f1f3f6;border-radius:8px;padding:2px 8px;font-size:12px;font-weight:600;color:#37404f}
+.smpc{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.smpc a{display:block;text-align:center;text-decoration:none;background:#f4b400;color:#0d1426;font-weight:800;border-radius:14px;padding:14px;font-size:16px}
+.smpc small{color:#7a8394;font-size:12px;text-align:center}
 .cathd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.cathd h2{flex:1;min-width:0}.catmore{border:0;background:none;color:#b07d00;font:inherit;font-weight:800;font-size:14.5px;cursor:pointer;padding:6px 2px;white-space:nowrap}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
 .tile{display:flex;flex-direction:column;align-items:center;gap:8px;border:1px solid #e6e9ef;background:#fff;border-radius:20px;cursor:pointer;padding:16px 6px 12px;min-width:0;box-shadow:none;transition:transform .15s,border-color .15s}
@@ -349,6 +365,14 @@ section[id]{scroll-margin-top:68px}
   </div>
 </section>
 
+<section class="sec" id="sample">
+  <div class="wrap wide">
+    <h2 id="smpT"></h2>
+    <p class="sub2" id="smpS"></p>
+    <div class="smp" id="smpBox"></div>
+  </div>
+</section>
+
 <section class="sec" id="cats">
   <div class="wrap wide">
     <div class="cathd"><h2 data-i18n="svc_title">Services</h2><button type="button" class="catmore" id="catMore"></button></div>
@@ -528,6 +552,37 @@ function goResults(){
   requestAnimationFrame(()=>{go("smooth");setTimeout(()=>{if(Math.abs($("results").getBoundingClientRect().top-68)>24)go("auto")},700);setTimeout(()=>{if(Math.abs($("results").getBoundingClientRect().top-68)>24)go("auto")},1500)});
 }
 const CAT_DEF=["restaurante","mecanico","reformas","beleza","mercado","eventos"];
+const SMP_DAYS=[["sensoji","kappabashi","tsukishima","skytree"],["meiji","yoyogi","harajuku","shibuya"],["ueno","tnm","yanaka","akiba"]];
+const SMP_T={pt:{t:"Veja um roteiro pronto: 3 dias em Tóquio",s:"É assim que um roteiro do Hachi Find aparece. Crie o seu escolhendo o que você gosta.",d:["Dia 1","Dia 2","Dia 3"],th:["Asakusa e arredores","Meiji, Harajuku e Shibuya","Ueno, museus e bairros antigos"],cta:"Criar o meu roteiro",nt:"Exemplo ilustrativo. Confira horários de funcionamento antes de ir."},
+en:{t:"See a ready itinerary: 3 days in Tokyo",s:"This is how a Hachi Find itinerary looks. Create yours by picking what you like.",d:["Day 1","Day 2","Day 3"],th:["Asakusa and around","Meiji, Harajuku and Shibuya","Ueno, museums and old neighborhoods"],cta:"Create my itinerary",nt:"Illustrative example. Check opening hours before you go."},
+ja:{t:"プラン例：東京3日間",s:"Hachi Findのプランはこんな感じです。好みを選んで、あなたのプランを作りましょう。",d:["1日目","2日目","3日目"],th:["浅草周辺","明治神宮・原宿・渋谷","上野・美術館・下町"],cta:"プランを作る",nt:"イメージ例です。お出かけ前に営業時間をご確認ください。"},
+zh:{t:"行程示例：东京3天",s:"Hachi Find 的行程就是这样。选择你喜欢的内容，创建属于你的行程。",d:["第1天","第2天","第3天"],th:["浅草周边","明治神宫、原宿和涩谷","上野、博物馆与老街区"],cta:"创建我的行程",nt:"仅为示例。出发前请确认营业时间。"},
+es:{t:"Mira un itinerario listo: 3 días en Tokio",s:"Así se ve un itinerario de Hachi Find. Crea el tuyo eligiendo lo que te gusta.",d:["Día 1","Día 2","Día 3"],th:["Asakusa y alrededores","Meiji, Harajuku y Shibuya","Ueno, museos y barrios antiguos"],cta:"Crear mi itinerario",nt:"Ejemplo ilustrativo. Consulta los horarios antes de ir."}};
+let smpDay=0,smpLoad=0;
+function smpDur(m){return m>=60?Math.floor(m/60)+"h"+(m%60?String(m%60).padStart(2,"0"):""):m+" min"}
+function renderSample(){
+  const T=SMP_T[lang]||SMP_T.en;$("smpT").textContent=T.t;$("smpS").textContent=T.s;
+  const box=$("smpBox");
+  if(typeof PL==="undefined"){box.innerHTML="";return}
+  const k={pt:0,en:1,ja:2,zh:3,es:4}[lang];
+  box.innerHTML='<div class="smpd" role="group">'+T.d.map((d,i)=>'<button type="button" data-sd="'+i+'" aria-pressed="'+(i===smpDay)+'">'+d+'</button>').join("")+'</div>'+
+   '<p class="smpth">'+esc(T.th[smpDay])+'</p><ol class="smpl">'+SMP_DAYS[smpDay].filter(id=>PL[id]).map((id,i)=>{const p=PL[id];
+    return '<li class="smpi"><span class="smpn">'+(i+1)+'</span><span class="smpp">'+p.ic+'<img src="photos/places/'+id+'.jpg" alt="" loading="lazy" onerror="this.remove()"></span><div class="smpb"><b>'+esc(p.n)+'</b>'+(lang!=="ja"&&p.ja?'<small>'+esc(p.ja)+'</small>':'')+'<p>'+esc(p.d[k===undefined?1:k])+'</p><span class="smpm">⏱ '+smpDur(p.m)+'</span></div></li>'}).join("")+'</ol>'+
+   '<div class="smpc"><a href="roteiro.html" data-smpcta>'+esc(T.cta)+'</a><small>'+esc(T.nt)+'</small></div>';
+}
+function loadSample(){
+  if(smpLoad)return;smpLoad=1;
+  const sc=document.createElement("script");sc.src="places.js";sc.onload=renderSample;document.head.appendChild(sc);
+}
+(function(){
+  const el=document.getElementById("sample");
+  if("IntersectionObserver" in window){new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();loadSample()}},{rootMargin:"400px"}).observe(el)}
+  else setTimeout(loadSample,2500);
+  $("smpBox").addEventListener("click",e=>{
+    const b=e.target.closest("[data-sd]");if(b){smpDay=+b.dataset.sd;renderSample();return}
+    if(e.target.closest("[data-smpcta]")){try{hfTrack("sample_cta")}catch(x){}}
+  });
+})();
 let CAT_RANK=null;
 function topCats(){
   const n={};(typeof COMP!=="undefined"?COMP:[]).forEach(c=>{if(CATS[c.cat])n[c.cat]=(n[c.cat]||0)+1});
@@ -688,7 +743,7 @@ $("afil").addEventListener("click",e=>{
   const b=e.target.closest("[data-x]");if(!b)return;const x=b.dataset.x;
   if(x==="cat")cat="";if(x==="region"){region="";pref=""}if(x==="pref")pref="";if(x==="q")$("q").value="";if(x==="mode")onlineF=!onlineF;
   if(x==="all"){cat="";region="";pref="";onlineF=false;$("q").value=""}
-  renderTiles();renderMap();renderList();
+  renderTiles();renderSample();renderMap();renderList();
 });
 $("searchForm").addEventListener("submit",e=>{e.preventDefault();renderList();goResults()});
 $("q").addEventListener("input",renderList);
@@ -835,7 +890,7 @@ function applyLang(){
   document.querySelectorAll("[data-i18n]").forEach(e=>{const v=T[lang][e.dataset.i18n];if(typeof v==="string")e.textContent=v});
   document.querySelectorAll("[data-i18n-ph]").forEach(e=>e.placeholder=T[lang][e.dataset.i18nPh]||"");
   $("jmap").setAttribute("aria-label",T[lang].map_title);
-  renderTiles();renderMap();renderCar();renderRt();renderList();renderVisits();
+  renderTiles();renderSample();renderMap();renderCar();renderRt();renderList();renderVisits();
   if(current){$("mTo").textContent=toText();if($("full").classList.contains("on"))renderFull()}
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-lang]");if(!b)return;lang=b.dataset.lang;saveLang(lang);applyLang()});
